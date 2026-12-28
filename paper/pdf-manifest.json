@@ -17,11 +17,11 @@
     }
   ],
   "schema": 1,
-  "sourceInputSha256": "06beba17df35b8b8fe0fe596e83b81cfae7a47ccdbd0ed72f0f8aa8e8ade0a98",
+  "sourceInputSha256": "a7170f9244ed1b5e6589914929497d8c1f56577a5b58582393b30f05ddb357da",
   "sourceInputs": [
     {
       "path": "Makefile",
-      "sha256": "68a0a27827f1e602563d67ac0c0facdad8950f87bbd15b89ee0745b06f3bb2a1"
+      "sha256": "c92b454b8512df3cb1c6e1cae5ea4a10f08c15450ce110d51e995620b0b40501"
     },
     {
       "path": "data/calibration/empirical-benchmarks.csv",
@@ -1138,6 +1138,10 @@
     {
       "path": "scripts/validation/write_house_agenda_control_study.py",
       "sha256": "21e69a514206ac784b8bab8be028955e20e76dbb3cfecee4ff55a7ed9e65f0f7"
+    },
+    {
+      "path": "scripts/validation/write_house_floor_attempt_pilot.py",
+      "sha256": "8adb520bd56193fc0986579aecad0051317817af3d1ff0d5ca17bad15f84c3c6"
     },
     {
       "path": "scripts/validation/write_house_procedure_source_audit.py",
