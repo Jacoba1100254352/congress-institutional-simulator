@@ -17,6 +17,13 @@ class CensusCheck(unittest.TestCase):
         cls.seq = {k: episodes(r) for k, r in cls.records.items()}
         cls.questions = [q for ts in cls.seq.values() for q in ts]
 
+    def test_second_senate_amendment_is_not_a_new_house_amendment(self):
+        for b in ("117-hr-2617", "117-hr-4346"):
+            deemed, new = self.seq[b][-2:]
+            self.assertEqual((deemed.scope, deemed.study_phase), ("deemed", "concur_amended"))
+            self.assertEqual((new.scope, new.study_phase), ("individual", "concur"))
+            self.assertIn("Senate amendment to the House amendment", new.end["text"])
+
     def test_freeze(self):
         self.assertEqual(digest(Path(__file__).with_name("attempts.py")),
                          "db57d03a254b6be4846d02465020a96590980e14bf27078aef2e73d492c6e245")

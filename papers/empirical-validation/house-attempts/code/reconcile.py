@@ -187,6 +187,11 @@ def later_questions(bill, events):
             name = "conference"
         elif bill in DIVISIONS:
             name = "concur_amended"
+        elif re.search(r"agree to the Senate amendment to the House amendment to the Senate amendment "
+                       r"Agreed to", e["text"], re.I):
+            # The new proposition is the Senate's second amendment. The
+            # embedded House amendment belongs to an earlier deemed action.
+            name = "concur"
         elif grouped(e) or key == ("117-hr-1917", 7):
             name = "concur"
         else:
