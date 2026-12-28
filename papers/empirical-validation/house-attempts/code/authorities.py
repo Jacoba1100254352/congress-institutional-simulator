@@ -126,10 +126,15 @@ def reported_check(folder):
 
 
 def extract(folder, dest, survey):
-    uses = used_rules()
     grants = [g for g in rows(RAW / "house_special_rule_grants.csv") if g["covered_measure_type"] == "hr"]
     dump_csv(dest / "survey-checks.csv", verify_survey(survey, grants))
     dump_csv(dest / "rule-readback.csv", [reported_check(folder)])
+    extract_orders(folder, dest)
+
+
+def extract_orders(folder, dest):
+    """Replay the text scan separately from survey and Record PDF collection."""
+    uses = used_rules()
     inventory, authority, candidates, missing = [], [], [], []
     recs = {r["bill"]: r for r in load(DATA / "resolution-histories.jsonl.gz") if r["adoption_indices"]}
     for key, rec in recs.items():
