@@ -38,3 +38,19 @@ the secondary spelling check. No prospective test uses this file.
    or final version can stand in for a motion. They do not estimate how
    often Congress deliberately changes policy after a vote. The score,
    transitions and eligible populations stay frozen.
+
+## Earlier files
+
+After the 139 motion checks, the Record agreed with one of two different
+floor files for H.R. 4764 and H.R. 935. The engrossment agreed with the other.
+Both cases were known before the following diagnostic. For each of the
+39 flagged motions with a weekly PDF carrying a numeric v suffix or
+infix, check the corresponding public base name and lower suffixes under
+the same week. Keep any duplicate schedule link and any absent or
+unidentifiable file in the accounting. Verify the printed date if present.
+A candidate file is evidence of posted text only to the extent that its
+contents, edition and public location establish this. A filename does
+not establish a public posting time, availability to members or which
+text governed a vote. Count matching older copies descriptively, including
+the two leads. No extrapolation or significance test applies to this
+selected set.
