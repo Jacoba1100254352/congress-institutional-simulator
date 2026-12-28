@@ -1,0 +1,10 @@
+rule_id,clause,first_hr,other_hr,signal,source_sha256
+116-hres-1271,2,116-hr-1520,,considered to have taken from,41624ded1dfe743de12b0c7f4846245a05e1f0f8c6768060931b52cd01d8a949
+117-hres-1204,3,117-hr-4346,,considered to have taken from,ab24035c97bb7f1c427979591c671f5a53e0dd716bc9e6e9b9a8c13998bdf848
+117-hres-1512,1,117-hr-7776,,considered to have taken from,8e93380cdc4a5d524e302b3ff356e78861e4f816accf7b31333890676a48fd1a
+117-hres-1518,8,117-hr-2617,,considered to have taken from,70913c7dfa85182c036247bf2ae4881b8240efd7c56e1adceeb7a0d3413f7a00
+117-hres-1531,2,117-hr-4373,,considered to have taken from,338d2b062b5ccc12231d084c04458aaad5610436f42404d292b65efd5e930fcd
+117-hres-1531,5,117-hr-1082,,considered to have taken from,338d2b062b5ccc12231d084c04458aaad5610436f42404d292b65efd5e930fcd
+118-hres-1061,1,118-hr-4366,,considered to have taken from,ad55e7cdf80fc09be8990e77e951969f5a427a0da4c4f787a91b014c32c77e16
+118-hres-1102,1,118-hr-2882,,considered to have taken from,2fd332ff3e52598667df0de24dac6b5a3b115caaea0c9a5462bfe26e6fed116a
+118-hres-1160,6,118-hr-815,118-hr-8038|118-hr-8034|118-hr-8035|118-hr-8036,considered to have taken from,f44f9377eae8a78443c4d2397a524e1f855b8a145c54b121bf48fcf58dd268d6

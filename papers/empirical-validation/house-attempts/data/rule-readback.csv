@@ -1,0 +1,2 @@
+rule_id,rule_sections,bills,reported_sha256,normalized_length,read_sha256,record,printed_page,record_sha256,adoption_roll,roll_sha256
+118-hres-524,1|2,118-hr-3564|118-hr-3799,0e770f084ca7f63f3ea899efe05270c3c498e72b57ea98ad447a102f71315e29,4268,e5804d0f447b042086e9057e84fb6b4ce540b331b4420f0b8b511497b8d3939d,https://www.govinfo.gov/content/pkg/CREC-2023-06-21/pdf/CREC-2023-06-21-house.pdf#page=9,H3003,d699dc25dd981ff1490e4fee92b449d6cad4dde30a68f0e2cfc9639a0b98cbe4,https://clerk.house.gov/evs/2023/roll275.xml,dd8315f7b2418fcb02e87fcb68ac6a8e762dd477c9424e1b1ceecf5838da76e8
