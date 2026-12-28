@@ -25,9 +25,10 @@ Python libraries or credentials are required.
 2. `make rebuild` compiles the simulator and separate trial. It reruns
    the frozen 118th test, replays all 618 orders, the adjudication, the
    29,335 bill outcomes, committee chronology, both forecast editions,
-   the motion and publication comparisons, the amendment links and the
-   reading file. It generates the potential votes in Java and replays the
-   complete experiment in Python. The last check compares 47 result files,
+   the motion and publication comparisons, the amendment links, the
+   reading file and the diagnostic of route membership. It generates the
+   potential votes in Java and replays the complete experiment in Python.
+   The last check compares 50 result files,
    both retry tables and the uncompressed Java vote table byte for byte.
    Recompression can change gzip wrappers. Two further files are retained
    source checks, `results/index-comparison.csv` and
