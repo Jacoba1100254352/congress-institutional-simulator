@@ -184,7 +184,7 @@ business. Of the 97, nine had a subsequent floor visit. Of the 36,
 four had a later visit on another date. Adding the visit for H.R. 978
 brings the revised co-occurrence count to 1,177.
 
-Table S4. Direct proceedings after a committee event
+Table S4. Direct proceedings after a committee event using dates and times
 
 | Congress | Both events | Definitely later | Unresolved order | No later visit |
 |:---|---:|---:|---:|---:|
@@ -194,11 +194,22 @@ Table S4. Direct proceedings after a committee event
 | **All** | **1,777** | **1,642** | **33** | **102** |
 
 ::: note
-The bounds on definitely or possibly ordered visits are 1,057–1,089
-of 1,912 advanced bills in development and 585–586 of 1,202 in the
-118th. The table conditions on having both events. A later visit
-establishes order alone.
+The table conditions on both events. Dates and times put 1,057–1,089
+of 1,912 advanced bills in order in development and 585–586 of
+1,202 in the 118th.
 :::
+
+A post-score check resolved 28 ties across the three Congresses
+(24, 3 and 1). The House discharged committees by consent before
+further action. For [H.R. 6322](https://www.govinfo.gov/content/pkg/GPO-HJOURNAL-2020/pdf/GPO-HJOURNAL-2020-2-1.pdf#page=522)
+the Journal records the discharge. This raises the lower bounds to
+1,084 and 586. The [rule on H.R. 21](https://www.govinfo.gov/content/pkg/BILLS-116hres5eh/html/BILLS-116hres5eh.htm)
+leaves discharge timing unclear. Reports on H.R.
+[1988](https://www.govinfo.gov/content/pkg/CRPT-116hrpt138/pdf/CRPT-116hrpt138-pt1.pdf#page=3),
+[2480](https://www.govinfo.gov/content/pkg/CRPT-116hrpt74/pdf/CRPT-116hrpt74.pdf#page=30),
+[2942](https://www.govinfo.gov/content/pkg/CRPT-116hrpt166/pdf/CRPT-116hrpt166-pt1.pdf#page=4) and
+[3941](https://www.govinfo.gov/content/pkg/CRPT-116hrpt391/pdf/CRPT-116hrpt391.pdf#page=11)
+give earlier vote dates but no filing times.
 
 A reported clock can identify a second without ordering actions within
 it. For 185 rows the disposition or effect supplies the only opening

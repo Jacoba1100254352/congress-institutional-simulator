@@ -14,6 +14,7 @@ check:
 	$(PYTHON) $(ROOT)/scripts/validation/write_house_floor_attempt_pilot.py --check
 	$(PYTHON) -m unittest discover -s code -p 'test_*.py'
 	$(PYTHON) code/check_coverage.py
+	$(PYTHON) code/same_day.py
 	$(PYTHON) code/receipts.py
 	$(PYTHON) code/check_errors.py
 	$(PYTHON) code/check_errors.py --results corrected

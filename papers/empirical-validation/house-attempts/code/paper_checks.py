@@ -177,6 +177,13 @@ def supplement():
             and abs(float(access["maximum"])*9709-724)<1e-8
             and all(r["bill_id"] != "117-hr-18" for r in rows(C/"reading.csv")),
             "Morning-hour exclusion and stress test")
+    ties = rows(coverage/"same-day-anchors.csv")
+    references = {r[k] for r in ties for k in ("authority","report") if r[k]}
+    references.add(next(r["journal"] for r in ties if r["bill_id"] == "116-hr-6322"))
+    require(len(references) == 6 and references <= set(doc.urls), "Same-day authorities")
+    ordered = Counter(r["bill_id"][:3] for r in ties if r["later_action"] == "1")
+    require(ordered == {"116":24,"117":3,"118":1} and "(24, 3 and 1)" in html,
+            "Text-resolved ties in S4")
     x1,x2,x3,x4,x5,x6,x7,x8,x9,x10,x11 = [[] for _ in range(11)]
     for r in rows(DATA/"coverage/volumes.csv"):
         x1.append(numbers(r["volume"],[int(r[k]) for k in

@@ -74,6 +74,12 @@ use `make paper`. Doing so changes the archival inputs.
 
 ## Optional archival inputs
 
+The [same-day audit](same-day-findings.md) has its own optional
+PDF replay. It checks 22 Record issues, five Journal files and four
+committee reports. The 33 retained rows and offline join checks
+ship with the analytical packet. These PDFs are separate from the
+official-input ZIP below.
+
 The local `house-official-inputs.zip` companion contains only six pinned
 GovInfo BillStatus archives, three Rules Committee survey documents and
 3,193 individual House Clerk XML files. It is separate from the code

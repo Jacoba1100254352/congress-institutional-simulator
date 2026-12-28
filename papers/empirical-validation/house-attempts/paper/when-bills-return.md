@@ -492,11 +492,11 @@ We reconciled the status records with independent documentary streams,
 including a reverse search of the Congressional Record. The streams
 sometimes share source material. A single AI-assisted workflow made the
 coding decisions, with no independent human agreement estimate.
-Five proceedings have no terminal vote. The order of committee and
-floor events remains uncertain for 33 bills. A discharge request fell
-outside the business permitted during morning-hour debate. No bound
-detects a motion absent from every source. The supplement reports the
-units and sensitivity checks.
+Five proceedings have no terminal vote. Timestamps alone leave 33
+committee and floor sequences unresolved. The proceedings settle 28.
+In each, the House discharged a committee and then took further action.
+That sequence cannot establish prior committee support. Five ties
+remain. No bound detects a motion absent from every source.
 
 The sequential forecast lost to a simple historical share on the primary
 comparison. Its large error on returns also survives a one-case change.

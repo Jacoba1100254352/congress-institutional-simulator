@@ -33,7 +33,9 @@ framework campaign and other projects' legislative inputs unchanged.
    runs `make paper-check` in this directory.
 2. For units, start with [the protocol](../house-floor-attempt-study-protocol.md),
    [the sample](pilot.md), [coding rules](coding-lock.md) and the
-   [Record correction](record-extension.md). The scored first version
+   [Record correction](record-extension.md). See the [33 same-day cases](same-day-findings.md)
+   for the distinction between a floor discharge and prior committee action.
+   The scored first version
    remains in `results/`. The article uses `corrected/`.
 3. For agreement and uncertainty see [the comparison with CRS](suspension-check.md),
    [membership](measurement.md), [texts](text-findings.md),
