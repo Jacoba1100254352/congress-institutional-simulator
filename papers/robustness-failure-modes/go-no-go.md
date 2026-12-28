@@ -2,11 +2,14 @@
 
 ## Current Decision
 
-Go for structured planning and implementation.
-
-No-go for a full manuscript.
-
-The evidence is not ready for manuscript drafting because the repo's bounded executable A1-A9 pilots still need broader mechanism coverage, while temporal or substantive recovery/correction remains incomplete beyond bounded A7-A9 evidence. A1-A8 and A9 now have separate 30-base-seed fixed-specification replications, but alternative allocation, resource-conversion, interaction, capacity, and mechanism specifications remain untested and no attack or resource assumptions are externally calibrated.
+**Keep a technical supplement.** [The two-panel test](portfolio-sensitivity/README.md)
+reproduces unique failures. Positive excess above the same-case maximum
+repeats in only eight settings, all in one family at budget four. In the
+exposed reference cell the sign reverses under unconditioned proposals,
+signed scoring or a price on work. Readiness and correction differ, and
+fresh shocks alone can create failures. These comparisons answer the
+bounded question. They provide too little support for a standalone claim
+about strategic vulnerability and recovery across institutions.
 
 ## Readiness Level
 
@@ -15,18 +18,19 @@ The evidence is not ready for manuscript drafting because the repo's bounded exe
 | 0 | Idea only. | No. |
 | 1 | Stable framework and paper boundary identified. | Yes. |
 | 2 | Pilot evidence, explicit A1-A9 schema, aggregate trace-index output, pilot cell map, and experiment plan exist. | Yes. |
-| 3 | Explicit adversary experiments implemented and run. | Yes for bounded A1-A9 first-wave pilots and fixed-specification 30-base-seed replication for every first-wave adversary. |
+| 3 | Explicit adversary experiments implemented and run. | Yes for bounded A1-A9 first-wave pilots and fixed-specification 30-base-seed replication for every first-wave adversary. Two additional panels cover 192 A9 settings apiece. |
 | 4 | Manuscript-ready evidence and validation boundaries complete. | No. |
 
-## Proceed Now
+## Evidence still needed
 
-Proceed with:
-
-- broader mechanism-family attack sweeps;
-- alternative A9 allocation, resource-conversion, and interaction specifications;
-- substantive correction or replay after selected failures;
-- uncertainty reporting around success, median, and worst-case estimates;
-- validation-boundary documentation.
+The experiment reports, seed pairing, rates, tail summaries and three
+families of traces are available. Review is a decision replay in 30
+settings with no continuing stock of laws or endogenous return decision.
+For a distinct claim, identify a defensible resource and burden scale,
+show the result in another process and proposal population, and document
+an actual correction path or restrict the question to a justified
+pre-implementation decision. Empirical rates need external evidence on
+actors, costs and transitions. [Claim map](portfolio-sensitivity/claims.md).
 
 ## Defer
 
@@ -54,7 +58,9 @@ Move to manuscript drafting only when all of the following are true:
 9. `make test` passes after implementation.
 10. Validation gaps in `validation-needs.md` are reflected in claim wording.
 
-Condition 8 is satisfied for the fixed first-wave specifications. It does not substitute for broader mechanism, parameter, correction, or external-validation conditions.
+The fixed replications and two further panels meet the seed requirement.
+The burden and replay outputs document the limits of conditions 7 and
+10. Use the stop conditions below when interpreting the checklist.
 
 ## Stop Conditions
 
@@ -66,7 +72,3 @@ Stop or narrow the project if:
 - default-pass or burden-shifting cases dominate the evidence chain;
 - validation gaps are too large for the planned claim set;
 - the output starts making institutional adoption claims.
-
-## Final Recommendation
-
-Proceed with the robustness/failure-mode paper as an experiment-first breakout. Do not draft the manuscript yet.

@@ -1,5 +1,10 @@
 # Robustness and Failure-Mode Breakout
 
+**Decision after the two additional panels**
+
+Keep the [technical supplement](portfolio-sensitivity/README.md).
+[The decision record](go-no-go.md) explains the remaining evidence gap.
+
 Current decision: proceed with structured planning and adversary experiments; do not draft the manuscript yet.
 
 This folder plans a separate paper on bounded adversarial failure modes in legislative collective-decision mechanisms. It is not a general mechanism-comparison paper and should not duplicate the ACM CI framework paper's reusable-framework contribution.
@@ -92,7 +97,7 @@ The adversary catalog and manifest define the first-wave A1-A9 actor schema in t
 
 The A1-A8 replication report adds 30 fixed base seeds, five runs per seed, 57 cells, and 567,000 evaluated rows without persisting replication traces. It records 338,274 exact attack-success rows. That cross-family total is an audit count, not a pooled attack rate, because success definitions and evaluated-row units differ by adversary. Every A1-A6 cell and every A8 cell has success in at least 29 seeds; A7 has one medium-information, budget-1 cell with no binary successes. Primary-effect intervals are positive in every A1, A2, A4, A6, A7, and A8 cell, negative for the signed A3 distortion metric in every cell, and positive in five of six A5 cells while the low-information, budget-1 policy-yield interval crosses zero. Binary success and substantive degradation therefore remain separate reporting objects.
 
-The A9 replication report adds 30 fixed base seeds, five runs per seed, 18 cells, and 162,000 evaluated rows without persisting replication traces. It records 2,626 strict mixed-only failures. Every cell contains at least one such case across the panel, but the seed-level 95 percent interval for mean interaction degradation is below zero in 16 cells, above zero in one, and crosses zero in one. Case-level mixed-only failure therefore does not imply that the mixed portfolio is more damaging on average than the strongest full-budget single attack. The reports remain insufficient for a standalone paper because broad mechanism coverage, alternative A9 specifications, temporal or substantive correction beyond bounded A7-A9 evidence, and external validation remain incomplete.
+The A9 replication report adds 30 fixed base seeds, five runs per seed, 18 cells, and 162,000 evaluated rows without persisting replication traces. It records 2,626 strict mixed-only failures. Every cell contains at least one such case across the panel, but the seed-level 95 percent interval for mean interaction degradation is below zero in 16 cells, above zero in one, and crosses zero in one. Case-level mixed-only failure therefore does not imply that the mixed portfolio is more damaging on average than the strongest full-budget single attack. The follow-up isolates allocation, capacity, information, interaction, burden, targeting and review. Its sign reversals limit the interpretation of the fixed results.
 
 ## Coverage Check
 
@@ -111,4 +116,4 @@ The current plan covers the requested failure modes as planned experiments or bo
 
 ## Full Draft Rule
 
-Do not draft the full paper until broader mechanism and A9 specification sweeps, correction evidence, and validation boundaries satisfy `go-no-go.md`.
+Use the [research criteria](go-no-go.md) before revisiting the manuscript.

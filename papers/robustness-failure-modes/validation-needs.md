@@ -6,6 +6,17 @@ Readiness level: validation gaps identified; validation not sufficient for manus
 
 This robustness paper can proceed as a synthetic adversarial-stress study, but it must be explicit about what is and is not validated.
 
+## Two-panel evidence
+
+The [sensitivity study](portfolio-sensitivity/README.md) adds disjoint
+30-seed panels, allocation and conversion variants, altered mechanisms,
+capacity, targeting, harm exposure, budget reversals, priced work and
+time-indexed decision review. The [claim map](portfolio-sensitivity/claims.md)
+distinguishes the primary intervals from descriptive diagnostics. Exact
+replay checks the implementation. A neutral new decision checks the
+effect of remaining pressure. Neither supplies real resource prices or
+demonstrates that a legislature could reverse a downstream loss.
+
 ## Current Validation Assets
 
 | Asset | Current value | Limitation for this paper |
