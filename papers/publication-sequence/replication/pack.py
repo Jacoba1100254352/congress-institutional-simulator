@@ -1,4 +1,4 @@
-"""Build deterministic, allowlisted companion study archives from committed files."""
+"""Build deterministic, allowlisted study archives from committed files."""
 from __future__ import annotations
 
 import argparse
@@ -95,15 +95,14 @@ def build_rule():
     return header+"\n.PHONY: build check-java\n"+lines[lines.index("\ncheck-java:"):lines.index("\nrun: build")]
 
 
-def package(name, out):
-    folder, extra, title, note = scope(name)
-    patterns = (folder+"/*", *extra)
+def collect(patterns):
     inventory = git("ls-files","-z").decode().strip("\0").split("\0")
     selected = sorted(k for k in inventory if any(fnmatchcase(k,p) for p in patterns))
     for pattern in patterns:
         if not any(fnmatchcase(k,pattern) for k in selected):
             raise ValueError("Missing input "+pattern)
-    if git("diff","--name-only","HEAD","--",*selected,"Makefile",str(HERE)):
+    helpers = git("ls-files", str(HERE)).decode().splitlines()
+    if git("diff","--name-only","HEAD","--",*selected,"Makefile",*helpers):
         raise ValueError("Commit selected sources before packaging")
     files = {}
     for k in selected:
@@ -112,6 +111,12 @@ def package(name, out):
             raise ValueError(k)
         files[k] = path.read_bytes()
     files["verify.py"] = (HERE/"verify.py").read_bytes()
+    return files
+
+
+def package(name, out):
+    folder, extra, title, note = scope(name)
+    files = collect((folder+"/*", *extra))
     files["README.md"] = f"""# {title}
 
 Start with the [study]({folder}/README.md). Run from this extracted directory.
@@ -136,6 +141,10 @@ data rights, venue disclosures and any external submission require confirmation.
     if name in ("strategic", "house"):
         recipes += "\n"+build_rule()
     files["Makefile"] = recipes.encode()
+    emit_archive(name+"-replication.zip", files, out)
+
+
+def emit_archive(filename, files, out):
     for k,data in files.items():
         inspect = gzip.decompress(data) if k.endswith(".gz") else data
         if PRIVATE.search(inspect):
@@ -143,7 +152,7 @@ data rights, venue disclosures and any external submission require confirmation.
     files["SHA256SUMS"] = "".join(sha256(data).hexdigest()+"  "+k+"\n"
                                   for k,data in sorted(files.items())).encode()
     out.mkdir(parents=True,exist_ok=True)
-    archive = out/(name+"-replication.zip")
+    archive = out/filename
     tmp = archive.with_suffix(".tmp")
     with ZipFile(tmp,"w") as z:
         for k,data in sorted(files.items()):

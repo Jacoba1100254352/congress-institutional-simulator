@@ -1,0 +1,72 @@
+# Reproduce the controlled comparison
+
+Read the [article](paper/acm-ci-framework/acm-ci-framework.pdf) and
+[ODD+D appendix](paper/technical-appendix/odd-d-appendix.pdf). Both
+have local reading copies with math and table equivalents for figures
+([article](paper/evidence/framework.html), [appendix](paper/evidence/odd-d-appendix.html)).
+The [claim register](paper/evidence/claims.md) identifies the units
+and limitations. Start from an empty directory with this ZIP extracted.
+
+    python3 verify.py
+    make check
+    make rebuild
+    python3 verify.py
+
+Use Python 3.11 or newer, GNU Make, a POSIX shell and a Java 21 JDK.
+No network or credentials are needed. The first check uses only
+Python's standard library and previously generated evidence. The rebuild
+runs the Java tests, then simulates the original ordered 46 procedures
+and 37 environments on the 120-world panel and five shorter panels.
+Allow time for all six. Results are written to `out/`. All packaged
+files retain their initial hashes. Inspect the new CSVs in `out/framework/`.
+
+The canonical CSV must match byte for byte. The script also verifies
+all 396 rounded sensitivity summaries and the retained full-precision
+values for four rules in each of 37 environments on six panels.
+The first short panel and the main campaign share the seed 20260428.
+Read [the design](paper/evidence/contrast-design.md) before interpreting
+case averages, sign counts or overlap. These are designed comparisons.
+House and executive records check specific limits of the model.
+
+## Evidence boundary
+
+The package reproduces the paired analysis, both article tables and six
+campaign-derived appendix displays. It checks the historical House failure,
+the separate chamber correction and veto denominators from retained tables.
+It preserves the remaining appendix exhibits, wider catalog screen,
+empirical diagnostics and comparison inputs as fixed evidence. Use the
+separate House and veto packets for their extensions. The full source
+inventory in `paper/pdf-manifest.json` describes the wider checkout.
+This smaller packet includes a study-specific Makefile and its own
+`SHA256SUMS`. It intentionally omits the wider validation corpus,
+including comparative country data. It cannot rebuild unrelated
+validation or catalog studies.
+
+The House file is a derived panel from the [GovInfo bill collection](https://www.govinfo.gov/bulkdata/BILLSTATUS)
+and [Rules Committee activity surveys](https://rules.house.gov/resources/surveys-and-journals-activities).
+See [its source notes](data/validation/raw/house_agenda_control.metadata.md).
+Executive checks use the retained GovInfo-derived presentment and vote
+results and the frozen simulation. No voter or donor records are needed.
+
+## Optional document rebuild
+
+The editable TeX, BibTeX database, figures, PDFs and reading copies are
+included. Install pdfLaTeX, BibTeX, latexmk, Poppler, TikZ and the ACM
+article packages separately. Run `make typeset` to use installed
+templates. To match the historical typesetting environment exactly, run
+`make typeset TEMPLATE_DIR=/path/to/templates` with a local copy of
+the three matching files. Their expected SHA-256 values are recorded in
+the full paper manifest for `acmart.cls` (2.16) and
+`ACM-Reference-Format.bst` (2.1), and in `check_framework.py` for
+`hyperxmp.sty` (5.13). These packages have their own distribution terms.
+
+The check compares pages and normalized PDF text, followed by a historical
+word count. Versions of TeX, fonts and Poppler can affect these comparisons.
+The original PDFs stay in place. With Pandoc installed, run
+`python3 paper/scripts/reading_copy.py --write` in a disposable copy
+to regenerate the HTML. A different Pandoc version can change markup.
+
+This is a local review packet. Rights remain with their holders. No new
+license is assigned. Research, programming, checking and drafting used
+generative AI. Human authorship, disclosure, permissions, review and
+external distribution require confirmation.
