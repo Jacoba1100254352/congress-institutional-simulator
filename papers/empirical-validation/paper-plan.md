@@ -2,7 +2,10 @@
 
 ## Final Decision
 
-BENCHMARK/DATA PIPELINE PLAN ONLY. DO NOT DRAFT FULL PAPER YET.
+Keep the broad validation proposal at the benchmark stage. See the
+separate [House manuscript](house-attempts/README.md) for the narrower
+event-history question and [veto diagnostic](veto-transport/README.md)
+for executive decisions conditional on presentment.
 
 The current pipeline has a registry-backed benchmark v1, nine narrow held-out source-family checks, and 14 / 14 source families classified as linked, metadata-linked, or partially linked. The fully linked House agenda-control family contributes 29,335 source-pinned H.R. lifecycle rows, 458 literal Table 1a grant rows, four observed floor-route classes, and 469 denominator-explicit descriptive metrics. A separately locked simulator study retains all 1,445 candidates and fails its unchanged 118th-Congress route-composition gate while passing the other three gates. The other bounded evidence includes GovInfo lifecycle and executive panels, Voteview roll-call and member context, sponsor-bill metadata, district-opinion policy context, OpenFEC issue and candidate context, SCDB/Federal Register authority overlaps, rulemaking histories and comment metadata, statutory-lineage review packets, and comparative scenario-family anchors. The roadmap retains upgrade gates for nine non-fully-linked families.
 

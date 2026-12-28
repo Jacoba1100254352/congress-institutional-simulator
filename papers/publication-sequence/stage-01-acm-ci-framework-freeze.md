@@ -1,6 +1,16 @@
 # Stage 1: Finish and Freeze the ACM CI Framework Paper
 
-## Go/No-Go Decision
+## Author review revision, 28 December 2026
+
+The [worked comparison](../../paper/evidence/contrast-design.md) holds
+generated worlds fixed and changes how candidate texts are selected.
+Its paired denominators and policy outcomes replace the earlier tour
+of the catalog. The [claim map](../../paper/evidence/claims.md) records
+uncertainty and failures. The ODD+D appendix retains the broader campaign.
+The [revision record](framework-revision-record.md) controls prior overlap,
+author decisions and venue checks. Keep the source snapshot at `3ad9f94`.
+
+## Original planning criteria
 
 Go for final polish and freeze. Do not broaden the ACM paper, do not add new breakout claims, and do not convert it back into an umbrella manuscript.
 

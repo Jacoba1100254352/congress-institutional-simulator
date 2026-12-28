@@ -2,9 +2,10 @@
 
 ## Current Decision
 
-Readiness level: 3 of 4 for bounded first-wave implementation, but no full manuscript yet.
-
-Recommendation: extend the completed fixed-specification A1-A9 replication into broader mechanism and parameter sweeps, stronger correction tests, and validation; defer manuscript drafting.
+Keep the [technical supplement](portfolio-sensitivity/README.md).
+The added tests show why unique failures, mean harm and correction
+give different answers. See the [remaining evidence](go-no-go.md)
+before reconsidering a manuscript. The original design follows.
 
 This breakout should become a failure-mode and robustness paper, not a second umbrella paper. The ACM CI framework paper remains the stable core artifact. This paper should only ask how specified legislative mechanisms behave under bounded adversaries with explicit objectives, budgets, information levels, and success metrics.
 

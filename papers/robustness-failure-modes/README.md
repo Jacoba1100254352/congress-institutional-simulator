@@ -5,9 +5,9 @@
 Keep the [technical supplement](portfolio-sensitivity/README.md).
 [The decision record](go-no-go.md) explains the remaining evidence gap.
 
-Current decision: proceed with structured planning and adversary experiments; do not draft the manuscript yet.
-
-This folder plans a separate paper on bounded adversarial failure modes in legislative collective-decision mechanisms. It is not a general mechanism-comparison paper and should not duplicate the ACM CI framework paper's reusable-framework contribution.
+The following plan and first-wave inventory document the starting point
+for the additional tests. The two-panel record above governs any new
+manuscript decision.
 
 ## Boundary
 
@@ -33,7 +33,7 @@ Avoid:
 
 Supporting files may include outlines or related-work notes, but they should not become a full manuscript until the go/no-go gate is satisfied.
 
-## Current Evidence
+## First-wave evidence
 
 The repository has useful pilot artifacts:
 

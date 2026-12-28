@@ -1,6 +1,14 @@
 # Stage 2: Empirical-Validation and Data Roadmap
 
-## Go/No-Go Decision
+## Decision, 28 December 2026
+
+The [House measurement article](../empirical-validation/house-attempts/README.md)
+addresses a narrower question than the proposed empirical validation
+paper. Its evidence concerns event definition, returns and a retrospective
+prediction failure. The [veto comparison](../empirical-validation/veto-transport/README.md)
+is a diagnostic. Preserve the decision below for general validation.
+
+## Original planning criteria
 
 Go for a data roadmap and validation work package. No-go for an empirical-validation paper draft.
 

@@ -1,6 +1,19 @@
 # Breakout Work Sequence
 
-This is a sequencing roadmap, not a manuscript and not another umbrella paper. It orders the breakout-paper work to maximize reusable value and minimize duplication with the ACM CI framework paper.
+## Decisions after replication, 28 December 2026
+
+| Work | Decision | Evidence that matters |
+|---|---|---|
+| [Framework](../../paper/README.md) | Keep the lead article separate for author review. Resolve the [earlier submission record](framework-revision-record.md) before choosing a route. | In 13 of 27 cases, harm per submission rises despite lower harm per enactment. The original House route test still fails. |
+| [House procedure](../empirical-validation/house-attempts/README.md) | Draft the measurement article and retain the negative forecasting test. | Seven of 42 mixed labels identify both types of passage attempt. One further bill had both attempts. The prior Congress predicts first routes better in the exposed 118th. |
+| [Joint tactics](../robustness-failure-modes/portfolio-sensitivity/README.md) | Retain a technical supplement. | Only eight of 192 settings have positive excess in both panels after simultaneous interval checks. The reference sign depends on case selection and the price of work. |
+| [Veto transport](../empirical-validation/veto-transport/README.md) | Retain a diagnostic. | Joint resolutions account for 91.5% of the original 118th log-loss gain. In bills alone, average log loss and Brier score point in different directions. |
+
+The stage files preserve earlier planning questions. The linked study
+records give the operative decisions. See the [replication guide](replication/README.md)
+for the separate builds and [legislative input comparison](campaign-impact.md)
+for the three v21 vintages. The normative, general political-science,
+chamber and software manuscripts remain deferred under their own criteria.
 
 ## Recommended Order
 

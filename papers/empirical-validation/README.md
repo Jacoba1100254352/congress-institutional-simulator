@@ -1,6 +1,10 @@
 # Empirical Validation and Benchmark Data Breakout
 
-Final decision: BENCHMARK/DATA PIPELINE PLAN ONLY. DO NOT DRAFT FULL PAPER YET.
+**General validation remains deferred.** The narrower [House
+measurement article](house-attempts/README.md) has its own protocol,
+attempt data, source checks, forecasting comparison and experiment.
+The [veto analysis](veto-transport/README.md) remains a separate test
+of transport across measure classes and periods.
 
 This folder plans an empirical foundation for future legislative-mechanism simulation papers. It should not present the simulator as validated. The correct framing is benchmark construction, empirical boundary mapping, and validation readiness.
 

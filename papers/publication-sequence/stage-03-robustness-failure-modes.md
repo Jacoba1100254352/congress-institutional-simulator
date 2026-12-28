@@ -1,6 +1,13 @@
 # Stage 3: Robustness and Failure-Mode Work
 
-## Go/No-Go Decision
+## Decision, 28 December 2026
+
+Keep the [technical supplement](../robustness-failure-modes/portfolio-sensitivity/README.md).
+The two new seed panels, workload comparison and re-hearings expose
+reversals. The [decision criteria](../robustness-failure-modes/go-no-go.md)
+still require a stable claim about vulnerability and substantive correction.
+
+## Original planning criteria
 
 Go for expansion beyond the fixed-specification A1-A9 seed panels. Conditional go for a full draft only after the remaining mechanism, parameter, correction, and validation gates are satisfied.
 
@@ -8,7 +15,10 @@ This is the cleanest independent technical breakout because it can focus on fail
 
 Primary workspace: `papers/robustness-failure-modes/`.
 
-Current executable state: A1 clone/decoy through A9 mixed portfolios have bounded budget/information pilots and per-bill traces. A7 includes queue recovery, A8 includes same-case signal correction, and A9 compares three exact-budget portfolios against full-budget and allocated-component single controls. A1-A8 have 30-base-seed fixed-specification replication covering 57 cells and 567,000 evaluated rows; A9 has a separate 30-seed panel covering 18 cells and 162,000 rows. Broader mechanisms, alternative A9 and capacity specifications, temporal or substantive correction, and external attack validation remain missing.
+At planning, A1 through A8 had fixed-specification replication on 30 base
+seeds covering 57 cells and 567,000 evaluated rows. A9 had a separate
+30-seed panel covering 18 cells and 162,000 rows. It compared three
+exact-budget portfolios with full and allocated single components.
 
 ## Repo Tasks
 
