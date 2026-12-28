@@ -62,7 +62,7 @@ The Git diff gate applies to the checkout. It cannot audit an extraction
 without Git metadata.
 
 The revised full preservation archive had 856 entries and SHA-256
-`9cf2bd532312b75647c4f20242972a1cff47ebc9fe366cfca7cadd24793a72d1`.
+`4b71f7c0a799227658fbc828c0959ba49f8376cfda1e49b46117b668fa177b60`.
 After regeneration the two PDF files differed in bytes. Their normalized
 text and page images matched. All 854 other entries matched byte for
 byte. The earlier 840-entry package is identified separately in the
@@ -126,7 +126,7 @@ itself. Every listed member was unchanged after the offline rebuild.
 
 | Packet | Members | SHA-256 |
 |---|---:|---|
-| Framework core | 237 | `d4fd8fcdc8ad1e7cf25b0629501d2368ad073e0415dfe8e1b8d516fba1f71b75` |
+| Framework core | 237 | `d44d40009bb00ecde821380aebcb022491c0d277ed54240fb5153f5d80f68552` |
 | House | 417 | `cbf2e663344d3251fe88d2981a96e52b2778c69a08eac7465121314a2026e8f0` |
 | Strategic | 252 | `f25e26a7bcebb645b9ecbde1839b84305cb8e933ae4a8ccb133fbaff7a494b74` |
 | Veto | 22 | `e0a47e17680146c6ed98a36bc6427228fd763d7a4bcbc17bd16186eced8b23e1` |
