@@ -8,7 +8,7 @@ from pack import HERE, ROOT, build_rule, collect, emit_archive
 ARTICLE = "paper/acm-ci-framework/acm-ci-framework"
 APPENDIX = "paper/technical-appendix/odd-d-appendix"
 INPUTS = (
-    "src/main/java/*.java", "src/test/java/*.java",
+    "src/main/java/*.java", "src/test/java/*.java", "data/calibration/empirical-benchmarks.csv",
     "paper/references.bib", "paper/pdf-manifest.json",
     "paper/scripts/FrameworkProbe.java", "paper/scripts/framework_contrast.py",
     "paper/scripts/generate_figures.py", "paper/scripts/reading_copy.py",

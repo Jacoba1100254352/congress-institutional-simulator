@@ -40,7 +40,9 @@ inventory in `paper/pdf-manifest.json` describes the wider checkout.
 This smaller packet includes a study-specific Makefile and its own
 `SHA256SUMS`. It intentionally omits the wider validation corpus,
 including comparative country data. It cannot rebuild unrelated
-validation or catalog studies.
+validation or catalog studies. The Java tests use 16 model benchmark ranges
+in `data/calibration/empirical-benchmarks.csv`. Those are project-defined
+screening criteria. They contain no individual records or country rows.
 
 The House file is a derived panel from the [GovInfo bill collection](https://www.govinfo.gov/bulkdata/BILLSTATUS)
 and [Rules Committee activity surveys](https://rules.house.gov/resources/surveys-and-journals-activities).

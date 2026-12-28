@@ -127,13 +127,13 @@ def typeset():
         env["BSTINPUTS"] = str(directory)+os.pathsep
     else:
         directory = ROOT/"paper"
-    env["TEXINPUTS"] = os.pathsep.join([str(directory), "../figures", ""])
-    env["BIBINPUTS"] = ".."+os.pathsep
+    env["TEXINPUTS"] = os.pathsep.join([str(directory), "..", "../figures", ""])
+    env["BIBINPUTS"] = str(ROOT/"paper")+os.pathsep
     for item in MANIFEST["pdfs"]:
         src = (ROOT/item["path"]).with_suffix(".tex")
         out = ROOT/"out/typeset"/src.parent.name
         out.mkdir(parents=True, exist_ok=True)
-        subprocess.run(["latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error",
+        subprocess.run(["latexmk", "-g", "-pdf", "-interaction=nonstopmode", "-halt-on-error",
                         "-outdir=../../out/typeset/"+src.parent.name, src.name],
                        cwd=src.parent, env=env, check=True)
         pdf = out/Path(item["path"]).name
