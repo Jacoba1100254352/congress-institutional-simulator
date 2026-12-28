@@ -1,0 +1,89 @@
+/* Print layout and a self-contained reading version. */
+@page {
+  size: letter;
+  margin: .89in .98in .83in;
+  @top-left {
+    width: 64%;
+    content: string(short);
+    color: #23474b; font: bold 10pt Carlito, sans-serif;
+    vertical-align: bottom; padding-bottom: 6pt; border-bottom: 1pt solid #277170;
+    margin-bottom: 12pt;
+  }
+  @top-right {
+    width: 36%;
+    content: string(part);
+    color: #38565b; font: 10pt Carlito, sans-serif;
+    vertical-align: bottom; padding-bottom: 6pt; border-bottom: 1pt solid #277170;
+    margin-bottom: 12pt;
+  }
+  @bottom-left {
+    width: 85%;
+    content: "U.S. House of Representatives   /   116th–118th Congresses";
+    color: #405960; font: 9.5pt Carlito, sans-serif; vertical-align: top;
+    border-top: .6pt solid #acbfbe; margin-top: 14pt; padding-top: 6pt;
+  }
+  @bottom-right {
+    width: 15%;
+    content: counter(page) "   /   " counter(pages);
+    color: #23474b; font: bold 10pt Carlito, sans-serif; vertical-align: top;
+    border-top: .6pt solid #acbfbe; margin-top: 14pt; padding-top: 6pt;
+  }
+}
+:root {
+  color: #17292c; background: white; font: 12.2pt/1.38 "STIX Two Text", Georgia, serif;
+  font-variant-numeric: lining-nums tabular-nums;
+  string-set: short "When House bills return to the floor";
+}
+body { margin: 0; string-set: part "Research article"; }
+body.supplement { string-set: part "Evidence supplement"; }
+h1, h2, h3, strong { color: #12383e; }
+h1, h2, h3 { break-after: avoid; margin: 0 0 9pt; }
+h1 { font-size: 26pt; line-height: 1.12; letter-spacing: -.35pt; }
+h2 { font-size: 21pt; line-height: 1.12; letter-spacing: -.2pt; margin-bottom: 13pt; }
+h3 { font: bold 13.3pt/1.18 Carlito, sans-serif; margin: 12pt 0 6pt; color: #145457; }
+p, ul, ol { margin: 0 0 8.5pt; }
+li { margin-bottom: 4pt; }
+.page { break-before: page; }
+.subtitle { color: #175b5d; font: 15pt/1.25 Carlito, sans-serif; margin-bottom: 17pt; }
+.abstract { padding: 9pt 0 2pt; border-top: 1.5pt solid #1d6261; border-bottom: .75pt solid #7a9c9c;
+  margin: 0 0 18pt; font-size: 12pt; }
+.note { font: 10.25pt/1.24 Carlito, sans-serif; color: #344f53; margin: 4pt 0 11pt; }
+.bibliography { font-size: 10.75pt; line-height: 1.22; }
+.bibliography p { padding-left: 13pt; text-indent: -13pt; margin: 0 0 6pt; }
+a { color: #085a69; text-decoration: underline; text-decoration-thickness: .45pt; text-underline-offset: .13em; }
+a:focus { outline: 2px solid #97421c; outline-offset: 2px; }
+code { font: .92em Carlito, sans-serif; color: #144e50; overflow-wrap: anywhere; }
+table { width: 100%; font: 10.55pt/1.18 Carlito, sans-serif;
+  font-variant-numeric: lining-nums tabular-nums;
+  border-spacing: 0; border-collapse: collapse; margin: 11pt 0 6pt; break-inside: avoid; }
+caption { font: bold 11.65pt/1.23 Carlito, sans-serif; color: #154d50;
+  text-align: left; padding-bottom: 5pt; }
+th, td { border-bottom: .5pt solid #b7c8c6; padding: 3.65pt 5pt; }
+thead th { background: #e6f1ef; color: #133b3e; vertical-align: bottom;
+  border-top: 1pt solid #287272; border-bottom: .8pt solid #327677; }
+tbody th { font-weight: normal; text-align: left; }
+td, tbody th { vertical-align: top; }
+tr:last-child > * { border-bottom: .9pt solid #317471; }
+td[style*="right"] { white-space: nowrap; }
+img { display: block; width: 100%; height: auto; margin: 6pt auto 3pt; }
+@media print {
+  .skip { display: none; }
+  p { orphans: 2; widows: 2; }
+}
+@media screen {
+  body { font-size: 1.14rem; line-height: 1.55; max-width: 43rem; margin: auto; padding: 2rem 1.3rem; }
+  .page { border-top: .09rem solid #65938f; margin-top: 2rem; padding-top: 1.5rem; }
+  .subtitle, .abstract, .bibliography { font-size: 1.1rem; }
+  .note { font-size: 1rem; }
+  .table-wrap { overflow-x: auto; }
+  .table-wrap:focus { outline: 2px solid #97421c; }
+  h1 { font-size: 2.45rem; text-wrap: balance; }
+  h2 { font-size: 1.7rem; }
+  h3 { font-size: 1.3rem; }
+  table, caption { font-size: 1rem; }
+  p, td, th { overflow-wrap: break-word; }
+  table { min-width: 32rem; }
+  nav ol { padding-left: 1.5rem; }
+  summary { font: bold 1rem Carlito, sans-serif; cursor: pointer; color: #134646; }
+  nav { margin-bottom: 1.2rem; }
+}

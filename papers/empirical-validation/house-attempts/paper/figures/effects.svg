@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="800" height="321" viewBox="0 0 800 321">
+<title id="title">Changes in passage per submitted proposal</title>
+<desc id="desc">Percentage points and simultaneous 95% intervals. Threshold −16.58 (−18.41 to −14.76). Amendment +17.59 (+15.77 to +19.42). Return +16.68 (+14.85 to +18.50). T × A −10.58 (−12.41 to −8.76). T × R +22.13 (+20.30 to +23.95). A × R +10.90 (+9.07 to +12.72). T × A × R +15.75 (+13.93 to +17.57).</desc>
+<rect width="800" height="321" fill="white"/>
+<g font-family="Carlito, sans-serif" font-size="19" fill="#173439">
+<path d="M170.0,8 V274" stroke="#c3d5d3" stroke-width="1.5"/>
+<text x="170.0" y="303" text-anchor="middle">−20</text>
+<path d="M282.5,8 V274" stroke="#c3d5d3" stroke-width="1.5"/>
+<text x="282.5" y="303" text-anchor="middle">−10</text>
+<path d="M395.0,8 V274" stroke="#536969" stroke-width="1.5"/>
+<text x="395.0" y="303" text-anchor="middle">0</text>
+<path d="M507.5,8 V274" stroke="#c3d5d3" stroke-width="1.5"/>
+<text x="507.5" y="303" text-anchor="middle">10</text>
+<path d="M620.0,8 V274" stroke="#c3d5d3" stroke-width="1.5"/>
+<text x="620.0" y="303" text-anchor="middle">20</text>
+<path d="M4,122 H791" stroke="#c3d5d3" stroke-width="1.5"/>
+<text x="790" y="303" text-anchor="end">points</text>
+<text x="5" y="31">Threshold</text>
+<path d="M187.93,18 v14 m0,-7 H228.95 m0,-7 v14" stroke="#8d3718" stroke-width="3" fill="none"/>
+<rect x="202.44" y="19" width="12" height="12" fill="#8d3718"/>
+<text x="790" y="31" text-anchor="end">−16.58</text>
+<text x="5" y="68">Amendment</text>
+<path d="M572.42,55 v14 m0,-7 H613.44 m0,-7 v14" stroke="#07665f" stroke-width="3" fill="none"/>
+<circle cx="592.93" cy="62" r="7" fill="#07665f"/>
+<text x="790" y="68" text-anchor="end">+17.59</text>
+<text x="5" y="105">Return</text>
+<path d="M562.11,92 v14 m0,-7 H603.12 m0,-7 v14" stroke="#07665f" stroke-width="3" fill="none"/>
+<circle cx="582.62" cy="99" r="7" fill="#07665f"/>
+<text x="790" y="105" text-anchor="end">+16.68</text>
+<text x="5" y="152">T × A</text>
+<path d="M255.43,139 v14 m0,-7 H296.45 m0,-7 v14" stroke="#8d3718" stroke-width="3" fill="none"/>
+<rect x="269.94" y="140" width="12" height="12" fill="#8d3718"/>
+<text x="790" y="152" text-anchor="end">−10.58</text>
+<text x="5" y="189">T × R</text>
+<path d="M623.4,176 v14 m0,-7 H664.41 m0,-7 v14" stroke="#07665f" stroke-width="3" fill="none"/>
+<circle cx="643.91" cy="183" r="7" fill="#07665f"/>
+<text x="790" y="189" text-anchor="end">+22.13</text>
+<text x="5" y="226">A × R</text>
+<path d="M497.07,213 v14 m0,-7 H538.09 m0,-7 v14" stroke="#07665f" stroke-width="3" fill="none"/>
+<circle cx="517.58" cy="220" r="7" fill="#07665f"/>
+<text x="790" y="226" text-anchor="end">+10.90</text>
+<text x="5" y="263">T × A × R</text>
+<path d="M551.68,250 v14 m0,-7 H592.7 m0,-7 v14" stroke="#07665f" stroke-width="3" fill="none"/>
+<circle cx="572.19" cy="257" r="7" fill="#07665f"/>
+<text x="790" y="263" text-anchor="end">+15.75</text>
+</g></svg>

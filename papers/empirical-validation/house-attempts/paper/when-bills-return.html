@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When House bills return to the floor</title>
+<style>
+/* Print layout and a self-contained reading version. */
+@page {
+  size: letter;
+  margin: .89in .98in .83in;
+  @top-left {
+    width: 64%;
+    content: string(short);
+    color: #23474b; font: bold 10pt Carlito, sans-serif;
+    vertical-align: bottom; padding-bottom: 6pt; border-bottom: 1pt solid #277170;
+    margin-bottom: 12pt;
+  }
+  @top-right {
+    width: 36%;
+    content: string(part);
+    color: #38565b; font: 10pt Carlito, sans-serif;
+    vertical-align: bottom; padding-bottom: 6pt; border-bottom: 1pt solid #277170;
+    margin-bottom: 12pt;
+  }
+  @bottom-left {
+    width: 85%;
+    content: "U.S. House of Representatives   /   116th–118th Congresses";
+    color: #405960; font: 9.5pt Carlito, sans-serif; vertical-align: top;
+    border-top: .6pt solid #acbfbe; margin-top: 14pt; padding-top: 6pt;
+  }
+  @bottom-right {
+    width: 15%;
+    content: counter(page) "   /   " counter(pages);
+    color: #23474b; font: bold 10pt Carlito, sans-serif; vertical-align: top;
+    border-top: .6pt solid #acbfbe; margin-top: 14pt; padding-top: 6pt;
+  }
+}
+:root {
+  color: #17292c; background: white; font: 12.2pt/1.38 "STIX Two Text", Georgia, serif;
+  font-variant-numeric: lining-nums tabular-nums;
+  string-set: short "When House bills return to the floor";
+}
+body { margin: 0; string-set: part "Research article"; }
+body.supplement { string-set: part "Evidence supplement"; }
+h1, h2, h3, strong { color: #12383e; }
+h1, h2, h3 { break-after: avoid; margin: 0 0 9pt; }
+h1 { font-size: 26pt; line-height: 1.12; letter-spacing: -.35pt; }
+h2 { font-size: 21pt; line-height: 1.12; letter-spacing: -.2pt; margin-bottom: 13pt; }
+h3 { font: bold 13.3pt/1.18 Carlito, sans-serif; margin: 12pt 0 6pt; color: #145457; }
+p, ul, ol { margin: 0 0 8.5pt; }
+li { margin-bottom: 4pt; }
+.page { break-before: page; }
+.subtitle { color: #175b5d; font: 15pt/1.25 Carlito, sans-serif; margin-bottom: 17pt; }
+.abstract { padding: 9pt 0 2pt; border-top: 1.5pt solid #1d6261; border-bottom: .75pt solid #7a9c9c;
+  margin: 0 0 18pt; font-size: 12pt; }
+.note { font: 10.25pt/1.24 Carlito, sans-serif; color: #344f53; margin: 4pt 0 11pt; }
+.bibliography { font-size: 10.75pt; line-height: 1.22; }
+.bibliography p { padding-left: 13pt; text-indent: -13pt; margin: 0 0 6pt; }
+a { color: #085a69; text-decoration: underline; text-decoration-thickness: .45pt; text-underline-offset: .13em; }
+a:focus { outline: 2px solid #97421c; outline-offset: 2px; }
+code { font: .92em Carlito, sans-serif; color: #144e50; overflow-wrap: anywhere; }
+table { width: 100%; font: 10.55pt/1.18 Carlito, sans-serif;
+  font-variant-numeric: lining-nums tabular-nums;
+  border-spacing: 0; border-collapse: collapse; margin: 11pt 0 6pt; break-inside: avoid; }
+caption { font: bold 11.65pt/1.23 Carlito, sans-serif; color: #154d50;
+  text-align: left; padding-bottom: 5pt; }
+th, td { border-bottom: .5pt solid #b7c8c6; padding: 3.65pt 5pt; }
+thead th { background: #e6f1ef; color: #133b3e; vertical-align: bottom;
+  border-top: 1pt solid #287272; border-bottom: .8pt solid #327677; }
+tbody th { font-weight: normal; text-align: left; }
+td, tbody th { vertical-align: top; }
+tr:last-child > * { border-bottom: .9pt solid #317471; }
+td[style*="right"] { white-space: nowrap; }
+img { display: block; width: 100%; height: auto; margin: 6pt auto 3pt; }
+@media print {
+  .skip { display: none; }
+  p { orphans: 2; widows: 2; }
+}
+@media screen {
+  body { font-size: 1.14rem; line-height: 1.55; max-width: 43rem; margin: auto; padding: 2rem 1.3rem; }
+  .page { border-top: .09rem solid #65938f; margin-top: 2rem; padding-top: 1.5rem; }
+  .subtitle, .abstract, .bibliography { font-size: 1.1rem; }
+  .note { font-size: 1rem; }
+  .table-wrap { overflow-x: auto; }
+  .table-wrap:focus { outline: 2px solid #97421c; }
+  h1 { font-size: 2.45rem; text-wrap: balance; }
+  h2 { font-size: 1.7rem; }
+  h3 { font-size: 1.3rem; }
+  table, caption { font-size: 1rem; }
+  p, td, th { overflow-wrap: break-word; }
+  table { min-width: 32rem; }
+  nav ol { padding-left: 1.5rem; }
+  summary { font: bold 1rem Carlito, sans-serif; cursor: pointer; color: #134646; }
+  nav { margin-bottom: 1.2rem; }
+}
+</style>
+</head>
+<body class="article">
+<nav class="skip" aria-label="Contents"><details><summary>Contents</summary><ol><li><a href="#the-same-count-different-bills">The same count, different bills</a></li>
+<li><a href="#selection-precedes-the-vote">Selection precedes the vote</a></li>
+<li><a href="#from-introductions-to-questions">From introductions to questions</a></li>
+<li><a href="#how-a-bill-acquires-a-second-procedure">How a bill acquires a second procedure</a></li>
+<li><a href="#the-exchange-hidden-by-an-unchanged-count">The exchange hidden by an unchanged count</a></li>
+<li><a href="#eight-defeats-followed-by-passage">Eight defeats followed by passage</a></li>
+<li><a href="#a-retrospective-test-of-first-procedure">A retrospective test of first procedure</a></li>
+<li><a href="#which-benchmarks-survive-the-new-unit">Which benchmarks survive the new unit?</a></li>
+<li><a href="#a-controlled-comparison-of-floor-rules">A controlled comparison of floor rules</a></li>
+<li><a href="#what-makes-a-second-chance-consequential">What makes a second chance consequential?</a></li>
+<li><a href="#what-the-evidence-supports">What the evidence supports</a></li>
+<li><a href="#references">References</a></li></ol></details></nav>
+<main>
+<h1 id="when-house-bills-return-to-the-floor">When House bills return to the floor</h1>
+<div class="subtitle">
+<p>Measuring procedural choice in the 116th–118th Congresses</p>
+</div>
+<div class="abstract">
+<p><strong>Abstract.</strong> Does a bill associated with two floor procedures receive two chances to pass? We link actions, adopted orders, printed proceedings and votes for 29,335 House bills introduced in three Congresses. A bill-level screen identifies 42 bills associated with both suspension and a special rule. Only seven received passage attempts by both routes. The screen also misses an eighth case. For a narrower question, one action code identifies the exact set of 1,797 bills with decided suspension passage motions. Among 19 suspension defeats, eight bills returned and passed under closed rules. Six returned with matching normalized text. Seven passed with tallies still short of two thirds. In a retrospective comparison on the 118th Congress, the previous Congress's first-procedure shares outperform a sequential forecast. A separate paired simulation shows how nearly equal passage rates can conceal different winning proposals. Research on agenda access, procedural choice and legislative success calls for different units of observation.</p>
+</div>
+<h2 id="the-same-count-different-bills">The same count, different bills</h2>
+<p>Four bills in the 118th Congress appear to have used both suspension and a special rule in the House agenda-control benchmark preserved in the replication archive. Four also qualify when we require direct evidence of both procedures in the House. The counts agree. One bill leaves the set and another takes its place. Only <strong>one</strong> of the four received a second chance at passage after defeat.</p>
+<p>That bill, H.R. 9495, lost with 256 yeas on November 12, 2024. It won with 219 nine days later. The House had changed the threshold and the text. The two recorded votes show who changed position, yet they cannot tell us how the same members would have voted on the original proposal under the second rule.</p>
+<p>We ask three questions. Which floor events survive aggregation to the bill? Does distinguishing the steps improve an exposed historical prediction? In a controlled simulation, which proposals win when the first threshold, amendment opportunity or right to return changes? Only the last comparison holds proposals, preferences and shocks fixed.</p>
+<section id="selection-precedes-the-vote" class="page">
+<h2>Selection precedes the vote</h2>
+<p>Suspension ordinarily combines an up-or-down decision with a two-thirds requirement and no separate opportunity to amend the motion on the floor. A special rule can prescribe a substitute, delimit amendments and provide a route to a majority vote. A recorded majority on a failed suspension illustrates the arithmetic. It says little about the availability of a second route.</p>
+<p>Bussing (2021) finds that vulnerable majority incumbents disproportionately benefit from the suspension agenda. Bussing and Treul (2022) associate minority opposition in committee with lower chances of floor consideration. A sample of successful final votes therefore conditions on choices that are themselves of interest. The recording decision creates further selection. Clinton and Lapinski (2008) document the distance between the set of public laws and the roll-call record. Ainsley et al. (2020) show why even readily available roll calls can form a selective sample.</p>
+<h3 id="permission-exercise-and-policy">Permission, exercise and policy</h3>
+<p>Dion and Huber (1996) connect restrictive rule assignments to relative preferences on the floor and in committees. The comparison with an informational account varies by Congress. The ensuing exchange turns on both specification and what the predictor identifies (Dion and Huber 1997, Krehbiel 1997). Monroe and Robinson (2008) find evidence of majority-favoring outcomes in final-passage cut points. Lynch, Madonna and Roberts (2016) find mixed support for concessions to moderates in the choice of amendments. A rule, an amendment opportunity and a change to the text warrant separate observations.</p>
+<p>Linked congressional data facilitate comparisons across documents (Delano, Rudkin and Kim 2025). Text reuse can reveal a proposal's survival in another bill (Wilkerson, Smith and Stramp 2015, Casas, Denny and Wilkerson 2020). Here we follow the opposite problem. The <strong>bill identifier stays fixed</strong> while the question, threshold or policy changes.</p>
+<p>Hudiburg (2022, 2025a, 2025b) already counts suspension defeats and bills that subsequently pass under special rules. We use these counts as a benchmark, link the individual motions to text and member votes, and measure which inferences change when a researcher starts with the bill, the first question or the full sequence of decisions.</p>
+</section>
+<section id="from-introductions-to-questions" class="page">
+<h2>From introductions to questions</h2>
+<p>The frame comprises 29,335 H.R. measures in the 116th, 117th and 118th Congresses. We use each bill's congressional identifier and close the history at the end of its Congress. A <strong>direct passage attempt</strong> begins with substantive consideration or a motion to pass. Postponement, resumed debate and a deferred vote can belong to one attempt. A new motion after withdrawal or defeat starts another. A direct decision on a Senate change or conference report enters the subsequent history.</p>
+<p>A 20-bill development sample fixed by hash and stratum supplied the initial tests. We expanded to all 38 bills originally marked mixed in the first two Congresses, keeping two known examples from the 118th outside the sample. We fixed the coding rules before the remaining census. We report the later discovery of a withdrawal separately. All frequencies below use the full frame.</p>
+<div class="table-wrap" role="region" aria-labelledby="table-1" tabindex="0">
+<table><caption id="table-1">Table 1. From bills to attempts and back to bills</caption>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;">Congress</th>
+<th scope="col" style="text-align: right;">Introduced</th>
+<th scope="col" style="text-align: right;">Direct access</th>
+<th scope="col" style="text-align: right;">Passage rows</th>
+<th scope="col" style="text-align: right;">Failed votes</th>
+<th scope="col" style="text-align: right;">Returns</th>
+<th scope="col" style="text-align: right;">Bills passed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="text-align: left;">116th</th>
+<td style="text-align: right;">9,062</td>
+<td style="text-align: right;">778</td>
+<td style="text-align: right;">781</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">777</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">117th</th>
+<td style="text-align: right;">9,709</td>
+<td style="text-align: right;">723</td>
+<td style="text-align: right;">901</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">719</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">118th</th>
+<td style="text-align: right;">10,564</td>
+<td style="text-align: right;">676</td>
+<td style="text-align: right;">679</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">660</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;"><strong>Total</strong></th>
+<td style="text-align: right;"><strong>29,335</strong></td>
+<td style="text-align: right;"><strong>2,177</strong></td>
+<td style="text-align: right;"><strong>2,361</strong></td>
+<td style="text-align: right;"><strong>23</strong></td>
+<td style="text-align: right;"><strong>8</strong></td>
+<td style="text-align: right;"><strong>2,156</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="note">
+<p>Access and passage count distinct bills. Passage rows count a collective motion once for each included H.R. passage item. Returns follow a failed vote while a later House passage business day remains in that Congress. All 23 failures meet this condition. Five open proceedings lack a final passage decision.</p>
+</div>
+<h3 id="a-collective-motion-has-a-different-denominator">A collective motion has a different denominator</h3>
+<p>In the 117th, 172 individual proceedings were vacated and the same bills advanced on collective motions. Seventeen collective rolls covered 191 items. Two involved H.R. concurrence, nine involved Senate bills and eight involved House resolutions. The remaining 172 passage items each have a result but share their vote with the rest of the group. Assigning the collective tally to every bill would manufacture individual support data.</p>
+<p>Across all three Congresses the passage rows include 910 individual recorded votes, 1,041 voice votes and 56 consent decisions. Adding 172 collective passage items yields 2,179 decisions, of which 23 failed. The remaining 182 rows record vacatur, withdrawal, recommittal without passage or an open proceeding.</p>
+</section>
+<section id="how-a-bill-acquires-a-second-procedure" class="page">
+<h2>How a bill acquires a second procedure</h2>
+<p>The original screen combined a special-rule grant with a suspension marker in the bill history. We ask two narrower questions. Were both procedures <strong>used directly</strong>, including decisions on Senate changes and conference reports? Were both used <strong>for passage</strong>? Orders that give a bill legal effect through another vote enter a separate carrier series.</p>
+<div class="table-wrap" role="region" aria-labelledby="table-2" tabindex="0">
+<table><caption id="table-2">Table 2. Agreement in the identities of mixed-route bills</caption>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;">Congress</th>
+<th scope="col" style="text-align: right;">Original</th>
+<th scope="col" style="text-align: right;">Both used directly</th>
+<th scope="col" style="text-align: right;">In both sets</th>
+<th scope="col" style="text-align: right;">Both for passage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="text-align: left;">116th</th>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">117th</th>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">118th</th>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;"><strong>Total</strong></th>
+<td style="text-align: right;"><strong>42</strong></td>
+<td style="text-align: right;"><strong>28</strong></td>
+<td style="text-align: right;"><strong>14</strong></td>
+<td style="text-align: right;"><strong>8</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="note">
+<p>The intersection in column four compares the two preceding columns. Seven of the eight passage cases occur in the original 42. Adding H.R. 6531 in the 117th completes the set.</p>
+</div>
+<h3 id="twenty-eight-direct-combinations">Twenty-eight direct combinations</h3>
+<p>Thirteen bills passed under suspension before a special rule governed concurrence. Six went in the other direction on concurrence and one went from a special rule to suspension on a conference report. Only the remaining eight had both passage routes. In these Congresses each such bill first failed under suspension and later passed under a closed rule. That equivalence is contingent. A withdrawal and renewed motion could also put two procedures in a bill's passage history.</p>
+<h3 id="twenty-eight-original-labels-drop-out">Twenty-eight original labels drop out</h3>
+<p>Twenty-seven bills inherited suspension language from a description of an order that also made the bill eligible for consideration. For example, § 1 of <a href="https://www.govinfo.gov/content/pkg/BILLS-116hres172eh/html/BILLS-116hres172eh.htm">H. Res. 172</a> governed H.R. 1 in the 116th. Section 5 addressed suspension business separately. The bill record repeated the language in a report entry and a floor summary. Two mentions of one order provide no second motion.</p>
+<p>The remaining case, H.R. 4366, illustrates why even a correct link to a bill can attach the wrong chamber's action or another measure's vote. The next comparison follows that bill and the one taking its place in the 118th.</p>
+</section>
+<section id="the-exchange-hidden-by-an-unchanged-count" class="page">
+<h2>The exchange hidden by an unchanged count</h2>
+<div class="table-wrap" role="region" aria-labelledby="table-3" tabindex="0">
+<table><caption id="table-3">Table 3. The five bills in either 118th mixed set</caption>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;">H.R.</th>
+<th scope="col" style="text-align: left;">Original</th>
+<th scope="col" style="text-align: left;">Direct</th>
+<th scope="col" style="text-align: left;">Sequence of House actions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="text-align: left;">2670</th>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Special rule, suspension on conference report</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">3935</th>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Special rule, suspension on concurrence</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">4366</th>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Special rule, concurrence through a resolution</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">5009</th>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Suspension, special rule on concurrence</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">9495</th>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Suspension defeat, special rule for passage</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>H.R. 4366.</strong> The House passed the bill on <a href="https://clerk.house.gov/evs/2023/roll380.xml">July 27, 2023</a>. The <a href="https://www.govinfo.gov/bulkdata/BILLSTATUS/118/hr/BILLSTATUS-118hr4366.xml">November 1 entry</a> about suspension records a moot reconsideration motion in the Senate involving amendment 1092. On March 6, 2024, the House used suspension to adopt <a href="https://www.govinfo.gov/content/pkg/BILLS-118hres1061eh/html/BILLS-118hres1061eh.htm">H. Res. 1061</a>. Section 1 deemed the House to have concurred with a further amendment. The <a href="https://clerk.house.gov/evs/2024/roll064.xml">339–85 vote</a> was on the resolution. The legal effect belongs in the bill's history, the tally on the resolution. Counting carrier procedures restores the mixed label for an entirely different reason.</p>
+<p><strong>H.R. 5009.</strong> The House passed this bill under suspension on <a href="https://www.govinfo.gov/content/pkg/CREC-2024-02-05/pdf/CREC-2024-02-05-house.pdf#page=16">February 5, 2024</a>. Section 3 of <a href="https://www.govinfo.gov/content/pkg/BILLS-118hres1612eh/html/BILLS-118hres1612eh.htm">H. Res. 1612</a> later authorized a direct motion on the Senate amendment. The House <a href="https://clerk.house.gov/evs/2024/roll500.xml">decided that question</a> on December 11. It used both procedures without retrying passage.</p>
+<h3 id="where-a-single-code-suffices">Where a single code suffices</h3>
+<p>The BillStatus code <strong>H30300</strong> in the suspension extract retrieves all 1,797 bills with a decided suspension passage motion, with zero extra bills in this frame. The counts in the three CRS reports agree exactly. The code misses seven bills that used suspension only on later questions and one bill with an initial motion but no decision.</p>
+<p>The exception surfaced <strong>after scoring</strong>. H.R. 978 in the 117th appears in a <a href="https://www.govinfo.gov/content/pkg/CREC-2021-07-26/pdf/CREC-2021-07-26-house.pdf#page=30">July 26 motion</a> and a <a href="https://www.govinfo.gov/content/pkg/CREC-2021-09-29/pdf/CREC-2021-09-29-house.pdf#page=41">September 29 withdrawal</a>. It raises the number of bills first attempted under suspension to 1,798. Both the initial and expanded results are retained.</p>
+</section>
+<section id="eight-defeats-followed-by-passage" class="page">
+<h2>Eight defeats followed by passage</h2>
+<p>Sixteen of the 19 suspension defeats had more yeas than nays. Eight of those sixteen returned. All eight passed. None of the three remaining suspension defeats or four majority defeats returned. Reading only the winning roll would erase both the prior loss and the selection of which bills to bring back.</p>
+<div class="table-wrap" role="region" aria-labelledby="table-4" tabindex="0">
+<table><caption id="table-4">Table 4. Passage tallies and changes in the yes column</caption>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;">H.R.</th>
+<th scope="col" style="text-align: right;">First vote</th>
+<th scope="col" style="text-align: right;">Return vote</th>
+<th scope="col" style="text-align: right;">To yes</th>
+<th scope="col" style="text-align: right;">To no</th>
+<th scope="col" style="text-align: right;">Other net</th>
+<th scope="col" style="text-align: left;">Text</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="text-align: left;">549</th>
+<td style="text-align: right;"><a href="https://clerk.house.gov/evs/2019/roll498.xml">268–154</a></td>
+<td style="text-align: right;"><a href="https://clerk.house.gov/evs/2019/roll514.xml">272–158</a></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">+2</td>
+<td style="text-align: left;">Match</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">239</th>
+<td style="text-align: right;"><a href="https://clerk.house.gov/evs/2021/roll160.xml">240–188</a></td>
+<td style="text-align: right;"><a href="https://clerk.house.gov/evs/2021/roll184.xml">245–181</a></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">+1</td>
+<td style="text-align: left;">Match</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">1443</th>
+<td style="text-align: right;"><a href="https://clerk.house.gov/evs/2021/roll162.xml">248–177</a></td>
+<td style="text-align: right;"><a href="https://clerk.house.gov/evs/2021/roll182.xml">252–176</a></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">+2</td>
+<td style="text-align: left;">Match</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">1629</th>
+<td style="text-align: right;"><a href="https://clerk.house.gov/evs/2021/roll134.xml">250–168</a></td>
+<td style="text-align: right;"><a href="https://clerk.house.gov/evs/2021/roll150.xml">402–23</a></td>
+<td style="text-align: right;">145</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">+7</td>
+<td style="text-align: left;">Match</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">2116</th>
+<td style="text-align: right;"><a href="https://clerk.house.gov/evs/2022/roll048.xml">235–188</a></td>
+<td style="text-align: right;"><a href="https://clerk.house.gov/evs/2022/roll082.xml">235–189</a></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">+1</td>
+<td style="text-align: left;">Match</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">6531</th>
+<td style="text-align: right;"><a href="https://clerk.house.gov/evs/2022/roll163.xml">262–156</a></td>
+<td style="text-align: right;"><a href="https://clerk.house.gov/evs/2022/roll211.xml">258–165</a></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">+6</td>
+<td style="text-align: left;">Changed</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">6538</th>
+<td style="text-align: right;"><a href="https://clerk.house.gov/evs/2022/roll289.xml">259–162</a></td>
+<td style="text-align: right;"><a href="https://clerk.house.gov/evs/2022/roll307.xml">260–169</a></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">+2</td>
+<td style="text-align: left;">Match</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">9495</th>
+<td style="text-align: right;"><a href="https://clerk.house.gov/evs/2024/roll458.xml">256–145</a></td>
+<td style="text-align: right;"><a href="https://clerk.house.gov/evs/2024/roll477.xml">219–184</a></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">−3</td>
+<td style="text-align: left;">Changed</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="note">
+<p>Clerk tallies are yeas–nays. H.R. 549 belongs to the 116th, H.R. 9495 to the 118th and the others to the 117th. Switches count members with binary votes on both rolls. Other net measures entry into the yes column from outside binary voting minus exit to those states. Text compares normalized printed bodies. All return texts match their House engrossments under that comparison.</p>
+</div>
+<p><strong>Only H.R. 1629</strong> cleared two thirds on return. Its text matched, yet 145 members switched from no to yes. The reverse movement on H.R. 9495 is also visible. Thirty-four switched from yes to no, none switched the other way, eleven entered the yes column from outside binary voting and fourteen left it that way.</p>
+<p><a href="https://www.govinfo.gov/content/pkg/BILLS-118hres1576eh/html/BILLS-118hres1576eh.htm">H.R. 9495</a> lost the special provision on interest on overpayments in proposed § 7511(c). <a href="https://www.govinfo.gov/content/pkg/BILLS-117hres1119eh/html/BILLS-117hres1119eh.htm">H.R. 6531</a> added a decennial census alternative when the relevant American Community Survey data were unavailable. Both bills lost yeas on return. Matching letters and digits can miss significant punctuation, and an exact textual match cannot fix preferences or participation. These eight comparisons do not identify how many bills would have won had the first threshold been lower.</p>
+</section>
+<section id="a-retrospective-test-of-first-procedure" class="page">
+<h2>A retrospective test of first procedure</h2>
+<p>Our primary historical score is total variation in <strong>first procedures</strong> among bills that received a direct attempt. We take half the sum of the absolute differences between predicted and observed shares across special rule, suspension and other. It is the fraction of probability mass that must be moved to recover the observed distribution. On a binary outcome the score reduces to absolute rate error.</p>
+<p>The previous-Congress comparator carries the 117th shares forward. The pooled comparator combines 116th and 117th observations on the relevant denominator. A sequential model estimates access, first route, first disposition and subsequent opportunities. At introduction it uses only the sponsor's party relative to the opening majority and the half-year of introduction. It shrinks each cell toward the corresponding training distribution. For first procedure the prior has the weight of 20 observations. The supplement specifies the other stages.</p>
+<p>We average first-route predictions over the <strong>observed eligible bills</strong>. Thus the test conditions on access. For returns the model also knows the procedure of the failed vote. For access and passage it receives the complete introduction mix. These are aggregate predictions. Even an exact distribution could assign every rare event to the wrong bill.</p>
+<div class="table-wrap" role="region" aria-labelledby="table-5" tabindex="0">
+<table><caption id="table-5">Table 5. First direct passage procedure in the 118th, percent of 676 bills</caption>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;">Route</th>
+<th scope="col" style="text-align: right;">Observed</th>
+<th scope="col" style="text-align: right;">Previous</th>
+<th scope="col" style="text-align: right;">Pooled</th>
+<th scope="col" style="text-align: right;">Sequential</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="text-align: left;">Special rule</th>
+<td style="text-align: right;">19.23</td>
+<td style="text-align: right;">14.52</td>
+<td style="text-align: right;">12.72</td>
+<td style="text-align: right;">13.13</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Suspension</th>
+<td style="text-align: right;">80.62</td>
+<td style="text-align: right;">84.09</td>
+<td style="text-align: right;">83.48</td>
+<td style="text-align: right;">82.80</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Other</th>
+<td style="text-align: right;">0.15</td>
+<td style="text-align: right;">1.38</td>
+<td style="text-align: right;">3.80</td>
+<td style="text-align: right;">4.06</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="note">
+<p>Observed counts are 130, 545 and 1. Estimates are rounded only for display. The older simulator does not produce an ordered first procedure.</p>
+</div>
+<h3 id="a-reversal-across-congresses">A reversal across Congresses</h3>
+<p>On the 117th, using the 116th for training, sequential error was 0.04447 against 0.04658 for carried-forward shares. On the 118th, sequential error rose to <strong>0.06096</strong> against <strong>0.04708</strong>. All three predictors understated the special-rule share. Weighting the sequential forecast by predicted access over all introductions increased the error to 0.07102.</p>
+<p>The 118th results were already known when the study began. The observed reversal measures retrospective agreement across two transitions. It supplies no sampling distribution for future Congresses.</p>
+</section>
+<section id="which-benchmarks-survive-the-new-unit" class="page">
+<h2>Which benchmarks survive the new unit?</h2>
+<p>The original simulator made a single scheduling decision. It could assign both route labels to an admitted bill without changing its inner vote threshold or amendment rights. We preserve that benchmark, including the selection over 1,445 candidate configurations, the 20 development seeds and the 30 test seeds. The original route tolerance of 0.100 was set after the shift in historical shares was visible.</p>
+<div class="table-wrap" role="region" aria-labelledby="table-6" tabindex="0">
+<table><caption id="table-6">Table 6. Error by target in the 118th Congress</caption>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;">Target</th>
+<th scope="col" style="text-align: right;">Unit count</th>
+<th scope="col" style="text-align: right;">Previous</th>
+<th scope="col" style="text-align: right;">Pooled</th>
+<th scope="col" style="text-align: right;">Original</th>
+<th scope="col" style="text-align: right;">Sequential</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="text-align: left;">Original four routes</th>
+<td style="text-align: right;">676</td>
+<td style="text-align: right;">0.06876</td>
+<td style="text-align: right;">0.08454</td>
+<td style="text-align: right;">0.11047</td>
+<td style="text-align: right;">n/a</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Senate fix only</th>
+<td style="text-align: right;">676</td>
+<td style="text-align: right;">0.07024</td>
+<td style="text-align: right;">0.08602</td>
+<td style="text-align: right;">0.11195</td>
+<td style="text-align: right;">n/a</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">First route</th>
+<td style="text-align: right;">676</td>
+<td style="text-align: right;">0.04708</td>
+<td style="text-align: right;">0.06506</td>
+<td style="text-align: right;">n/a</td>
+<td style="text-align: right;">0.06096</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Any direct route</th>
+<td style="text-align: right;">676</td>
+<td style="text-align: right;">0.04827</td>
+<td style="text-align: right;">0.06543</td>
+<td style="text-align: right;">n/a</td>
+<td style="text-align: right;">0.06146</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Floor access</th>
+<td style="text-align: right;">10,564</td>
+<td style="text-align: right;">0.01048</td>
+<td style="text-align: right;">0.01597</td>
+<td style="text-align: right;">0.00119</td>
+<td style="text-align: right;">0.01488</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">House passage</th>
+<td style="text-align: right;">10,564</td>
+<td style="text-align: right;">0.01158</td>
+<td style="text-align: right;">0.01722</td>
+<td style="text-align: right;">n/a</td>
+<td style="text-align: right;">0.01613</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Return after defeat</th>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">0.67308</td>
+<td style="text-align: right;">0.62308</td>
+<td style="text-align: right;">n/a</td>
+<td style="text-align: right;">0.62212</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="note">
+<p>Lower is closer. The first four rows use total variation among eligible bills. The last three use absolute error per introduction or per at-risk failure. Any direct route distinguishes special only, suspension only, both and neither. An unavailable target is marked n/a.</p>
+</div>
+<p>The original simulator came closest on floor access. It passed the checks for committee advancement, floor access and restrictive special rules but missed the route tolerance. Moving H.R. 4366 from mixed to special only increases the error. This single chamber correction leaves all other assignments intact. Rebuilding the routes from motions changes membership again.</p>
+<p>Only one of 13 failures in the 118th led to a return, compared with seven of ten in development. The sequential model predicted 69.90% and the observed share was 7.69%. One reassignment changes the observed rate by 7.69 percentage points, enough to dwarf the difference between the pooled and sequential scores. Even that change leaves a large error. The close floor access prediction in the original benchmark offers little guidance about this rare transition.</p>
+</section>
+<section id="a-controlled-comparison-of-floor-rules" class="page">
+<h2>A controlled comparison of floor rules</h2>
+<p>Historical votes cannot say which bills would have passed if the procedure alone had changed. We make that comparison in a separate synthetic experiment. Each of 80 generated worlds has 101 voters and 60 proposals. Every proposal reaches the floor against the world's initial policy. Holding that policy fixed isolates the current decision from earlier adoptions. The experiment omits agenda selection.</p>
+<p><strong>T</strong> raises first passage from 51 to 68 votes. <strong>A</strong> permits a majority vote on a move halfway from the proposal toward the chamber median, against the original text. <strong>R</strong> gives each defeat one majority vote on the same floor text with fresh shocks. All arms use the same potential ballots for every proposal, voter, text and stage. Public support, benefit and harm scores remain fixed within proposal. The primary outcome is final passage per submission.</p>
+<div class="table-wrap" role="region" aria-labelledby="table-7" tabindex="0">
+<table><caption id="table-7">Table 7. All eight rule combinations in the reference generator</caption>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;">Active rules</th>
+<th scope="col" style="text-align: right;">Passed</th>
+<th scope="col" style="text-align: right;">Share</th>
+<th scope="col" style="text-align: right;">Extra votes</th>
+<th scope="col" style="text-align: right;">Benefit</th>
+<th scope="col" style="text-align: right;">Harm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="text-align: left;">None</th>
+<td style="text-align: right;">1,003</td>
+<td style="text-align: right;">0.2090</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.137</td>
+<td style="text-align: right;">0.044</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">R</th>
+<td style="text-align: right;">1,200</td>
+<td style="text-align: right;">0.2500</td>
+<td style="text-align: right;">0.791</td>
+<td style="text-align: right;">0.161</td>
+<td style="text-align: right;">0.053</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">A</th>
+<td style="text-align: right;">2,029</td>
+<td style="text-align: right;">0.4227</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">0.252</td>
+<td style="text-align: right;">0.104</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">A, R</th>
+<td style="text-align: right;">2,371</td>
+<td style="text-align: right;">0.4940</td>
+<td style="text-align: right;">1.577</td>
+<td style="text-align: right;">0.285</td>
+<td style="text-align: right;">0.124</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">T</th>
+<td style="text-align: right;">119</td>
+<td style="text-align: right;">0.0248</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.018</td>
+<td style="text-align: right;">0.005</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">T, R</th>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">0.2083</td>
+<td style="text-align: right;">0.975</td>
+<td style="text-align: right;">0.137</td>
+<td style="text-align: right;">0.043</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">T, A</th>
+<td style="text-align: right;">259</td>
+<td style="text-align: right;">0.0540</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">0.038</td>
+<td style="text-align: right;">0.012</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">T, A, R</th>
+<td style="text-align: right;">2,041</td>
+<td style="text-align: right;">0.4252</td>
+<td style="text-align: right;">1.946</td>
+<td style="text-align: right;">0.252</td>
+<td style="text-align: right;">0.104</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="note">
+<p>Per 4,800 paired submissions in each row. Extra votes count amendment and return ballots per submission. Benefit and concentrated harm are generated scores credited on passage and averaged over all submissions. The two scales have no common welfare weight.</p>
+</div>
+<h3 id="a-difference-of-three-bills-hides-397-changes">A difference of three bills hides 397 changes</h3>
+<p>Adding T and R together to the baseline changed the total from 1,003 to 1,000. Of the original winners, 200 lost. Another 197 won. When the same shocks are reused, the second majority vote exactly restores the baseline winners by construction. With fresh shocks the first vote protects those who reach two thirds and subjects everyone else to a new draw.</p>
+</section>
+<section id="what-makes-a-second-chance-consequential" class="page">
+<h2>What makes a second chance consequential?</h2>
+<p>The value of a return depends on the first threshold. Without amendment, the additional ballot rescued 197 proposals after a majority test and 881 after a two-thirds test. Under the higher threshold, even proposals with majority support can reach the second ballot. Holding text and preferences fixed therefore leaves a large interaction between the threshold and the opportunity to return.</p>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9ImltZyIgYXJpYS1sYWJlbGxlZGJ5PSJ0aXRsZSBkZXNjIiB3aWR0aD0iODAwIiBoZWlnaHQ9IjMyMSIgdmlld0JveD0iMCAwIDgwMCAzMjEiPgo8dGl0bGUgaWQ9InRpdGxlIj5DaGFuZ2VzIGluIHBhc3NhZ2UgcGVyIHN1Ym1pdHRlZCBwcm9wb3NhbDwvdGl0bGU+CjxkZXNjIGlkPSJkZXNjIj5QZXJjZW50YWdlIHBvaW50cyBhbmQgc2ltdWx0YW5lb3VzIDk1JSBpbnRlcnZhbHMuIFRocmVzaG9sZCDiiJIxNi41OCAo4oiSMTguNDEgdG8g4oiSMTQuNzYpLiBBbWVuZG1lbnQgKzE3LjU5ICgrMTUuNzcgdG8gKzE5LjQyKS4gUmV0dXJuICsxNi42OCAoKzE0Ljg1IHRvICsxOC41MCkuIFQgw5cgQSDiiJIxMC41OCAo4oiSMTIuNDEgdG8g4oiSOC43NikuIFQgw5cgUiArMjIuMTMgKCsyMC4zMCB0byArMjMuOTUpLiBBIMOXIFIgKzEwLjkwICgrOS4wNyB0byArMTIuNzIpLiBUIMOXIEEgw5cgUiArMTUuNzUgKCsxMy45MyB0byArMTcuNTcpLjwvZGVzYz4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIzMjEiIGZpbGw9IndoaXRlIi8+CjxnIGZvbnQtZmFtaWx5PSJDYXJsaXRvLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE5IiBmaWxsPSIjMTczNDM5Ij4KPHBhdGggZD0iTTE3MC4wLDggVjI3NCIgc3Ryb2tlPSIjYzNkNWQzIiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8dGV4dCB4PSIxNzAuMCIgeT0iMzAzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7iiJIyMDwvdGV4dD4KPHBhdGggZD0iTTI4Mi41LDggVjI3NCIgc3Ryb2tlPSIjYzNkNWQzIiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8dGV4dCB4PSIyODIuNSIgeT0iMzAzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7iiJIxMDwvdGV4dD4KPHBhdGggZD0iTTM5NS4wLDggVjI3NCIgc3Ryb2tlPSIjNTM2OTY5IiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8dGV4dCB4PSIzOTUuMCIgeT0iMzAzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4wPC90ZXh0Pgo8cGF0aCBkPSJNNTA3LjUsOCBWMjc0IiBzdHJva2U9IiNjM2Q1ZDMiIHN0cm9rZS13aWR0aD0iMS41Ii8+Cjx0ZXh0IHg9IjUwNy41IiB5PSIzMDMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjEwPC90ZXh0Pgo8cGF0aCBkPSJNNjIwLjAsOCBWMjc0IiBzdHJva2U9IiNjM2Q1ZDMiIHN0cm9rZS13aWR0aD0iMS41Ii8+Cjx0ZXh0IHg9IjYyMC4wIiB5PSIzMDMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjIwPC90ZXh0Pgo8cGF0aCBkPSJNNCwxMjIgSDc5MSIgc3Ryb2tlPSIjYzNkNWQzIiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8dGV4dCB4PSI3OTAiIHk9IjMwMyIgdGV4dC1hbmNob3I9ImVuZCI+cG9pbnRzPC90ZXh0Pgo8dGV4dCB4PSI1IiB5PSIzMSI+VGhyZXNob2xkPC90ZXh0Pgo8cGF0aCBkPSJNMTg3LjkzLDE4IHYxNCBtMCwtNyBIMjI4Ljk1IG0wLC03IHYxNCIgc3Ryb2tlPSIjOGQzNzE4IiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiLz4KPHJlY3QgeD0iMjAyLjQ0IiB5PSIxOSIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEyIiBmaWxsPSIjOGQzNzE4Ii8+Cjx0ZXh0IHg9Ijc5MCIgeT0iMzEiIHRleHQtYW5jaG9yPSJlbmQiPuKIkjE2LjU4PC90ZXh0Pgo8dGV4dCB4PSI1IiB5PSI2OCI+QW1lbmRtZW50PC90ZXh0Pgo8cGF0aCBkPSJNNTcyLjQyLDU1IHYxNCBtMCwtNyBINjEzLjQ0IG0wLC03IHYxNCIgc3Ryb2tlPSIjMDc2NjVmIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiLz4KPGNpcmNsZSBjeD0iNTkyLjkzIiBjeT0iNjIiIHI9IjciIGZpbGw9IiMwNzY2NWYiLz4KPHRleHQgeD0iNzkwIiB5PSI2OCIgdGV4dC1hbmNob3I9ImVuZCI+KzE3LjU5PC90ZXh0Pgo8dGV4dCB4PSI1IiB5PSIxMDUiPlJldHVybjwvdGV4dD4KPHBhdGggZD0iTTU2Mi4xMSw5MiB2MTQgbTAsLTcgSDYwMy4xMiBtMCwtNyB2MTQiIHN0cm9rZT0iIzA3NjY1ZiIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIi8+CjxjaXJjbGUgY3g9IjU4Mi42MiIgY3k9Ijk5IiByPSI3IiBmaWxsPSIjMDc2NjVmIi8+Cjx0ZXh0IHg9Ijc5MCIgeT0iMTA1IiB0ZXh0LWFuY2hvcj0iZW5kIj4rMTYuNjg8L3RleHQ+Cjx0ZXh0IHg9IjUiIHk9IjE1MiI+VCDDlyBBPC90ZXh0Pgo8cGF0aCBkPSJNMjU1LjQzLDEzOSB2MTQgbTAsLTcgSDI5Ni40NSBtMCwtNyB2MTQiIHN0cm9rZT0iIzhkMzcxOCIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIi8+CjxyZWN0IHg9IjI2OS45NCIgeT0iMTQwIiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIGZpbGw9IiM4ZDM3MTgiLz4KPHRleHQgeD0iNzkwIiB5PSIxNTIiIHRleHQtYW5jaG9yPSJlbmQiPuKIkjEwLjU4PC90ZXh0Pgo8dGV4dCB4PSI1IiB5PSIxODkiPlQgw5cgUjwvdGV4dD4KPHBhdGggZD0iTTYyMy40LDE3NiB2MTQgbTAsLTcgSDY2NC40MSBtMCwtNyB2MTQiIHN0cm9rZT0iIzA3NjY1ZiIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIi8+CjxjaXJjbGUgY3g9IjY0My45MSIgY3k9IjE4MyIgcj0iNyIgZmlsbD0iIzA3NjY1ZiIvPgo8dGV4dCB4PSI3OTAiIHk9IjE4OSIgdGV4dC1hbmNob3I9ImVuZCI+KzIyLjEzPC90ZXh0Pgo8dGV4dCB4PSI1IiB5PSIyMjYiPkEgw5cgUjwvdGV4dD4KPHBhdGggZD0iTTQ5Ny4wNywyMTMgdjE0IG0wLC03IEg1MzguMDkgbTAsLTcgdjE0IiBzdHJva2U9IiMwNzY2NWYiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIvPgo8Y2lyY2xlIGN4PSI1MTcuNTgiIGN5PSIyMjAiIHI9IjciIGZpbGw9IiMwNzY2NWYiLz4KPHRleHQgeD0iNzkwIiB5PSIyMjYiIHRleHQtYW5jaG9yPSJlbmQiPisxMC45MDwvdGV4dD4KPHRleHQgeD0iNSIgeT0iMjYzIj5UIMOXIEEgw5cgUjwvdGV4dD4KPHBhdGggZD0iTTU1MS42OCwyNTAgdjE0IG0wLC03IEg1OTIuNyBtMCwtNyB2MTQiIHN0cm9rZT0iIzA3NjY1ZiIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIi8+CjxjaXJjbGUgY3g9IjU3Mi4xOSIgY3k9IjI1NyIgcj0iNyIgZmlsbD0iIzA3NjY1ZiIvPgo8dGV4dCB4PSI3OTAiIHk9IjI2MyIgdGV4dC1hbmNob3I9ImVuZCI+KzE1Ljc1PC90ZXh0Pgo8L2c+PC9zdmc+Cg==" alt="Figure 1. The threshold lowers passage and the amendment and return switches raise it. The largest two-way interaction is threshold with return, +22.13 percentage points. The supplement gives all seven estimates and intervals." /></p>
+<div class="note">
+<p>Figure 1. Changes in passage per submission in percentage points. Each main effect averages the four comparisons differing in one switch. Interactions are differences of differences. Bars are simultaneous 95% intervals from 4,999 paired resamples of the 80 worlds. They describe simulation variation under the reference specification.</p>
+</div>
+<h3 id="amendment-changes-both-selection-and-text">Amendment changes both selection and text</h3>
+<p>Enabling A alone brought in 1,039 proposals and displaced 13. Among proposals passing under both assignments, 932 passed with different text. Public benefit rose from 0.137 to 0.252 per submission. Concentrated harm rose from 0.044 to 0.104. Because both quantities are fixed for each proposal, these changes come from the composition of the winning set.</p>
+<p>The three main directions recur under stronger polarization and loyalty, concentrated harm and compromise dilution. The threshold-by-return interaction ranges from 9.80 to 44.99 percentage points across those generators. Giving every failure another vote is a design choice. In the historical data most failures never returned.</p>
+</section>
+<section id="what-the-evidence-supports" class="page">
+<h2>What the evidence supports</h2>
+<p><strong>For a count of suspension decisions</strong>, start with the narrow action code and verify its coverage in the period of interest. It agreed with both the ledger and the published counts in these Congresses. That result is a useful limit on the additional work required to measure a simple outcome.</p>
+<p><strong>For a study of access or repeat attempts</strong>, retain the subject of the question, its disposition and the subsequent action. A withdrawal can establish access even when no final tally exists. A suspension vote on a resolution can change the legal state of a bill without becoming a second vote on the bill. A vote on a Senate change can use a second procedure after the first passage already succeeded.</p>
+<p><strong>For a study of policy</strong>, compare the texts. Two of the eight returns changed the printed proposal, and the largest increase in support occurred with matching text. A design that treats procedure as the only change would have to explain changes in participation and recorded positions as well as the choice to return. These cases alone cannot separate those mechanisms.</p>
+<h3 id="limits-and-the-next-test">Limits and the next test</h3>
+<p>We reconciled the status records with independent documentary streams, including a reverse search of the Congressional Record. The streams sometimes share source material. A single AI-assisted workflow made the coding decisions, with no independent human agreement estimate. Five proceedings have no terminal vote, one consent request lacks a recorded response and the order of 33 committee and floor events remains uncertain. None of the stated bounds can detect a motion absent from every source. The supplement reports the unit and sensitivity for each.</p>
+<p>The sequential forecast lost to a simple historical share on the primary comparison. Its large error on returns also survives a one-case change. The results justify preserving the event data independently of this predictor. A separate protocol excludes the potentially exposed 119th. It conditionally reserves a later Congress, subject to a new exposure audit and complete source reconciliation.</p>
+<p>The main empirical gain is the ability to tell which decision a number describes. That distinction also matters in a controlled experiment. An almost unchanged number of winners can coexist with hundreds of different outcomes for individual proposals.</p>
+</section>
+<section id="references" class="page">
+<h2>References</h2>
+<div class="bibliography">
+<p>Ainsley, C., C. J. Carrubba, B. F. Crisp, B. Demirkaya, M. J. Gabel and D. Hadzic. 2020. <a href="https://doi.org/10.1017/S0003055420000192">Roll-call vote selection: Implications for the study of legislative politics</a>. <em>American Political Science Review</em> 114, 691–706.</p>
+<p>Bussing, A. 2021. <a href="https://doi.org/10.1111/lsq.12302">Majority party strategy and suspension of the rules in the House</a>. <em>Legislative Studies Quarterly</em> 46, 921–959.</p>
+<p>Bussing, A. and S. A. Treul. 2022. <a href="https://doi.org/10.1111/lsq.12354">Majority party agenda setting: Picking fights or avoiding them?</a> <em>Legislative Studies Quarterly</em> 47, 605–637.</p>
+<p>Casas, A., M. J. Denny and J. Wilkerson. 2020. <a href="https://doi.org/10.1111/ajps.12472">More effective than we thought: Accounting for legislative hitchhikers reveals a more inclusive and productive lawmaking process</a>. <em>American Journal of Political Science</em> 64, 5–18.</p>
+<p>Clinton, J. D. and J. Lapinski. 2008. <a href="https://doi.org/10.3162/036298008786403097">Laws and roll calls in the U.S. Congress, 1891–1994</a>. <em>Legislative Studies Quarterly</em> 33, 511–541.</p>
+<p>Delano, R., A. Rudkin and I. S. Kim. 2025. <a href="https://doi.org/10.1038/s41597-025-05737-8">Bulk ingestion of congressional actions and materials dataset</a>. <em>Scientific Data</em> 12, 1567.</p>
+<p>Dion, D. and J. D. Huber. 1996. <a href="https://doi.org/10.2307/2960347">Procedural choice and the House Committee on Rules</a>. <em>Journal of Politics</em> 58, 25–53.</p>
+<p>Dion, D. and J. D. Huber. 1997. <a href="https://doi.org/10.2307/2111681">Sense and sensibility: The role of rules</a>. <em>American Journal of Political Science</em> 41, 945–957.</p>
+<p>Hudiburg, J. A. 2022, 2025a, 2025b. <em>Suspension of the Rules: House Practice in the</em> <a href="https://www.everycrsreport.com/files/2022-12-07_R47327_f4f8e8a3404aaeae43c2397774cf81475b65ea34.pdf#page=15">116th Congress</a>, <a href="https://www.everycrsreport.com/files/2025-07-03_R48591_1b2ae6f2b5c29da06b85fe862e097ef72783e013.pdf#page=16">117th Congress</a> and <a href="https://www.everycrsreport.com/files/2025-08-27_R48650_5f4f851217254c5e817ed57bc9206cc8f7850be6.pdf#page=15">118th Congress</a>. Congressional Research Service, R47327, p. 11, R48591, pp. 6 and 12–13, R48650, p. 11.</p>
+<p>Krehbiel, K. 1997. <a href="https://doi.org/10.2307/2111682">Rejoinder to “Sense and sensibility”</a>. <em>American Journal of Political Science</em> 41, 958–964.</p>
+<p>Lynch, M. S., A. J. Madonna and J. M. Roberts. 2016. <a href="https://doi.org/10.1111/lsq.12133">The cost of majority-party bias: Amending activity under structured rules</a>. <em>Legislative Studies Quarterly</em> 41, 633–655.</p>
+<p>Monroe, N. W. and G. Robinson. 2008. <a href="https://doi.org/10.1017/S0022381607080152">Do restrictive rules produce nonmedian outcomes? A theory with evidence from the 101st–108th Congresses</a>. <em>Journal of Politics</em> 70, 217–231.</p>
+<p>Wilkerson, J., D. Smith and N. Stramp. 2015. <a href="https://doi.org/10.1111/ajps.12175">Tracing the flow of policy ideas in legislatures: A text reuse approach</a>. <em>American Journal of Political Science</em> 59, 943–956.</p>
+</div>
+<h3 id="data-and-disclosure">Data and disclosure</h3>
+<div class="note">
+<p>The replication archive includes the original calibration, its audit, both versions of the ledger, the analysis code and the generated ballots. Primary records are identified in the supplement. OpenAI Codex assisted with searches, extraction, coding, analysis, drafting, rendering and verification. Its checks are not independent human review.</p>
+</div>
+</section>
+</main>
+</body>
+</html>
