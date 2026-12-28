@@ -1,0 +1,1274 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="source-sha256" content="31456717674bcefd68a66004ed518c1928fb4bc912957859dade6e1b23c29a4d">
+<title>ODD+D Appendix for Comparing Legislative Mechanism Bundles</title>
+<style>
+body {margin: 2em auto 5em; max-width: 72ch; padding: 0 1em; color: #16252a; font: 1.16rem/1.55 Georgia,serif}
+h1,h2,h3,caption {line-height: 1.2; text-wrap:balance} h2 {margin-top:1.75em}
+a {color:#09526a} a:focus-visible,.wide:focus-visible {outline: 3px solid #974400; outline-offset:2px}
+math[display=block],.wide {overflow:auto; margin: 1.2em 0}
+table {border-collapse:collapse; font: .93rem/1.45 system-ui,sans-serif; width:100%; font-variant-numeric:tabular-nums}
+th,td {border-bottom:1px solid #9caeaf; padding:.5em} th[scope=col] {border-bottom:2px solid #16252a}
+caption {text-align:left; margin-bottom:.5em; font-weight:bold} .csl-entry {margin:1em 0}
+p,h1,h2,h3,h4,li,.csl-entry,code,a {overflow-wrap:anywhere} math[display=block] {max-width:100%;display:block}
+td {vertical-align:top} th[scope=row] {vertical-align:top}
+@media(max-width:40em) {body {margin:1em auto;padding:0 .7em} h1 {font-size:1.6em}}
+</style></head>
+<body><main>
+<h1>ODD+D Appendix for Comparing Legislative Mechanism Bundles</h1>
+<h2 class="unnumbered" id="abstract">Abstract</h2>
+<p>This appendix documents the congressional institutional simulator using the ODD and ODD+D model-description conventions <span class="citation" data-cites="Grimm2010 Muller2013 Grimm2020">(<a href="#ref-Grimm2010" role="doc-biblioref">Grimm et al. 2010</a>, <a href="#ref-Grimm2020" role="doc-biblioref">2020</a>; <a href="#ref-Muller2013" role="doc-biblioref">Müller et al. 2013</a>)</span>. It describes entities, state variables, scheduling, adaptation, input data, submodels, outputs, empirical boundary checks, assumptions, and reproducibility commands for the simulator used in <em>A Reproducible Simulation Framework for Comparing Legislative Mechanism Bundles</em>.</p>
+<h2 id="appendix-roadmap">Appendix Roadmap</h2>
+<div class="wide" role="region" tabindex="0" aria-labelledby="tab:appendix-roadmap-caption"><table id="tab:appendix-roadmap">
+<caption id="tab:appendix-roadmap-caption">Table 1. Where to look for common reviewer questions.</caption>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;">Reviewer concern</th>
+<th scope="col" style="text-align: left;">Where to look</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="text-align: left;">Where is the worked comparison?</th>
+<td style="text-align: left;">Section <a href="#sec:worked-example">9.1</a> and Table <a href="#tab:implementation">5</a></td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">What assumptions generate the synthetic worlds?</th>
+<td style="text-align: left;">Table <a href="#tab:appendix-formal-generator">2</a> and Section <a href="#sec:appendix-initialization">6</a></td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">What is empirically checked?</th>
+<td style="text-align: left;">Table <a href="#tab:empirical-validation-gap">3</a> and Section <a href="#sec:appendix-input-data">7</a></td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">What weights enter the vote kernel?</th>
+<td style="text-align: left;">Table <a href="#tab:appendix-vote-features">4</a></td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">What are the selected main-campaign results?</th>
+<td style="text-align: left;">Table <a href="#tab:scenario-averages">6</a>; full CSV in <code>reports/simulation-campaign-v21-paper.csv</code></td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">What robustness probes exist?</th>
+<td style="text-align: left;">Tables <a href="#tab:sensitivity-controls">8</a>, <a href="#tab:pareto-front">9</a>, <a href="#tab:mechanism-ablation-diagnostics">10</a>, and <a href="#tab:manipulation-stress-diagnostics">11</a></td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">What are the main limitations?</th>
+<td style="text-align: left;">Section <a href="#sec:appendix-limitations">11</a></td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">How is the artifact reproduced?</th>
+<td style="text-align: left;">Section <a href="#sec:appendix-reproducibility">12</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="purpose">Purpose</h2>
+<p>The model compares legislative institutional designs under shared generated political worlds. Its purpose is to stress-test mechanisms that alter productivity, revision moderation, representative responsiveness, public-benefit alignment, minority protection, and resistance to capture. It is not a forecast of a specific Congress. It is a mechanism-comparison simulator: the same generated legislators and bills are routed through many institutional processes so differences can be attributed to procedural rules and incentive structures.</p>
+<h2 id="entities-state-variables-and-scales">Entities, State Variables, and Scales</h2>
+<h3 id="legislators">Legislators</h3>
+<p>Legislators have an identifier, party label, ideology, revision-moderation preference, party loyalty, constituency sensitivity, lobbying susceptibility, reputation sensitivity, district preference, district intensity, affected-group sensitivity, and a representation profile. The representation profile records chamber eligibility, represented population share, district magnitude, region label, elected/appointed mode, lower- and upper-house term lengths, renewal cohort, renewal cycle, next renewal round, and selector body. These values determine how the legislator weighs ideology, party pressure, constituent/public support, lobbying pressure, revision-moderation incentives, reputation, and concentrated harm before casting a final yes-or-no vote.</p>
+<h3 id="bills">Bills</h3>
+<p>Bills have an identifier, title, proposer, proposer ideology, original and current policy position, public support, generated public benefit, public-benefit uncertainty, lobby pressure, private gain, salience, issue domain, anti-lobbying-reform flag, affected group, affected-group support, concentrated harm, compensation cost, cosponsor counts, amendment movement, lobbying channel spend, challenge status, citizen-review signals, active-law signals, and alternative-selection signals.</p>
+<h3 id="lobby-groups">Lobby Groups</h3>
+<p>Lobby groups are explicit collective actors. Each group has an identifier, primary issue domain, issue-preference map, preferred policy position, budget, influence intensity, defensive multiplier, information bias, public-campaign skill, capture strategy, and public-support mismatch tolerance. Groups can spend through direct pressure, agenda-access pressure, information distortion, public campaigns, litigation or delay threats, and defensive anti-reform pressure.</p>
+<h3 id="institutional-processes">Institutional Processes</h3>
+<p>An institutional process is a composable module. Processes can screen proposal access, apply leadership agenda control, modify public signals, spend lobbying or attention resources, route bills to procedural tracks, mediate amendments, evaluate affected-group harm, select among alternatives, conduct chamber votes, revise through conference committees, apply vetoes, apply judicial review, route through citizen initiatives or citizen agenda petitions, register enacted laws, or review laws later. The chamber-structure supplement adds chamber-specification, chamber-origin routing, second-chamber amendment and veto powers, last-offer bargaining, lower-house override, committee-assignment configuration, committee-role power, eligibility and retention filters, and ex ante review through insulated fiscal, electoral, audit, ethics, or legal-review bodies. The simulator also includes bounded linked modules for open floor calendars, discharge-petition committee bypass, district-population public signals, pairwise amendment tournaments, long-horizon proposer strategy, omnibus bargaining, campaign-finance influence systems, and constitutional-court architecture. The final decision still resolves to a yes-or-no outcome, enactment or rejection, and a post-bill status quo. Portfolio variants combine low-risk fast passage, middle-risk pairwise alternatives and mediation, high-risk citizen and harm review, proposal bonds, anti-capture safeguards, law-registry correction, and, in the expanded variant, public-opinion, influence-system, omnibus, and court-review proxies.</p>
+<h2 id="process-overview-and-scheduling">Process Overview and Scheduling</h2>
+<p>Each run follows a fixed schedule:</p>
+<ol>
+<li><p>Generate a world containing legislators, party positions, lobby groups, a status quo, and a bill stream.</p></li>
+<li><p>Build each scenario’s legislative process from that world.</p></li>
+<li><p>For each bill, create a deterministic vote context containing party positions, status quo, and seeded randomness.</p></li>
+<li><p>Pass the bill through the scenario process chain.</p></li>
+<li><p>Record the bill outcome, including agenda disposition, vote totals, enactment, amendments, challenges, lobbying signals, public-review signals, and policy movement.</p></li>
+<li><p>Update the scenario’s status quo when policy is enacted or rolled back.</p></li>
+<li><p>Aggregate outcomes into scenario metrics.</p></li>
+</ol>
+<p>Campaigns repeat this over many runs and assumption cases. Scenarios share generated worlds but use separate deterministic random streams. Inputs are paired. Realized shocks can differ by procedure.</p>
+<h2 id="design-concepts">Design Concepts</h2>
+<h3 id="basic-principles">Basic Principles</h3>
+<p>The model assumes legislative outcomes are shaped by proposal access, agenda scarcity, voting thresholds, committee and information structures, lobbying and capture, amendment opportunities, public review, concentrated harm, reversibility, and strategic actor adaptation.</p>
+<h3 id="emergence">Emergence</h3>
+<p>Productivity, revision moderation, capture, volatility, legitimacy, and gridlock emerge from bill-by-bill interactions. No actor directly optimizes the reported global metrics.</p>
+<h3 id="adaptation">Adaptation</h3>
+<p>Proposers adapt over repeated bills. They can reduce proposal volume, delay timing, moderate risky bills, seek outside-bloc cosponsorship, reduce lobby exposure, add compensation amendments, lower risk tolerance after bad outcomes, and withdraw weak risky bills. Proposer state includes trust, proposal pace, risk tolerance, concession rate, lobby exposure, cooldown, and streak counters.</p>
+<p>Lobby groups adapt over repeated bills. They track returns by channel, select capture strategies from learned returns and current bill conditions, change issue-specific spending multipliers, adjust overall budget intensity, increase reform-threat sensitivity when anti-lobbying bills become threatening, and maintain defensive pressure against reforms that would reduce lobbying influence.</p>
+<p>Institutional state also adapts through proposal credits, proposal bonds, law registries, sunset review, challenge-token exhaustion, attention-token spending, norm erosion, judicial reversals, and active-law correction.</p>
+<h3 id="objectives">Objectives</h3>
+<p>Legislators vote according to weighted incentives. Proposers seek agenda access and enactment while learning to avoid reputational or procedural failure. Lobby groups seek policy movement toward their issue preferences and private gains while resisting anti-lobbying reforms. Institutions impose constraints and incentives whose tradeoffs are measured afterward.</p>
+<h3 id="learning-and-prediction">Learning and Prediction</h3>
+<p>Learning is deterministic and bounded rather than a full reinforcement-learning procedure. Actors use local outcome signals: enactment, public support, public benefit, capture risk, concentrated harm, salience, private gain, prior failures, and prior channel returns.</p>
+<h3 id="stochasticity">Stochasticity</h3>
+<p>World generation, committee composition, citizen panels, bill signals, party-system profiles, and some routing decisions use seeded randomness. Replication also requires the same scenario order, case order and Java build.</p>
+<h3 id="observation">Observation</h3>
+<p>The simulator reports productivity, floor load, enacted support, generated public benefit, cooperation, revision moderation, gridlock, access denial, committee rejection, challenge rate, chamber low-support passage, low-public-support enactment, policy shift, proposer gain, lobby capture, public alignment, anti-lobbying success, private-gain ratio, lobbying spend by channel, public benefit per lobby dollar, amendment rate, amendment movement, amendment overload, poison-pill rate, support gain after amendment, minority harm, concentrated-harm passage, compensation rate, legitimacy, enacted-policy quality, policy yield per submitted proposal, blockage reliance, public support, active-law welfare, implementation delay/capacity/failure risk, nonenforcement and underfunding risk, renewal pressure, reversal rate, correction delay, low-support active-law share, selected-alternative distance, proposer agenda advantage, alternative diversity, status-quo win rate, citizen-review metrics, citizen agenda petition metrics, open-calendar metrics, attention spending, objection-window use, public-will review, district alignment, cosponsorship, bond forfeiture, strategic decoys, proposer-access Gini, vetoes, overrides, chamber conflict, malapportionment, population-seat distortion, committee capture, eligibility exclusion, renewal staggering, recusal, ex ante review, review delay, and quiet-capture risk. The worked example uses the subset defined in Section <a href="#sec:worked-example">9.1</a>. The catalog tables retain the historical indices separately.</p>
+<h2 id="sec:appendix-initialization">Initialization</h2>
+<p><code>WorldGenerator</code> creates legislators from party-system and ideology parameters, derives party positions, generates lobby groups by issue domain, chooses a scalar status quo, and generates bills around proposer ideal points. Generated values are bounded by implementation constraints and broad plausibility checks. Party-system profiles include ideological bins, two major parties with minor parties, fragmented multiparty systems, dominant-party systems, and weighted campaign profiles.</p>
+<div class="wide" role="region" tabindex="0" aria-labelledby="tab:appendix-formal-generator-caption"><table id="tab:appendix-formal-generator">
+<caption id="tab:appendix-formal-generator-caption">Table 2. Detailed generator variables and where they enter the model. Here <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>μ</mi><mo>,</mo><mi>σ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">N(\mu,\sigma)</annotation></semantics></math> uses a standard deviation. The ordinary proposal formulas precede the generator stress cases and differ for anti-lobbying reforms.</caption>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;">Component</th>
+<th scope="col" style="text-align: left;">Variable</th>
+<th scope="col" style="text-align: left;">Distribution or formula summary</th>
+<th scope="col" style="text-align: left;">Scenario tuned?</th>
+<th scope="col" style="text-align: left;">Main use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="text-align: left;">Legislator ideal point</th>
+<td style="text-align: left;"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>z</mi><mi>i</mi></msub><annotation encoding="application/x-tex">z_i</annotation></semantics></math></td>
+<td style="text-align: left;">faction centers at <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>−</mi><mi>s</mi><mo>,</mo><mn>0</mn><mo>,</mo><mi>s</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{-s,0,s\}</annotation></semantics></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>s</mi><mo>=</mo><mn>0.25</mn><mo>+</mo><mn>0.65</mn><mi>ρ</mi></mrow><annotation encoding="application/x-tex">s=0.25+0.65\rho</annotation></semantics></math>, Gaussian spread, clamp <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-1,1]</annotation></semantics></math></td>
+<td style="text-align: left;">yes</td>
+<td style="text-align: left;">vote kernel, parties</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Party and district signals</th>
+<td style="text-align: left;">party, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>d</mi><mi>i</mi></msub><annotation encoding="application/x-tex">d_i</annotation></semantics></math></td>
+<td style="text-align: left;">party bins or party-system profile; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>d</mi><mi>i</mi></msub><mo>=</mo><mn>0.78</mn><msub><mi>z</mi><mi>i</mi></msub><mo>+</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0.18</mn><mo>+</mo><mn>0.10</mn><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">d_i=0.78z_i+N(0,0.18+0.10\rho)</annotation></semantics></math></td>
+<td style="text-align: left;">yes</td>
+<td style="text-align: left;">party pressure, district diagnostics</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Sensitivities</th>
+<td style="text-align: left;"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>c</mi><mi>i</mi></msub><mo>,</mo><msub><mi>π</mi><mi>i</mi></msub><mo>,</mo><msub><mi>κ</mi><mi>i</mi></msub><mo>,</mo><msub><mi>λ</mi><mi>i</mi></msub><mo>,</mo><msub><mi>r</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">c_i,\pi_i,\kappa_i,\lambda_i,r_i</annotation></semantics></math></td>
+<td style="text-align: left;">scenario center plus bounded Gaussian noise</td>
+<td style="text-align: left;">yes</td>
+<td style="text-align: left;">revision moderation, party, constituency, lobby, reputation weights</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Status quo</th>
+<td style="text-align: left;"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>q</mi><mn>0</mn></msub><annotation encoding="application/x-tex">q_0</annotation></semantics></math></td>
+<td style="text-align: left;"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0.18</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">N(0,0.18)</annotation></semantics></math>, clamp <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-1,1]</annotation></semantics></math>; enacted bills update <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>q</mi><mi>t</mi></msub><annotation encoding="application/x-tex">q_t</annotation></semantics></math></td>
+<td style="text-align: left;">no</td>
+<td style="text-align: left;">status-quo-relative voting</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Bill position</th>
+<td style="text-align: left;"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>x</mi><mi>b</mi></msub><annotation encoding="application/x-tex">x_b</annotation></semantics></math></td>
+<td style="text-align: left;">proposer-centered <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>z</mi><mi>p</mi></msub><mo>+</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0.22</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">z_p+N(0,0.22)</annotation></semantics></math>, with adversarial shock variants</td>
+<td style="text-align: left;">yes</td>
+<td style="text-align: left;">vote kernel, policy shift</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Public support/benefit</th>
+<td style="text-align: left;"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>p</mi><mi>b</mi></msub><mo>,</mo><msub><mi>g</mi><mi>b</mi></msub></mrow><annotation encoding="application/x-tex">p_b,g_b</annotation></semantics></math></td>
+<td style="text-align: left;"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>g</mi><mi>b</mi></msub><mo>=</mo><mn>0.34</mn><mo>+</mo><mn>0.34</mn><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>x</mi><mi>b</mi></msub><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mn>0.08</mn><mi>p</mi><mi>r</mi><mi>i</mi><mi>v</mi><mi>a</mi><mi>t</mi><mi>e</mi><mo>+</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0.18</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">g_b=0.34+0.34(1-|x_b|)-0.08 private+N(0,0.18)</annotation></semantics></math>; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>p</mi><mi>b</mi></msub><mo>=</mo><msub><mi>g</mi><mi>b</mi></msub><mo>+</mo><mn>0.08</mn><msub><mi>ℓ</mi><mi>b</mi></msub><mo>−</mo><mn>0.05</mn><mi>p</mi><mi>r</mi><mi>i</mi><mi>v</mi><mi>a</mi><mi>t</mi><mi>e</mi><mo>+</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0.22</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p_b=g_b+0.08\ell_b-0.05 private+N(0,0.22)</annotation></semantics></math></td>
+<td style="text-align: left;">yes</td>
+<td style="text-align: left;">support, yield, risk</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Lobby and private gain</th>
+<td style="text-align: left;"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>ℓ</mi><mi>b</mi></msub><mo>,</mo><mi>p</mi><mi>r</mi><mi>i</mi><mi>v</mi><mi>a</mi><mi>t</mi><msub><mi>e</mi><mi>b</mi></msub></mrow><annotation encoding="application/x-tex">\ell_b,private_b</annotation></semantics></math></td>
+<td style="text-align: left;"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>ℓ</mi><mi>b</mi></msub><mo>=</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>L</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\ell_b=N(0,L)</annotation></semantics></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>p</mi><mi>r</mi><mi>i</mi><mi>v</mi><mi>a</mi><mi>t</mi><msub><mi>e</mi><mi>b</mi></msub><mo>=</mo><mn>0.72</mn><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><msub><mi>ℓ</mi><mi>b</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>U</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0.20</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">private_b=0.72\max(0,\ell_b)+U(0,0.20)</annotation></semantics></math>, bounded</td>
+<td style="text-align: left;">yes</td>
+<td style="text-align: left;">access, capture, vote</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Harm and uncertainty</th>
+<td style="text-align: left;"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>h</mi><mi>b</mi></msub><mo>,</mo><msub><mi>σ</mi><mi>b</mi></msub></mrow><annotation encoding="application/x-tex">h_b,\sigma_b</annotation></semantics></math></td>
+<td style="text-align: left;">concentrated harm depends on position, salience, private gain and noise; uncertainty rises with salience, signal mismatch, and lobbying</td>
+<td style="text-align: left;">yes</td>
+<td style="text-align: left;">harm thresholds, risk metrics</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sec:appendix-input-data">Input Data and Empirical Boundary Checks</h2>
+<p>Normal scenario runs use synthetic generated worlds. Empirical flow smoke tests read the tracked benchmark extract at <code>data/calibration/empirical-benchmarks.csv</code>. The extract maps empirical sources to simulator metrics and broad benchmark ranges. Named sources include Voteview roll-call data <span class="citation" data-cites="Voteview2021">(<a href="#ref-Voteview2021" role="doc-biblioref">Lewis et al. 2021</a>)</span>, Congress.gov and govinfo bill histories <span class="citation" data-cites="CongressGovData GovinfoBillStatus2020">(<a href="#ref-CongressGovData" role="doc-biblioref">Library of Congress 2026</a>; <a href="#ref-GovinfoBillStatus2020" role="doc-biblioref">United States Government Publishing Office 2020</a>)</span>, Comparative Agendas Project topic data <span class="citation" data-cites="ComparativeAgendasProject">(<a href="#ref-ComparativeAgendasProject" role="doc-biblioref">Comparative Agendas Project 2026</a>)</span>, U.S. Lobbying Disclosure Act filings <span class="citation" data-cites="SenateLDA">(<a href="#ref-SenateLDA" role="doc-biblioref">Office of the Clerk, U.S. House of Representatives and U.S. Senate Office of Public Records 2026</a>)</span>, Center for Effective Lawmaking scores <span class="citation" data-cites="CenterEffectiveLawmaking VoldenWiseman2014">(<a href="#ref-CenterEffectiveLawmaking" role="doc-biblioref">Center for Effective Lawmaking 2026</a>; <a href="#ref-VoldenWiseman2014" role="doc-biblioref">Volden and Wiseman 2014</a>)</span>, and institutional indicators from V-Dem and QoG-linked sources <span class="citation" data-cites="VDemDataset QoGDataFinder2026">(<a href="#ref-VDemDataset" role="doc-biblioref">V-Dem Institute 2026</a>; <a href="#ref-QoGDataFinder2026" role="doc-biblioref">Quality of Government Institute 2026</a>)</span>.</p>
+<p>The three govinfo lifecycle censuses cover every H.R. and S. record in the pinned 116th-, 117th-, and 118th-Congress BILLSTATUS bulk archives: respectively 14,148 bills and 68,345 direct actions; 15,066 and 72,047; then 16,213 and 75,239. Each normalized row stores byte-level source-record and canonical action hashes, archive provenance, stage evidence, and explicitly preserved source-date anomalies (twenty-four, five, and twenty). Operational classifiers distinguish ordered reported from a report action, use an ordered-reported/reported/discharged union for committee advancement, and require substantive action for floor consideration. The GPO guide cautions that action types are processing categories and provides no complete authoritative code list, so these stages are reproducible research classifications rather than official legal-status determinations.</p>
+<p>Full 118th processing exposed a context-dependent presidential action code: <code>E30000</code> labels signatures in most records but the veto of S.4199 in the Senate-origin stream. Classifier v2 therefore removed <code>E30000</code> from code-only enactment and required positive signature/enactment text or an unambiguous law record or code. Classifier v3 adds a successful-override stage only when affirmative House and Senate override evidence is present. Applied symmetrically, the revisions change no established funnel count. The 116th has 334 presentments, 333 enactments, two vetoes, and one successful override (H.R.6395); the 117th has 358 presentments and enactments with no veto; and the 118th has 270 presentments, 269 enactments, and one non-overridden veto. Nine 116th and three 118th bills have separate House and Senate passage evidence but no evidence of agreement on identical text, so the conservative completed-passage flag remains false.</p>
+<p>The deterministic split holds out bills whose SHA-256 bill-ID prefix has even parity, leaving 7,564 calibration and 7,502 held-out bills. A fixed 50-seed, 24-runs-per-seed panel evaluates calendar-priority thresholds from 0.60 through 0.74. Selection minimizes a prespecified tolerance-standardized squared error over floor consideration and enactment using only the calibration half. Committee advancement is reported as an upstream workflow check and does not enter calendar-threshold selection. The selected and default threshold, 0.68, produces committee-advance, substantive-floor, and enactment rates of 0.106278, 0.061097, and 0.027417; the corresponding held-out census rates are 0.101440, 0.067715, and 0.024927. All 50 leave-one-seed-out panels reselect 0.68.</p>
+<p>The complete 116th and 118th censuses are then used without refitting. The 116th committee-advance, substantive-floor, and enactment rates are 0.105174, 0.074074, and 0.023537; all three pass the frozen absolute-error tolerances of 0.020, 0.015, and 0.010. The corresponding 118th rates are 0.113674, 0.059027, and 0.016592. Committee and floor pass, while enactment’s 0.010825 error misses by 0.000825. Thus five of six external cohort-metric cells pass, and all six remain inside broader 117th-derived ranges. The earlier pass means the later enactment miss is not a recurring directional bias across both external cohorts, but two cohorts do not establish general transport.</p>
+<p>The House mechanism panel narrows the unit to every H.R. measure in the complete 116th–118th-Congress censuses and joins direct H.R. and H. Res. actions to literal Table 1a entries in the official House Rules Committee activity surveys <span class="citation" data-cites="HouseRulesSurvey116 HouseRulesSurvey117 HouseRulesSurvey118">(<a href="#ref-HouseRulesSurvey116" role="doc-biblioref">U.S. House of Representatives, Committee on Rules 2021</a>, <a href="#ref-HouseRulesSurvey117" role="doc-biblioref">2023</a>, <a href="#ref-HouseRulesSurvey118" role="doc-biblioref">2025</a>)</span>. It retains 29,335 source-pinned H.R. rows and 458 rule-grant rows. Among 2,176 floor-considered bills, the source classifier assigns exactly one of four observed routes: 282 special-rule-only, 1,792 suspension-only, 42 mixed special-rule and suspension, and 60 other detected routes. Every H.R. row retains source-record and canonical-action hashes, and every rule row retains its direct resolution source. The 117th survey narrative reports two more structured and two more closed rules than literal Table 1a; the table is authoritative for row construction and the discrepancy remains in metadata. Stage durations are computed only for linear action histories, leaving 117 non-linear intervals blank rather than imposing an order.</p>
+<p>The recorded route-calibration protocol follows source audit, but its asserted pre-fit timing has no separate commit in the available Git history. The artifact retains the original specification and a provenance amendment documenting this limit. Because the 118th source distribution was already known, this is a no-refit temporal test rather than an outcome-blind preregistration. Development pools all 18,771 H.R. measures from the 116th and 117th Congresses. The fixed grid crosses five calendar-priority thresholds with seventeen special-rule and seventeen suspension thresholds, yielding 1,445 candidates. Each candidate uses 20 seeds, 12 runs per seed, and 14,400 simulated bills; the unchanged test uses 30 fresh seeds, 20 runs per seed, and 36,000 bills. Selection minimizes tolerance-standardized error in floor rate and four route shares. The selected calendar, special-rule, and suspension thresholds are 0.680, 0.475, and 0.750, with loss 4.248261 and maximum standardized error 1.712057; 16 of 20 leave-one-seed-out panels reselect the triple. The suspension threshold is the upper grid boundary. The artifact retains all 20 selected-candidate development seeds and 30 test seeds, with standard deviations and standard errors describing conditional Monte Carlo variability. These summaries do not replace the pooled acceptance metrics.</p>
+<p>The no-refit 118th test passes committee advancement (0.107528 simulated versus 0.113783 observed), floor consideration (0.062806 versus 0.063991), and restrictive special-rule share (1.000000 versus 0.992593). The last historical target counts 134 of 135 distinct bills with adopted rule grants. Four of these bills lack observed floor consideration. The simulator applies its closure test to admitted bills assigned a special-rule label. Four-route total variation is 0.110470, exceeding its locked 0.100 tolerance by 0.010470. The observed special-only, suspension-only, mixed, and other shares are 0.187870, 0.804734, 0.005917, and 0.001479; simulated shares are 0.077399, 0.812915, 0.057054, and 0.052632. Thus the unchanged model misses the later shift toward special-rule-only consideration and allocates excess mass to mixed and other routes. The candidate grid is not expanded and no threshold is retuned. Route indicators are deterministic diagnostics assigned after calendar and status-quo gates; they do not change voting or enactment outcomes. The retained 3-of-4 gate failure therefore falsifies this aggregate route construction without overwriting the separate lifecycle calibration or supporting a causal account of House agenda control.</p>
+<p>A denominator-aligned executive-action diagnostic prevents aggregate fit from hiding a mechanism error. One panel parses 126,760 H.R./S. records from 22 pinned 108th–118th-Congress GovInfo archives and retains 4,021 presidential decisions; a separate 22-archive H.J.Res./S.J.Res. panel parses 2,031 records and retains 187 decisions. Each Congress and measure class satisfies presentments equal enactments plus vetoes minus overrides. The bill class contains 21 vetoes and six successful overrides, while the joint-resolution class contains 26 vetoes and no overrides. The combined conditional veto rate is 0.011169 (95% Wilson interval [0.008410, 0.014820]). The frozen selected simulator panel produces 647 vetoes among 2,621 executive decisions, 0.246852 [0.230724, 0.263722], or 22.101 times the combined empirical rate; the intervals do not overlap. The exact veto sets, dates, kinds and override outcomes match official Senate histories. President and chamber-control context follows the official House history <span class="citation" data-cites="SenatePresidentialVetoes2026 HousePartyGovernment2026">(<a href="#ref-SenatePresidentialVetoes2026" role="doc-biblioref">United States Senate 2026</a>; <a href="#ref-HousePartyGovernment2026" role="doc-biblioref">Office of the Historian, U.S. House of Representatives 2026</a>)</span>. A paired final-approval panel contributes 8,416 chamber rows for the 4,208 presentments: 1,685 official final roll calls and 6,731 voice-vote, unanimous-consent, or other nonrecorded final approvals. Earlier recorded votes are never substituted for later nonrecorded approvals.</p>
+<p>The presidential-choice study was fixed after source construction and descriptive source audit but before model implementation or fitting. The primary L2-penalized logistic model includes six structural indicators plus minimum observed overall and opposition-party support; explicit recording indicators identify missing pathways, and support is never imputed. Every nonintercept predictor is training-standardized. The fixed penalty <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>0.16</mn></mrow><annotation encoding="application/x-tex">\lambda=0.16</annotation></semantics></math> is equivalent to independent Gaussian <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><msup><mn>2.5</mn><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">N(0,2.5^2)</annotation></semantics></math> slope regularization; it uses a Gaussian rather than the Cauchy default discussed by <span class="citation" data-cites="GelmanEtAl2008">Gelman et al. (<a href="#ref-GelmanEtAl2008" role="doc-biblioref">2008</a>)</span>. The primary split trains on the 108th–117th Congresses (3,921 measures; 34 vetoes) and tests the 118th (287; 13). A secondary split trains through the 115th (3,203; 24) and tests the 116th (353; 10). Log loss is primary, Brier score is secondary, and calibration-in-the-large is the mean probability minus observed rate <span class="citation" data-cites="GneitingRaftery2007">(<a href="#ref-GneitingRaftery2007" role="doc-biblioref">Gneiting and Raftery 2007</a>)</span>. The locked 118th gate requires lower log loss than training prevalence and absolute calibration error no greater than 0.020. The structural M1 ablation records primary log loss 0.058347 and Brier score 0.015232. The support model records 0.026977 and 0.008143 versus 0.223369 and 0.044586 for training prevalence; its calibration-in-the-large is 0.003149, so the gate passes. In the secondary check, M1 and M2 log losses are 0.062969 and 0.038738 versus 0.145942, with M2 calibration-in-the-large 0.000908. A post-fit concentration audit finds 12 of 13 primary test vetoes among only 17 joint resolutions; all 13 vetoes appear within the 16 highest predicted probabilities. Thus the result is one narrow predictive transport success, not a blinded preregistration, a causal estimate, broad out-of-regime evidence, or validation of the simulator’s elevated-propensity veto stress mechanism.</p>
+<p>The executable checker runs conventional scenarios and writes CSV and Markdown pass/fail reports under <code>reports/</code>. A pass is an empirical screen; only the calendar-capacity threshold described above is selected against the census calibration half. Benchmark ranges remain intentionally broad and several are abstract proxies, so passing should be read as minimum plausibility rather than validation. Other empirical comparison checks include a bounded sponsor aggregate with sponsor-bill metadata matches by Bioguide ID, Voteview roll-call rows carrying bounded member metadata and bill-number linkage, Senate LDA lobbying disclosures with bounded issue-policy context, bounded OpenFEC campaign-finance rows with recipient and limited issue/member/district context, a bounded Cumulative CES district-opinion aggregate <span class="citation" data-cites="CumulativeCES2025">(<a href="#ref-CumulativeCES2025" role="doc-biblioref">Kuriwaki 2018</a>)</span>, a bounded QoG/OWID/V-Dem comparative-institution profile <span class="citation" data-cites="BormannGolder2022 HeniszPOLCON2017 OWIDVDEMJudicial2026 OWIDVDEMLegislative2026">(<a href="#ref-BormannGolder2022" role="doc-biblioref">Bormann and Golder 2022</a>; <a href="#ref-HeniszPOLCON2017" role="doc-biblioref">Henisz 2017</a>; <a href="#ref-OWIDVDEMJudicial2026" role="doc-biblioref">V-Dem and Our World in Data 2026a</a>, <a href="#ref-OWIDVDEMLegislative2026" role="doc-biblioref">2026b</a>)</span>, SCDB merits review with bounded U.S.C.-section authority-overlap metadata, Federal Register final-rule records, and Congress.gov public-law revision text. Fourteen targeted held-out checks across nine source families pass broad ranges. Sponsor-bill metadata, district public-opinion policy-area context, comparative scenario-family anchors, LDA issue-policy context, FEC issue-sector and target-scope context, finance/lobbying source-acquisition targets, Federal Register authority and proposed-history metadata, SCDB section overlaps, topic throughput, and sampled committee summaries remain context or proxy evidence. A separate linkage audit reports all fourteen source families as linked, metadata-linked, or partially linked. Optional API fixtures test adapter shapes but are not validation evidence.</p>
+<p>The post-fit chamber-attribution audit reopens all 29,335 pinned H.R. XML histories, verifies their record and action hashes, and retains 7,397 direct floor actions matching the original suspension/other-path phrases. One Senate motion on H.R. 4366 was counted as House suspension evidence. A direct-action-only screen changes the 118th special-only/suspension-only/mixed/other counts from 127/544/4/1 to 128/544/3/1, on the same 676-bill denominator. With unchanged simulator predictions, total variation rises to 0.111950 and remains above 0.100. The original source panel and fitted results are preserved. This is a post-fit source-quality sensitivity, not a new gate. Separate retained sources establish the indirect path: House roll call 64 adopted H. Res. 1061 under suspension by 339–85 on March 6, 2024, and the engrossed resolution deemed concurrence in the Senate amendment to H.R. 4366 with an amendment <span class="citation" data-cites="HouseRollCall2024064 HouseResolution1061EH">(<a href="#ref-HouseRollCall2024064" role="doc-biblioref">Office of the Clerk, U.S. House of Representatives 2024</a>; <a href="#ref-HouseResolution1061EH" role="doc-biblioref">U.S. House of Representatives 2024</a>)</span>. This supports a mixed-history label when the indirect path is included, but does not repair the original Senate-action provenance. The direct-only screen is not a complete corrected procedural census. Source mixed routes also span a bill’s history, unlike one-step score overlap in the simulator. The evidence extract, linkage reference, and two audit tables are reproduced by <code>make house-procedure-source-audit</code>.</p>
+<p>The calendar threshold changes admission, but the special-rule and suspension thresholds only label admitted bills. They do not change the inner voting rule, impose the House’s two-thirds suspension requirement, or change amendment rights. The fitted route shares therefore test a diagnostic assignment rather than the behavioral consequences of those actual procedures.</p>
+<div class="wide" role="region" tabindex="0" aria-labelledby="tab:empirical-validation-gap-caption"><table id="tab:empirical-validation-gap">
+<caption id="tab:empirical-validation-gap-caption">Table 3. Empirical boundary by source family. Held-out benchmark rows have a deterministic held-out empirical check; flow sanity and calibration proxy rows remain limited empirical screens. Full next-source acceptance gates appear in the generated empirical-boundary report.</caption>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;">Source family</th>
+<th scope="col" style="text-align: left;">Status</th>
+<th scope="col" style="text-align: left;">Claim boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="text-align: left;">House agenda-control records</th>
+<td style="text-align: left;">calibration proxy (high)</td>
+<td style="text-align: left;">Supports source-pinned descriptive House procedure targets and one locked simulator transport failure: three of four gates pass while route composition fails; not calibrated or causal agenda control unobserved floor demand welfare capture public support or simulator validation Linkage: linked.</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Congress.gov bill histories</th>
+<td style="text-align: left;">calibration proxy (available)</td>
+<td style="text-align: left;">Supports a bounded 118th-Congress Congress.gov to GovInfo source cross-check only; not a bill census model validation public benefit or welfare Linkage: linked.</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">govinfo bill and action records</th>
+<td style="text-align: left;">held-out benchmark (available)</td>
+<td style="text-align: left;">Supports descriptive census-backed H.R./S. legislative-flow benchmarks plus separately labeled decision classes post-passage final-vote support and one locked predictive presidential-choice transport result; not causal presidential-choice validation public opinion public benefit welfare or institutional ranking Linkage: linked.</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Voteview roll-call data</th>
+<td style="text-align: left;">held-out benchmark (available)</td>
+<td style="text-align: left;">Supports held-out roll-call coalition benchmark and party-unity plausibility only; not district public opinion representation or public-support validation Linkage: metadata linked.</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Comparative Agendas topic throughput</th>
+<td style="text-align: left;">flow sanity check (available)</td>
+<td style="text-align: left;">Supports agenda-flow plausibility; does not validate public value by topic Linkage: linked.</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">QoG and V-Dem comparative institutions</th>
+<td style="text-align: left;">held-out benchmark (medium)</td>
+<td style="text-align: left;">Supports held-out comparative bicameral-context plausibility and bounded simulator scenario-family metadata anchoring only; does not validate institutional fit bicameral disagreement or law-output productivity Linkage: metadata linked.</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Senate LDA lobbying disclosures</th>
+<td style="text-align: left;">calibration proxy (available)</td>
+<td style="text-align: left;">Supports spending observability and concentration only; not bill-level capture validation Linkage: partially linked.</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">OpenFEC campaign finance</th>
+<td style="text-align: left;">held-out benchmark (high)</td>
+<td style="text-align: left;">Supports held-out campaign-finance concentration and outside-spending plausibility only; not bill-level influence or capture validation Linkage: partially linked.</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Center for Effective Lawmaking and sponsor histories</th>
+<td style="text-align: left;">held-out benchmark (available)</td>
+<td style="text-align: left;">Supports held-out sponsor proposal-access concentration benchmarking and bounded sponsor-to-bill metadata linkage only; not full member effectiveness or sponsor-success validation Linkage: metadata linked.</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">District public opinion and affected groups</th>
+<td style="text-align: left;">held-out benchmark (high)</td>
+<td style="text-align: left;">Supports held-out district survey aggregation and one bounded source-reviewed historical related-issue pilot with two privacy-thresholded annual direct-weighted district estimates; not exact or contemporaneous bill support MRP design-based uncertainty validated boundary equivalence bill-text-specific affected-group mapping causal representation public benefit or model validation Linkage: partially linked.</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Committee hearing markup referral and discharge records</th>
+<td style="text-align: left;">flow sanity check (available)</td>
+<td style="text-align: left;">Supports rough committee reporting only; hearings markups and amendments remain thin Linkage: linked.</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Court review and invalidation</th>
+<td style="text-align: left;">held-out benchmark (medium)</td>
+<td style="text-align: left;">Supports held-out merits-case court-review plausibility and bounded U.S.C.-section authority-overlap metadata only; emergency-order behavior and direct case-to-public-law review remain unvalidated Linkage: partially linked.</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Rulemaking implementation and enforcement</th>
+<td style="text-align: left;">held-out benchmark (high)</td>
+<td style="text-align: left;">Supports held-out final-rule implementation-delay plausibility only; complete comment records, enforcement, nonenforcement, and underfunding remain unvalidated Linkage: metadata linked.</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Statutory revision and law lineage</th>
+<td style="text-align: left;">held-out benchmark (high)</td>
+<td style="text-align: left;">Supports held-out statutory revision-activity plausibility bounded official OLRC public-law marker review target review packets and a thirteen-public-law source-reviewed target-section diff pilot only; not full target-statute longitudinal lineage observed expiration outcomes effective statutory text or direct court invalidation Linkage: metadata linked.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="submodels">Submodels</h2>
+<h3 id="voting">Voting</h3>
+<p>The six standard influences in Table <a href="#tab:appendix-vote-features">4</a> enter the binary vote. Affected-group characteristics enter the selection and screening modules. The standard final vote does not include a separate affected-group term.</p>
+<div class="wide" role="region" tabindex="0" aria-labelledby="tab:appendix-vote-features-caption"><table id="tab:appendix-vote-features">
+<caption id="tab:appendix-vote-features-caption">Table 4. Vote-score feature functions and weights. The anti-capture kernel changes weights; affected-group variables enter procedural thresholds and metrics rather than the base yes/no vote score.</caption>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;">Feature</th>
+<th scope="col" style="text-align: left;">Function summary</th>
+<th scope="col" style="text-align: left;">Standard <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>w</mi><mi>k</mi></msub><annotation encoding="application/x-tex">w_k</annotation></semantics></math></th>
+<th scope="col" style="text-align: left;">Anti-capture <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>w</mi><mi>k</mi></msub><annotation encoding="application/x-tex">w_k</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="text-align: left;">Ideology</th>
+<td style="text-align: left;"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>u</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>b</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>u</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>q</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>0.75</mn><mo>+</mo><mi>s</mi><mi>a</mi><mi>l</mi><mi>i</mi><mi>e</mi><mi>n</mi><mi>c</mi><msub><mi>e</mi><mi>b</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(u_i(x_b)-u_i(q_t))(0.75+salience_b)</annotation></semantics></math></td>
+<td style="text-align: left;">1.45</td>
+<td style="text-align: left;">1.45</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Party</th>
+<td style="text-align: left;">party loyalty times <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>u</mi><mrow><mi>p</mi><mi>a</mi><mi>r</mi><mi>t</mi><mi>y</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>b</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>u</mi><mrow><mi>p</mi><mi>a</mi><mi>r</mi><mi>t</mi><mi>y</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>q</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">u_{party}(x_b)-u_{party}(q_t)</annotation></semantics></math></td>
+<td style="text-align: left;">0.85</td>
+<td style="text-align: left;">0.78</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Constituency/public</th>
+<td style="text-align: left;">constituency sensitivity times <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>2</mn><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mi>b</mi></msub><mo>−</mo><mn>0.5</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">2(p_b-0.5)</annotation></semantics></math></td>
+<td style="text-align: left;">0.95</td>
+<td style="text-align: left;">1.12</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Lobbying</th>
+<td style="text-align: left;">lobby sensitivity times <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>ℓ</mi><mi>b</mi></msub><annotation encoding="application/x-tex">\ell_b</annotation></semantics></math></td>
+<td style="text-align: left;">0.55</td>
+<td style="text-align: left;">0.14</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Revision moderation</th>
+<td style="text-align: left;">revision-moderation preference times <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mn>0.45</mn><annotation encoding="application/x-tex">0.45</annotation></semantics></math> moderation <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>+</mi><mn>0.35</mn></mrow><annotation encoding="application/x-tex">+0.35</annotation></semantics></math> public legitimacy <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>+</mi><mn>0.20</mn></mrow><annotation encoding="application/x-tex">+0.20</annotation></semantics></math> incrementalism</td>
+<td style="text-align: left;">0.75</td>
+<td style="text-align: left;">0.82</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Reputation</th>
+<td style="text-align: left;">reputation sensitivity times unpopular-bill and lobby-capture penalties</td>
+<td style="text-align: left;">0.55</td>
+<td style="text-align: left;">0.92</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Noise</th>
+<td style="text-align: left;">seeded Gaussian perturbation before logistic voting</td>
+<td style="text-align: left;">sd 0.25</td>
+<td style="text-align: left;">sd 0.25</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="proposal-access-and-agenda-scarcity">Proposal Access and Agenda Scarcity</h3>
+<p>Access rules include open access, open floor calendars with abusive-access screens, citizen agenda petitions, viability screens, scalar proposal costs, public-value waivers, lobby surcharges, member quotas, leadership agenda control, public-interest screens, anti-capture proposal-access screens, cross-bloc cosponsorship gates, affected-group sponsor gates, proposal bonds, earned proposal credits, agenda lotteries, and quadratic attention budgets.</p>
+<h3 id="committees-and-information">Committees and Information</h3>
+<p>Committee gatekeeping can reject proposals before floor consideration. Committee information processes move public-signal estimates toward generated public benefit with composition-dependent accuracy. Configured committee selection can vary issue domain, random seed, party quota, proportional assignment, expertise weighting, independence weighting, leadership control, rotation memory, chair allocation, quorum party balance, citizen advisory weight, and topic-referral authority. Committee-power processes distinguish priority queues, veto players, fast-track certification, scrutiny and audit, public accounts, legal/drafting review, and discharge-petition targets.</p>
+<h3 id="chamber-structure-eligibility-and-independent-review">Chamber Structure, Eligibility, and Independent Review</h3>
+<p>Chamber specifications define equal-population, proportional, mixed-member, territorial, malapportioned, appointed, indirect, functional, or mixed elected/appointed chambers. Bicameral routing variants can change origination, emergency routing, second-chamber preclearance, amendment-only powers, absolute or territorial vetoes, suspensive vetoes, navette, mediation, last-offer bargaining, joint sittings, and lower-house overrides. Eligibility and retention filters model stylized age, residency, language, expertise, conflict, attendance, capture-risk, dual-office, party/executive overlap, recusal, cooling-off, term-limit, recall, public-support retention, and sanctions rules. Ex ante review variants model optional referral, mandatory high-risk review, advisory opinions, suspensive objections, mandatory clearance, qualified override, and deadline-limited review by insulated fiscal, electoral, audit, ethics, cost-estimator, regulator, or boundary institutions.</p>
+<h3 id="challenge-and-objection">Challenge and Objection</h3>
+<p>Challenge vouchers allocate scarce blocking rights to parties or members. Q-member escalation lets a sufficient number of legislators trigger active review. Public objection windows route contested bills to active voting, higher thresholds, or repeal review depending on scenario.</p>
+<h3 id="lobbying">Lobbying</h3>
+<p>Budgeted lobbying modifies bill pressure and public signals through channel-specific spending. Anti-capture variants include transparency, public financing, public advocates, blind review, audits, sanctions, and defensive-spend caps. Adaptive lobbying learns from channel returns and reform threats.</p>
+<h3 id="amendment-and-mediation">Amendment and Mediation</h3>
+<p>Structured mediation moves risky proposals toward weighted institutional targets. Multi-round mediation models repeated amendments, costs, concession limits, poison-pill risk, capacity pressure, public-support improvement against a no-amendment counterfactual, proposer-advantage reduction, and compensation for concentrated harm.</p>
+<h3 id="distributional-harm">Distributional Harm</h3>
+<p>Harm-weighted thresholds, compensation amendments, and affected-group consent mechanisms distinguish broad aggregate benefit from concentrated minority loss.</p>
+<h3 id="citizen-mini-publics">Citizen Mini-Publics</h3>
+<p>Citizen panels simulate sampling noise, information quality, manipulation risk, informed support, benefit estimates, and legitimacy. Panel output can affect burden-shifting eligibility, active-vote routing, final threshold, agenda priority, or affirmative majority burden of proof. Citizen agenda-petition paths separate raw support from costly participation signals, public-support intensity, and cheap signal distortion caused by organized amplification.</p>
+<h3 id="leadership-direct-democracy-and-judicial-review">Leadership, Direct Democracy, and Judicial Review</h3>
+<p>Leadership agenda control schedules bills using observable public support, salience, uncertainty, majority-party fit, capture risk, and concentrated-harm risk rather than generated true welfare. Citizen-initiative processes let sufficiently salient, high-support proposals bypass legislative floor blockage through a public referendum. Conference-committee processes revise near-miss bicameral bills toward a bargaining target before chamber revotes. Judicial-review processes can invalidate enacted laws with high rights-like harm, uncertainty, policy shock, or capture risk.</p>
+<h3 id="alternatives-package-bargaining-norm-erosion-and-law-registry">Alternatives, Package Bargaining, Norm Erosion, and Law Registry</h3>
+<p>Competing-alternative processes generate same-domain alternatives and select by public benefit, public support, chamber-median proximity, or pairwise majority before final ratification. Pairwise amendment tournaments use the same selector logic for amended versions, making amendment control an explicit pre-ratification stage rather than only a final yes/no vote. Package-bargaining processes approximate revision through side-payment costs, implementation-delay costs, modest policy movement, and harm-reducing package trades. Norm-erosion processes raise procedural delay and reduce public support signals under high contention. Law-registry processes allow enacted laws to persist, face implementation delay, operate under capacity/nonenforcement/underfunding risk, be renewed under lobbying pressure, and be repealed or partially rolled back after review.</p>
+<h2 id="experimental-design">Experimental Design</h2>
+<h3 id="sec:worked-example">Patterns, rationale and scope of the comparison</h3>
+<p>The updated ODD guidance <span class="citation" data-cites="Grimm2020">(<a href="#ref-Grimm2020" role="doc-biblioref">Grimm et al. 2020</a>)</span> asks for the patterns motivating the model, the rationale for each representation, a trace to implementation and a separate description of experiments. ODD+D <span class="citation" data-cites="Muller2013">(<a href="#ref-Muller2013" role="doc-biblioref">Müller et al. 2013</a>)</span> adds the decision maker’s information, goals and adaptive capacity. Here the focal actors are members who assess a proposal against the current policy, and the procedure that constructs and chooses versions. Members have heterogeneous preferences and observe the current proposal’s signals. They do not solve an intertemporal bargaining game. The policy inherited from earlier proposals changes the payoff to voting yes. The version selector additionally observes every member’s position, proposed harm and support. This is a strong informational assumption.</p>
+<p>The empirical motivating patterns are incomplete access, multiple procedural routes and a difference between chamber votes and the total population of introductions. They motivate separate stages and denominators. The model does not target a historical value for harm, benefit or revision quality. Checking historical rates, checking the software and interpreting a comparison under stipulated rules are separate activities. A direction built into version construction cannot serve as an independent validation target.</p>
+<div class="wide" role="region" tabindex="0" aria-labelledby="tab:implementation-caption"><table id="tab:implementation">
+<caption id="tab:implementation-caption">Table 5. Implementation of the worked comparison. Paths start at the Java package <code>congresssim</code> unless specified.</caption>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;">Question</th>
+<th scope="col" style="text-align: left;">Executable definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="text-align: left;">Which cases and arms?</th>
+<td style="text-align: left;"><code>experiment/CampaignRunner.java</code>, methods <code>runV21Paper</code>, <code>v21PaperCases</code> and <code>run</code>.</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">What is common?</th>
+<td style="text-align: left;"><code>simulation/WorldGenerator.java</code> and <code>simulation/Simulator.java</code>, methods <code>generate</code> and <code>compare</code>.</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Who may change the text?</th>
+<td style="text-align: left;"><code>institution/bargaining/CompetingAlternativesProcess.java</code>, methods <code>alternativesFor</code>, <code>addAlternative</code> and <code>choosePairwise</code>.</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">How do members vote?</th>
+<td style="text-align: left;"><code>behavior/VotingStrategies.java</code>, <code>behavior/StandardInfluences.java</code> and <code>behavior/WeightedVotingStrategy.java</code>.</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">What is accumulated?</th>
+<td style="text-align: left;"><code>simulation/MetricsAccumulator.java</code>, methods <code>add</code> and <code>toReport</code>. The analysis in <code>paper/scripts/framework_contrast.py</code> computes case products, signs and differences.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="schedule-and-random-streams.">Schedule and random streams.</h4>
+<p>Number cases and scenarios from zero in campaign order. For base seed <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>, case <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> uses <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>s</mi><mo>+</mo><mn>10000</mn><mi>j</mi></mrow><annotation encoding="application/x-tex">s+10000j</annotation></semantics></math>. For run <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>, <code>Simulator.mix</code> uses stream 17 for the world and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>101</mn><mo>+</mo><mi>i</mi></mrow><annotation encoding="application/x-tex">101+i</annotation></semantics></math> for the inner process at scenario index <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>. A procedure starts with a fresh process and policy for each world. Reordering scenarios can change vote draws. The shared unit is the input world. The later status quo, the random draws used in voting and the final texts can differ across arms. The largest stream has 300 proposals. The main run uses 120 worlds per case with seed 20260428. The short runs use 24 with seeds 20260428, 20260429, 20260430, 20260501 and 20260502. Their first world panel overlaps the main run.</p>
+<h4 id="constructing-texts.">Constructing texts.</h4>
+<p>Let <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> be the chamber median, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> the proposer ideal, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> the original position and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math> current policy. The ordered list starts with <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>, then <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>0.45</mn><mi>m</mi><mo>+</mo><mn>0.35</mn><mi>q</mi><mo>+</mo><mn>0.20</mn><mi>a</mi></mrow><annotation encoding="application/x-tex">0.45m+0.35q+0.20a</annotation></semantics></math>, the bounded reflection <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>2</mn><mi>m</mi><mo>−</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">2m-x</annotation></semantics></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>0.55</mn><mi>x</mi><mo>+</mo><mn>0.45</mn><mi>q</mi></mrow><annotation encoding="application/x-tex">0.55x+0.45q</annotation></semantics></math>. For edit distance <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>, the four versions add respectively <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>0.10</mn><mo>,</mo><mn>0.08</mn><mo>,</mo><mn>0.02</mn><mo>,</mo><mn>0.04</mn></mrow><annotation encoding="application/x-tex">0.10,0.08,0.02,0.04</annotation></semantics></math> to benefit before subtracting <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>0.05</mn><mi>d</mi></mrow><annotation encoding="application/x-tex">0.05d</annotation></semantics></math>. They add <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>0.12</mn><mo>,</mo><mn>0.10</mn><mo>,</mo><mn>0.08</mn><mo>,</mo><mn>0.16</mn></mrow><annotation encoding="application/x-tex">0.12,0.10,0.08,0.16</annotation></semantics></math> to support plus <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>0.10</mn><mi>d</mi></mrow><annotation encoding="application/x-tex">0.10d</annotation></semantics></math>. Concentrated harm is multiplied by <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>1</mn><mo>−</mo><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>0.55</mn><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">1-\min(0.55,d)</annotation></semantics></math>. The affected group’s support rises by <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mn>0.62</mn><annotation encoding="application/x-tex">0.62</annotation></semantics></math> times the reduction in concentrated harm. These quantities are clipped to the unit interval. Adversarial generator cases modify the inputs before this step. Even the dilution case retains these editing rules.</p>
+<h4 id="choice-and-ratification.">Choice and ratification.</h4>
+<p>The focal selector counts a win against self, credits each member’s indifference to the candidate being evaluated, and uses a strict majority for each win. A majority preferring the status quo subtracts one point. The first highest score wins, subject to the status quo test. Ratification uses a separate stochastic majority. In the reduced vote variants the removal of constituency, moderation and reputation features applies to ratification alone.</p>
+<h4 id="observations.">Observations.</h4>
+<p>All comparisons use the final text recorded for each proposal. For an enacted proposal the moderation statistic is <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mo stretchy="false" form="prefix">|</mo><mi>x</mi><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mover><mi>y</mi><mo accent="true">‾</mo></mover><mspace width="0.167em"></mspace><mi>c</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>c</mi><mo>=</mo><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>q</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi></mrow></msub><mo>−</mo><mi>a</mi><mo stretchy="false" form="prefix">|</mo><mi>/</mi><mo stretchy="false" form="prefix">|</mo><msub><mi>q</mi><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>−</mo><mi>a</mi><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+(1-|x|)\,\bar y\,c,\quad
+ c=\min(1,|q_{\mathrm{after}}-a|/|q_{\mathrm{before}}-a|)
+</annotation></semantics></math> where <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mover><mi>y</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar y</annotation></semantics></math> is average chamber yes share and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>c</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">c=1</annotation></semantics></math> when the denominator is below <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup><annotation encoding="application/x-tex">10^{-6}</annotation></semantics></math>. This differs from the preference signal used to cast a vote. The movement statistic records cumulative absolute amendment distance over all submitted proposals. Harm is concentrated harm times one minus affected-group support, multiplied by <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mn>0.55</mn><annotation encoding="application/x-tex">0.55</annotation></semantics></math> when compensation is recorded. Weak mandate counts enactments with final public support below one half. The implementation exports zero for conditional metrics in empty cells. The worked analysis checks that every retained cell has positive enactments.</p>
+<h4 id="administrative-cost.">Administrative cost.</h4>
+<p>The index adds <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mn>0.18</mn><annotation encoding="application/x-tex">0.18</annotation></semantics></math> times mean attention spend divided by three and capped at one, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mn>0.14</mn><annotation encoding="application/x-tex">0.14</annotation></semantics></math> each for amendment and alternative consideration, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mn>0.12</mn><annotation encoding="application/x-tex">0.12</annotation></semantics></math> each for citizen and law review, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mn>0.10</mn><annotation encoding="application/x-tex">0.10</annotation></semantics></math> for objections, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mn>0.08</mn><annotation encoding="application/x-tex">0.08</annotation></semantics></math> for challenges, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mn>0.07</mn><annotation encoding="application/x-tex">0.07</annotation></semantics></math> for floor consideration and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mn>0.05</mn><annotation encoding="application/x-tex">0.05</annotation></semantics></math> for committee rejection. Event terms are rates per submission. The final sum is clipped to <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math>. Costs and generated benefit are on different constructed scales. Subtracting one from the other would require an additional valuation assumption.</p>
+<h4 id="replication-and-interpretation.">Replication and interpretation.</h4>
+<p>The comparison uses the individual pairwise scenario, not the two-scenario SEL summary in the wider catalog. <code>make framework-contrast-check</code> replays the original order, including the other 42 scenarios, and checks all 888 retained cells against full-precision values. The ordinary paper build compares the main cells with the rounded CSV, checks the overlap with the seed summary, and regenerates the reported differences in memory. <code>paper/evidence/</code> contains the design, the two arms for each vote specification, differences for the 27 primary cases, the decomposition and the claim register. The classification into broad and adversarial cases is a generator sensitivity analysis. Differences across the five seed means describe Monte Carlo variation under the fixed specifications.</p>
+<h3 id="wider-campaign-and-diagnostic-tables">Wider campaign and diagnostic tables</h3>
+<p>The wider campaign also includes party-system sensitivity cases and a stylized rising-contention timeline. SEL combines the pairwise selector and a separate amendment tournament in these legacy family summaries. The main article compares the pairwise arm directly with simple majority. The historical directional score averages productivity, representative quality, risk control and administrative feasibility. Its weights are illustrative.</p>
+<p>In the catalog tables, Public averages chamber support, public alignment, legitimacy and the complement of the weak-mandate rate. Risk control averages the complements of low chamber and public support, harm, capture, preference distortion and concentrated-harm passage, plus rescaled complements of proposer gain and policy shift. Admin feasibility is one minus cost. The example profile is an additional weighted summary, separate from the directional score. These historical indices overlap in their inputs.</p>
+<div class="wide" role="region" tabindex="0" aria-labelledby="tab:scenario-averages-caption"><table id="tab:scenario-averages">
+<caption id="tab:scenario-averages-caption">Table 6. Selected core metrics from the main campaign, grouped by mechanism family. Entries are median [IQR] across broad and adversarial cases; the full CSV separates pairwise selection from the amendment tournament.</caption>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;">Label</th>
+<th scope="col" style="text-align: left;">Representative system</th>
+<th scope="col" style="text-align: left;">Prod. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mo>↑</mo><annotation encoding="application/x-tex">\uparrow</annotation></semantics></math></th>
+<th scope="col" style="text-align: left;">Rev. mod. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mo>↑</mo><annotation encoding="application/x-tex">\uparrow</annotation></semantics></math></th>
+<th scope="col" style="text-align: left;">Public <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mo>↑</mo><annotation encoding="application/x-tex">\uparrow</annotation></semantics></math></th>
+<th scope="col" style="text-align: left;">Low supp. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mo>↓</mo><annotation encoding="application/x-tex">\downarrow</annotation></semantics></math></th>
+<th scope="col" style="text-align: left;">Risk ctrl. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mo>↑</mo><annotation encoding="application/x-tex">\uparrow</annotation></semantics></math></th>
+<th scope="col" style="text-align: left;">Admin feas. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mo>↑</mo><annotation encoding="application/x-tex">\uparrow</annotation></semantics></math></th>
+<th scope="col" style="text-align: left;">Example profile <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mo>↑</mo><annotation encoding="application/x-tex">\uparrow</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="text-align: left;"><strong>CUR*</strong></th>
+<td style="text-align: left;"><strong>Stylized U.S.-like benchmark</strong></td>
+<td style="text-align: left;"><strong>0.05 [0.03,0.06]</strong></td>
+<td style="text-align: left;"><strong>0.37 [0.36,0.38]</strong></td>
+<td style="text-align: left;"><strong>0.79 [0.78,0.80]</strong></td>
+<td style="text-align: left;"><strong>0.01 [0.00,0.01]</strong></td>
+<td style="text-align: left;"><strong>0.94 [0.92,0.94]</strong></td>
+<td style="text-align: left;"><strong>0.02 [0.01,0.02]</strong></td>
+<td style="text-align: left;"><strong>0.57 [0.56,0.58]</strong></td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">SM</th>
+<td style="text-align: left;">Simple majority</td>
+<td style="text-align: left;">0.27 [0.22,0.32]</td>
+<td style="text-align: left;">0.23 [0.23,0.25]</td>
+<td style="text-align: left;">0.69 [0.67,0.70]</td>
+<td style="text-align: left;">0.19 [0.18,0.23]</td>
+<td style="text-align: left;">0.87 [0.85,0.88]</td>
+<td style="text-align: left;">0.07 [0.07,0.07]</td>
+<td style="text-align: left;">0.54 [0.53,0.55]</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">COMM</th>
+<td style="text-align: left;">Committee regular order</td>
+<td style="text-align: left;">0.16 [0.13,0.19]</td>
+<td style="text-align: left;">0.29 [0.28,0.29]</td>
+<td style="text-align: left;">0.74 [0.73,0.74]</td>
+<td style="text-align: left;">0.09 [0.07,0.10]</td>
+<td style="text-align: left;">0.91 [0.88,0.92]</td>
+<td style="text-align: left;">0.03 [0.03,0.03]</td>
+<td style="text-align: left;">0.55 [0.54,0.56]</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">DIS</th>
+<td style="text-align: left;">Discharge petition</td>
+<td style="text-align: left;">0.14 [0.09,0.17]</td>
+<td style="text-align: left;">0.31 [0.30,0.31]</td>
+<td style="text-align: left;">0.76 [0.74,0.76]</td>
+<td style="text-align: left;">0.04 [0.03,0.04]</td>
+<td style="text-align: left;">0.93 [0.92,0.94]</td>
+<td style="text-align: left;">0.08 [0.07,0.08]</td>
+<td style="text-align: left;">0.56 [0.55,0.56]</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">OPEN</th>
+<td style="text-align: left;">Open floor calendar</td>
+<td style="text-align: left;">0.31 [0.25,0.37]</td>
+<td style="text-align: left;">0.24 [0.23,0.26]</td>
+<td style="text-align: left;">0.67 [0.67,0.68]</td>
+<td style="text-align: left;">0.25 [0.22,0.26]</td>
+<td style="text-align: left;">0.85 [0.84,0.86]</td>
+<td style="text-align: left;">0.10 [0.09,0.10]</td>
+<td style="text-align: left;">0.54 [0.53,0.56]</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">SEL</th>
+<td style="text-align: left;">Content-selection family</td>
+<td style="text-align: left;">0.54 [0.49,0.56]</td>
+<td style="text-align: left;">0.50 [0.48,0.52]</td>
+<td style="text-align: left;">0.79 [0.77,0.79]</td>
+<td style="text-align: left;">0.00 [0.00,0.00]</td>
+<td style="text-align: left;">0.94 [0.93,0.95]</td>
+<td style="text-align: left;">0.28 [0.28,0.29]</td>
+<td style="text-align: left;">0.67 [0.66,0.69]</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">ACG</th>
+<td style="text-align: left;">Anti-capture access</td>
+<td style="text-align: left;">0.26 [0.20,0.30]</td>
+<td style="text-align: left;">0.24 [0.23,0.25]</td>
+<td style="text-align: left;">0.71 [0.68,0.71]</td>
+<td style="text-align: left;">0.16 [0.15,0.20]</td>
+<td style="text-align: left;">0.89 [0.88,0.90]</td>
+<td style="text-align: left;">0.06 [0.06,0.07]</td>
+<td style="text-align: left;">0.55 [0.54,0.56]</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">HARM</th>
+<td style="text-align: left;">Harm-weighted majority</td>
+<td style="text-align: left;">0.25 [0.18,0.27]</td>
+<td style="text-align: left;">0.24 [0.23,0.27]</td>
+<td style="text-align: left;">0.70 [0.68,0.70]</td>
+<td style="text-align: left;">0.19 [0.18,0.23]</td>
+<td style="text-align: left;">0.89 [0.87,0.89]</td>
+<td style="text-align: left;">0.07 [0.07,0.07]</td>
+<td style="text-align: left;">0.54 [0.53,0.55]</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">DP</th>
+<td style="text-align: left;">Burden-shifting stress case</td>
+<td style="text-align: left;">0.84 [0.84,0.89]</td>
+<td style="text-align: left;">0.11 [0.10,0.13]</td>
+<td style="text-align: left;">0.56 [0.54,0.57]</td>
+<td style="text-align: left;">0.50 [0.47,0.52]</td>
+<td style="text-align: left;">0.62 [0.61,0.63]</td>
+<td style="text-align: left;">0.07 [0.07,0.07]</td>
+<td style="text-align: left;">0.55 [0.54,0.56]</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">DPM</th>
+<td style="text-align: left;">Burden shift + mediation</td>
+<td style="text-align: left;">0.81 [0.72,0.89]</td>
+<td style="text-align: left;">0.22 [0.21,0.26]</td>
+<td style="text-align: left;">0.61 [0.59,0.64]</td>
+<td style="text-align: left;">0.40 [0.34,0.43]</td>
+<td style="text-align: left;">0.74 [0.70,0.75]</td>
+<td style="text-align: left;">0.21 [0.19,0.22]</td>
+<td style="text-align: left;">0.58 [0.57,0.60]</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">PORT</th>
+<td style="text-align: left;">Portfolio hybrid</td>
+<td style="text-align: left;">0.51 [0.44,0.58]</td>
+<td style="text-align: left;">0.41 [0.40,0.45]</td>
+<td style="text-align: left;">0.76 [0.76,0.78]</td>
+<td style="text-align: left;">0.03 [0.01,0.04]</td>
+<td style="text-align: left;">0.93 [0.93,0.93]</td>
+<td style="text-align: left;">0.23 [0.23,0.24]</td>
+<td style="text-align: left;">0.64 [0.63,0.66]</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Note:</em> Example profile is one revision-moderation-weighted sensitivity check: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>0.30</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">.</mi><mspace width="0.222em"></mspace><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">.</mi></mrow></mrow><annotation encoding="application/x-tex">0.30\,\mathrm{Rev.\ mod.}</annotation></semantics></math> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>+</mi><mn>0.20</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">.</mi></mrow></mrow><annotation encoding="application/x-tex">+0.20\,\mathrm{Prod.}</annotation></semantics></math> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>+</mi><mn>0.20</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">k</mi><mspace width="0.222em"></mspace><mi mathvariant="normal">c</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">.</mi></mrow></mrow><annotation encoding="application/x-tex">+0.20\,\mathrm{Risk\ ctrl.}</annotation></semantics></math> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>+</mi><mn>0.15</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mspace width="0.222em"></mspace><mi mathvariant="normal">f</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">.</mi></mrow></mrow><annotation encoding="application/x-tex">+0.15\,\mathrm{Admin\ feas.}</annotation></semantics></math> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>+</mi><mn>0.15</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi></mrow></mrow><annotation encoding="application/x-tex">+0.15\,\mathrm{Public}</annotation></semantics></math>. Admin feas. is the inverse of the administrative-cost index shown in the Admin column. Low supp. is low-public-support enactment. The asterisk marks the stylized U.S.-like conventional benchmark. Cell values carry the comparison; shading follows the column arrow as a secondary cue.</p>
+<div class="wide" role="region" tabindex="0" aria-labelledby="tab:directional-scoreboard-caption"><table id="tab:directional-scoreboard">
+<caption id="tab:directional-scoreboard-caption">Table 7. Selected metric profiles for the main mechanisms.</caption>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;">Label</th>
+<th scope="col" style="text-align: left;">Prod.</th>
+<th scope="col" style="text-align: left;">Rev. mod.</th>
+<th scope="col" style="text-align: left;">Public</th>
+<th scope="col" style="text-align: left;">Risk</th>
+<th scope="col" style="text-align: left;">Admin feas.</th>
+<th scope="col" style="text-align: left;">Example profile</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="text-align: left;"><strong>CUR*</strong></th>
+<td style="text-align: left;"><strong>0.05</strong></td>
+<td style="text-align: left;"><strong>0.36</strong></td>
+<td style="text-align: left;"><strong>0.77</strong></td>
+<td style="text-align: left;"><strong>0.93</strong></td>
+<td style="text-align: left;"><strong>0.98</strong></td>
+<td style="text-align: left;"><strong>0.57</strong></td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">SM</th>
+<td style="text-align: left;">0.33</td>
+<td style="text-align: left;">0.24</td>
+<td style="text-align: left;">0.68</td>
+<td style="text-align: left;">0.85</td>
+<td style="text-align: left;">0.93</td>
+<td style="text-align: left;">0.55</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">COMM</th>
+<td style="text-align: left;">0.21</td>
+<td style="text-align: left;">0.28</td>
+<td style="text-align: left;">0.73</td>
+<td style="text-align: left;">0.89</td>
+<td style="text-align: left;">0.97</td>
+<td style="text-align: left;">0.56</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">DIS</th>
+<td style="text-align: left;">0.14</td>
+<td style="text-align: left;">0.31</td>
+<td style="text-align: left;">0.75</td>
+<td style="text-align: left;">0.92</td>
+<td style="text-align: left;">0.92</td>
+<td style="text-align: left;">0.56</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">OPEN</th>
+<td style="text-align: left;">0.36</td>
+<td style="text-align: left;">0.25</td>
+<td style="text-align: left;">0.67</td>
+<td style="text-align: left;">0.84</td>
+<td style="text-align: left;">0.90</td>
+<td style="text-align: left;">0.55</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">SEL</th>
+<td style="text-align: left;">0.55</td>
+<td style="text-align: left;">0.50</td>
+<td style="text-align: left;">0.79</td>
+<td style="text-align: left;">0.94</td>
+<td style="text-align: left;">0.71</td>
+<td style="text-align: left;">0.67</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">ACG</th>
+<td style="text-align: left;">0.27</td>
+<td style="text-align: left;">0.24</td>
+<td style="text-align: left;">0.70</td>
+<td style="text-align: left;">0.88</td>
+<td style="text-align: left;">0.94</td>
+<td style="text-align: left;">0.55</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">HARM</th>
+<td style="text-align: left;">0.28</td>
+<td style="text-align: left;">0.26</td>
+<td style="text-align: left;">0.69</td>
+<td style="text-align: left;">0.87</td>
+<td style="text-align: left;">0.93</td>
+<td style="text-align: left;">0.55</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">DP</th>
+<td style="text-align: left;">0.87</td>
+<td style="text-align: left;">0.14</td>
+<td style="text-align: left;">0.57</td>
+<td style="text-align: left;">0.63</td>
+<td style="text-align: left;">0.93</td>
+<td style="text-align: left;">0.57</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">DPM</th>
+<td style="text-align: left;">0.81</td>
+<td style="text-align: left;">0.24</td>
+<td style="text-align: left;">0.62</td>
+<td style="text-align: left;">0.73</td>
+<td style="text-align: left;">0.79</td>
+<td style="text-align: left;">0.59</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">PORT</th>
+<td style="text-align: left;">0.53</td>
+<td style="text-align: left;">0.43</td>
+<td style="text-align: left;">0.76</td>
+<td style="text-align: left;">0.93</td>
+<td style="text-align: left;">0.76</td>
+<td style="text-align: left;">0.65</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Note:</em> Higher scores indicate more of the named attribute. Shading duplicates the values. Admin feas. is administrative feasibility, the inverse of the cost index. Example profile is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mn>0.30</mn><annotation encoding="application/x-tex">0.30</annotation></semantics></math>Rev. mod. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>+</mi><mn>0.20</mn></mrow><annotation encoding="application/x-tex">+0.20</annotation></semantics></math>Prod. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>+</mi><mn>0.20</mn></mrow><annotation encoding="application/x-tex">+0.20</annotation></semantics></math>Risk <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>+</mi><mn>0.15</mn></mrow><annotation encoding="application/x-tex">+0.15</annotation></semantics></math>Admin feas. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>+</mi><mn>0.15</mn></mrow><annotation encoding="application/x-tex">+0.15</annotation></semantics></math>Public. The asterisk marks the stylized U.S.-like benchmark.</p>
+<p>The dense full scenario-average table is not repeated in the PDF appendix. Full numeric outputs, including separate pairwise-alternative and amendment-tournament rows, are provided in <code>reports/simulation-campaign-v21-paper.csv</code>; the generated LaTeX full table remains in <code>paper/figures/scenario_averages_full_table.tex</code> for local inspection.</p>
+<p>The following sensitivity and fairness probes are not validation evidence. They test whether the framework exposes dependence on generator assumptions and whether major qualitative patterns survive limited alternative worlds.</p>
+<div class="wide" role="region" tabindex="0" aria-labelledby="tab:sensitivity-controls-caption"><table id="tab:sensitivity-controls">
+<caption id="tab:sensitivity-controls-caption">Table 8. Appendix generator-sensitivity and fairness-control details. These rows summarize robustness probes; they are not validation evidence.</caption>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;">Type</th>
+<th scope="col" style="text-align: left;">Check</th>
+<th scope="col" style="text-align: left;">Result</th>
+<th scope="col" style="text-align: left;">Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="text-align: left;">Generator</th>
+<td style="text-align: left;">Extreme-beneficial reform</td>
+<td style="text-align: left;">top PORT 0.72; SEL 0.69; DPM 0.58; DP low supp. 0.57</td>
+<td style="text-align: left;">Tests whether high-distance proposals can carry high generated public benefit.</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Generator</th>
+<td style="text-align: left;">Revision dilution</td>
+<td style="text-align: left;">top PORT 0.71; SEL 0.67; DPM 0.57; DP low supp. 0.67</td>
+<td style="text-align: left;">Assigns more benefit to distant proposals before editing.</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Generator</th>
+<td style="text-align: left;">Lobby information</td>
+<td style="text-align: left;">top SEL 0.74; PORT 0.71; DPM 0.65; DP low supp. 0.28</td>
+<td style="text-align: left;">Tests useful organized information rather than only capture pressure.</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Generator</th>
+<td style="text-align: left;">Public-opinion error</td>
+<td style="text-align: left;">top PORT 0.68; SEL 0.68; DPM 0.62; DP low supp. 0.41</td>
+<td style="text-align: left;">Tests noisy or systematically biased public-support signals.</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Generator</th>
+<td style="text-align: left;">Minority-rights harm</td>
+<td style="text-align: left;">top SEL 0.66; PORT 0.64; DPM 0.63; DP low supp. 0.19</td>
+<td style="text-align: left;">Tests majority support paired with concentrated rights-like harm.</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Generator</th>
+<td style="text-align: left;">Technocratic delay</td>
+<td style="text-align: left;">top PORT 0.69; SEL 0.66; DPM 0.61; DP low supp. 0.75</td>
+<td style="text-align: left;">Tests low initial support with delayed generated public benefit.</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Fairness</th>
+<td style="text-align: left;">Conventional revision</td>
+<td style="text-align: left;">CUR P 0.05, M 0.36, R 0.93, A 0.02; PROC P 0.05, M 0.32, R 0.93, A 0.03</td>
+<td style="text-align: left;">Gives the conventional family conference/review content improvement.</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Fairness</th>
+<td style="text-align: left;">Majority mediation</td>
+<td style="text-align: left;">SM P 0.33, M 0.24, R 0.85, A 0.07; SMED P 0.40, M 0.22, R 0.80, A 0.19</td>
+<td style="text-align: left;">Compares simple majority with a mediation content-improvement step.</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Fairness</th>
+<td style="text-align: left;">Committee amendment</td>
+<td style="text-align: left;">COMM P 0.21, M 0.28, R 0.89, A 0.03; CAMD P 0.12, M 0.32, R 0.93, A 0.07</td>
+<td style="text-align: left;">Compares committee gatekeeping with committee information/amendment power.</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Note:</em> P is productivity, M is revision moderation, R is risk control, and A is administrative cost. Fairness rows compare content-improvement variants; they do not impose a hard cost-constrained reoptimization.</p>
+<div class="wide" role="region" tabindex="0" aria-labelledby="tab:pareto-front-caption"><table id="tab:pareto-front">
+<caption id="tab:pareto-front-caption">Table 9. Objective-set frontier sensitivity.</caption>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;">Objective set</th>
+<th scope="col" style="text-align: left;">Frontier members</th>
+<th scope="col" style="text-align: left;">Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="text-align: left;">Productivity + revision moderation + risk</th>
+<td style="text-align: left;">DP, DPM, SEL</td>
+<td style="text-align: left;">Original narrow frontier.</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Productivity + revision moderation + risk + admin</th>
+<td style="text-align: left;">DP, DPM, SEL, PORT, OPEN, SM, HARM, ACG, COMM, DIS, CUR</td>
+<td style="text-align: left;">Adding administrative feasibility makes most selected systems non-dominated.</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Yield + risk + admin</th>
+<td style="text-align: left;">DP, DPM, SEL, PORT, OPEN, SM, ACG, COMM, DIS, CUR</td>
+<td style="text-align: left;">Prioritizes generated public benefit per submitted proposal.</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Public support + harm + admin</th>
+<td style="text-align: left;">SEL, PORT, DIS, CUR</td>
+<td style="text-align: left;">Prioritizes support, affected-group protection, and feasibility.</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Low-support avoidance + productivity</th>
+<td style="text-align: left;">DP, DPM, SEL</td>
+<td style="text-align: left;">Makes low-public-support avoidance a hard objective.</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Note:</em> This table is a sensitivity diagnostic. Frontier membership depends strongly on the objective set.</p>
+<div class="wide" role="region" tabindex="0" aria-labelledby="tab:mechanism-ablation-diagnostics-caption"><table id="tab:mechanism-ablation-diagnostics">
+<caption id="tab:mechanism-ablation-diagnostics-caption">Table 10. Ablation diagnostics for selected mechanisms.</caption>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;">Mechanism</th>
+<th scope="col" style="text-align: left;">Removed or replaced component</th>
+<th scope="col" style="text-align: left;">Directional</th>
+<th scope="col" style="text-align: left;">Rev. mod.</th>
+<th scope="col" style="text-align: left;">Low supp. reduction</th>
+<th scope="col" style="text-align: left;">Admin added</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="text-align: left;">Policy tournament</th>
+<td style="text-align: left;">No alternatives</td>
+<td style="text-align: left;">+0.056</td>
+<td style="text-align: left;">+0.266</td>
+<td style="text-align: left;">+0.217</td>
+<td style="text-align: left;">+0.219</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Risk routing</th>
+<td style="text-align: left;">No jury lane</td>
+<td style="text-align: left;">-0.002</td>
+<td style="text-align: left;">+0.000</td>
+<td style="text-align: left;">+0.001</td>
+<td style="text-align: left;">+0.008</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Anti-capture</th>
+<td style="text-align: left;">Screen only</td>
+<td style="text-align: left;">+0.024</td>
+<td style="text-align: left;">+0.000</td>
+<td style="text-align: left;">+0.043</td>
+<td style="text-align: left;">+0.005</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Package bargaining</th>
+<td style="text-align: left;">Scalar package</td>
+<td style="text-align: left;">-0.015</td>
+<td style="text-align: left;">-0.002</td>
+<td style="text-align: left;">+0.004</td>
+<td style="text-align: left;">+0.065</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Reversibility</th>
+<td style="text-align: left;">No registry</td>
+<td style="text-align: left;">-0.009</td>
+<td style="text-align: left;">-0.009</td>
+<td style="text-align: left;">-0.034</td>
+<td style="text-align: left;">+0.044</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Note:</em> Positive values indicate how much the original mechanism improved relative to the ablated variant, except Admin added, where positive means additional procedural cost in the original mechanism.</p>
+<div class="wide" role="region" tabindex="0" aria-labelledby="tab:manipulation-stress-diagnostics-caption"><table id="tab:manipulation-stress-diagnostics">
+<caption id="tab:manipulation-stress-diagnostics-caption">Table 11. Manipulation-stress losses for selected mechanisms.</caption>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;">Stress case</th>
+<th scope="col" style="text-align: left;">Attack or perturbation</th>
+<th scope="col" style="text-align: left;">Directional loss</th>
+<th scope="col" style="text-align: left;">Rev. mod. loss</th>
+<th scope="col" style="text-align: left;">Low supp. added</th>
+<th scope="col" style="text-align: left;">Admin added</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="text-align: left;">Tournament attack</th>
+<td style="text-align: left;">Clones/decoys</td>
+<td style="text-align: left;">+0.087</td>
+<td style="text-align: left;">+0.046</td>
+<td style="text-align: left;">+0.010</td>
+<td style="text-align: left;">-0.077</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Citizen-panel manipulation</th>
+<td style="text-align: left;">Noisy panel</td>
+<td style="text-align: left;">-0.002</td>
+<td style="text-align: left;">+0.018</td>
+<td style="text-align: left;">-0.005</td>
+<td style="text-align: left;">+0.000</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Bad-faith harm claims</th>
+<td style="text-align: left;">Loose claims</td>
+<td style="text-align: left;">-0.002</td>
+<td style="text-align: left;">-0.018</td>
+<td style="text-align: left;">-0.018</td>
+<td style="text-align: left;">+0.000</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Objection astroturf</th>
+<td style="text-align: left;">Astroturf/noise</td>
+<td style="text-align: left;">+0.012</td>
+<td style="text-align: left;">-0.006</td>
+<td style="text-align: left;">+0.003</td>
+<td style="text-align: left;">+0.010</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Agenda flooding</th>
+<td style="text-align: left;">Proposal flood</td>
+<td style="text-align: left;">+0.008</td>
+<td style="text-align: left;">-0.011</td>
+<td style="text-align: left;">+0.007</td>
+<td style="text-align: left;">-0.001</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Note:</em> Positive values are losses or added burden under bounded manipulation stress. Low supp. is low-public-support enactment.</p>
+<div class="wide" role="region" tabindex="0" aria-labelledby="tab:representative-family-champions-caption"><table id="tab:representative-family-champions">
+<caption id="tab:representative-family-champions-caption">Table 12. Representative-versus-family-champion audit. Scores are from the fixed supplemental family-screen baseline, not the main comparison campaign. Negative gaps show cases where the paper uses a readable representative rather than the within-family top scorer.</caption>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;">Label</th>
+<th scope="col" style="text-align: left;">Family</th>
+<th scope="col" style="text-align: left;">Family-screen champion</th>
+<th scope="col" style="text-align: left;">Rep. dir.</th>
+<th scope="col" style="text-align: left;">Champ. dir.</th>
+<th scope="col" style="text-align: left;">Gap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="text-align: left;">CUR</th>
+<td style="text-align: left;">Conventional benchmark</td>
+<td style="text-align: left;">Bicameral upper revision council</td>
+<td style="text-align: left;">0.623</td>
+<td style="text-align: left;">0.633</td>
+<td style="text-align: left;">-0.011</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">DIS</th>
+<td style="text-align: left;">Agenda gate</td>
+<td style="text-align: left;">Majority + public-interest screen</td>
+<td style="text-align: left;">0.627</td>
+<td style="text-align: left;">0.638</td>
+<td style="text-align: left;">-0.011</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">OPEN</th>
+<td style="text-align: left;">Other</td>
+<td style="text-align: left;">Long-horizon strategic learning</td>
+<td style="text-align: left;">0.634</td>
+<td style="text-align: left;">0.660</td>
+<td style="text-align: left;">-0.026</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">DPM</th>
+<td style="text-align: left;">Default-pass side family</td>
+<td style="text-align: left;">Default pass unless 2/3 block</td>
+<td style="text-align: left;">0.688</td>
+<td style="text-align: left;">0.724</td>
+<td style="text-align: left;">-0.036</td>
+</tr>
+</tbody>
+</table></div>
+<div class="wide" role="region" tabindex="0" aria-labelledby="fig:appendix-timeline-contention-caption"><table id="fig:appendix-timeline-contention">
+<caption id="fig:appendix-timeline-contention-caption">Figure 1. Appendix rising-contention stress paths from the main comparison campaign. The index is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>0.50</mn><mo>⋅</mo></mrow><annotation encoding="application/x-tex">0.50\cdot</annotation></semantics></math>gridlock <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>+</mi><mn>0.30</mn><mo>⋅</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo></mrow><annotation encoding="application/x-tex">+0.30\cdot(1-</annotation></semantics></math>revision moderation<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>0.20</mn><mo>⋅</mo></mrow><annotation encoding="application/x-tex">)+0.20\cdot</annotation></semantics></math>low-public-support enactment. Lower is better.</caption>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;">System</th>
+<th scope="col" style="text-align: left;">E1</th>
+<th scope="col" style="text-align: left;">E2</th>
+<th scope="col" style="text-align: left;">E3</th>
+<th scope="col" style="text-align: left;">E4</th>
+<th scope="col" style="text-align: left;">E5</th>
+<th scope="col" style="text-align: left;">E6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="text-align: left;">CUR</th>
+<td style="text-align: left;">0.600</td>
+<td style="text-align: left;">0.633</td>
+<td style="text-align: left;">0.656</td>
+<td style="text-align: left;">0.674</td>
+<td style="text-align: left;">0.688</td>
+<td style="text-align: left;">0.691</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">SM</th>
+<td style="text-align: left;">0.507</td>
+<td style="text-align: left;">0.564</td>
+<td style="text-align: left;">0.612</td>
+<td style="text-align: left;">0.656</td>
+<td style="text-align: left;">0.697</td>
+<td style="text-align: left;">0.721</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">COMM</th>
+<td style="text-align: left;">0.544</td>
+<td style="text-align: left;">0.589</td>
+<td style="text-align: left;">0.634</td>
+<td style="text-align: left;">0.668</td>
+<td style="text-align: left;">0.697</td>
+<td style="text-align: left;">0.712</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">PARL</th>
+<td style="text-align: left;">0.483</td>
+<td style="text-align: left;">0.531</td>
+<td style="text-align: left;">0.588</td>
+<td style="text-align: left;">0.650</td>
+<td style="text-align: left;">0.800</td>
+<td style="text-align: left;">0.800</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">PAIR</th>
+<td style="text-align: left;">0.296</td>
+<td style="text-align: left;">0.336</td>
+<td style="text-align: left;">0.370</td>
+<td style="text-align: left;">0.398</td>
+<td style="text-align: left;">0.453</td>
+<td style="text-align: left;">0.498</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">PORT</th>
+<td style="text-align: left;">0.345</td>
+<td style="text-align: left;">0.380</td>
+<td style="text-align: left;">0.421</td>
+<td style="text-align: left;">0.453</td>
+<td style="text-align: left;">0.501</td>
+<td style="text-align: left;">0.533</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">DP</th>
+<td style="text-align: left;">0.403</td>
+<td style="text-align: left;">0.425</td>
+<td style="text-align: left;">0.439</td>
+<td style="text-align: left;">0.455</td>
+<td style="text-align: left;">0.465</td>
+<td style="text-align: left;">0.467</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">DPM</th>
+<td style="text-align: left;">0.401</td>
+<td style="text-align: left;">0.432</td>
+<td style="text-align: left;">0.472</td>
+<td style="text-align: left;">0.440</td>
+<td style="text-align: left;">0.400</td>
+<td style="text-align: left;">0.390</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="chamber-structure-supplement">Chamber-Structure Supplement</h2>
+<p>The chamber-structure campaign tests representation architecture, committee power, eligibility filters, and ex ante review separately from the main mechanism comparison.</p>
+<div class="wide" role="region" tabindex="0" aria-labelledby="tab:chamber-family-champions-caption"><table id="tab:chamber-family-champions">
+<caption id="tab:chamber-family-champions-caption">Table 13. Chamber, apportionment, committee, and review family champions from the chamber-structure supplement. Values are averaged across the chamber campaign cases.</caption>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;">Label</th>
+<th scope="col" style="text-align: left;">Family champion</th>
+<th scope="col" style="text-align: left;">Prod.</th>
+<th scope="col" style="text-align: left;">Rev. mod.</th>
+<th scope="col" style="text-align: left;">Risk</th>
+<th scope="col" style="text-align: left;">Malapp.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="text-align: left;">BICAM</th>
+<td style="text-align: left;">Bicameral conflict</td>
+<td style="text-align: left;">0.32</td>
+<td style="text-align: left;">0.26</td>
+<td style="text-align: left;">0.86</td>
+<td style="text-align: left;">0.00</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">ASSIGN</th>
+<td style="text-align: left;">Committee assignment</td>
+<td style="text-align: left;">0.23</td>
+<td style="text-align: left;">0.28</td>
+<td style="text-align: left;">0.89</td>
+<td style="text-align: left;">0.00</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">COMMP</th>
+<td style="text-align: left;">Committee power</td>
+<td style="text-align: left;">0.26</td>
+<td style="text-align: left;">0.27</td>
+<td style="text-align: left;">0.87</td>
+<td style="text-align: left;">0.00</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">CONV</th>
+<td style="text-align: left;">Conventional benchmark</td>
+<td style="text-align: left;">0.34</td>
+<td style="text-align: left;">0.24</td>
+<td style="text-align: left;">0.84</td>
+<td style="text-align: left;">0.00</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">REVIEW</th>
+<td style="text-align: left;">Independent review</td>
+<td style="text-align: left;">0.34</td>
+<td style="text-align: left;">0.24</td>
+<td style="text-align: left;">0.84</td>
+<td style="text-align: left;">0.00</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">ROUTE</th>
+<td style="text-align: left;">Origination and routing</td>
+<td style="text-align: left;">0.32</td>
+<td style="text-align: left;">0.26</td>
+<td style="text-align: left;">0.85</td>
+<td style="text-align: left;">0.00</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">OTHER</th>
+<td style="text-align: left;">Other chamber design</td>
+<td style="text-align: left;">0.31</td>
+<td style="text-align: left;">0.26</td>
+<td style="text-align: left;">0.85</td>
+<td style="text-align: left;">0.00</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">SEAT</th>
+<td style="text-align: left;">Seat allocation</td>
+<td style="text-align: left;">0.34</td>
+<td style="text-align: left;">0.24</td>
+<td style="text-align: left;">0.84</td>
+<td style="text-align: left;">0.00</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">SELECT</th>
+<td style="text-align: left;">Selection and retention</td>
+<td style="text-align: left;">0.36</td>
+<td style="text-align: left;">0.24</td>
+<td style="text-align: left;">0.83</td>
+<td style="text-align: left;">0.00</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">UPPER</th>
+<td style="text-align: left;">Upper-chamber composition</td>
+<td style="text-align: left;">0.36</td>
+<td style="text-align: left;">0.26</td>
+<td style="text-align: left;">0.84</td>
+<td style="text-align: left;">0.12</td>
+</tr>
+</tbody>
+</table></div>
+<div class="wide" role="region" tabindex="0" aria-labelledby="fig:chamber-productivity-compromise-caption"><table id="fig:chamber-productivity-compromise">
+<caption id="fig:chamber-productivity-compromise-caption">Figure 2. Chamber-structure family champions from the supplemental chamber campaign, zoomed to the observed champion range so clustered family labels remain readable. The axes keep the paper’s central productivity/revision-moderation comparison visible; malapportionment remains in Table <a href="#tab:chamber-family-champions">13</a> because the champion set has little variation on that metric.</caption>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;">Family</th>
+<th scope="col" style="text-align: left;">Selected system</th>
+<th scope="col" style="text-align: left;">Productivity</th>
+<th scope="col" style="text-align: left;">Revision moderation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="text-align: left;">Bicameral conflict</th>
+<td style="text-align: left;">Mediation committee bicameral conflict</td>
+<td style="text-align: left;">0.317</td>
+<td style="text-align: left;">0.265</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Committee assignment</th>
+<td style="text-align: left;">Committee-first regular order</td>
+<td style="text-align: left;">0.229</td>
+<td style="text-align: left;">0.282</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Committee power</th>
+<td style="text-align: left;">Majority + opposition-chaired scrutiny committee</td>
+<td style="text-align: left;">0.256</td>
+<td style="text-align: left;">0.271</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Conventional benchmark</th>
+<td style="text-align: left;">Unicameral simple majority</td>
+<td style="text-align: left;">0.341</td>
+<td style="text-align: left;">0.243</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Independent review</th>
+<td style="text-align: left;">Independent fiscal/electoral/audit insulation bundle</td>
+<td style="text-align: left;">0.341</td>
+<td style="text-align: left;">0.244</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Origination and routing</th>
+<td style="text-align: left;">Proposer-chamber origin routing</td>
+<td style="text-align: left;">0.318</td>
+<td style="text-align: left;">0.263</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Other chamber design</th>
+<td style="text-align: left;">Principles resolution before second-chamber drafting</td>
+<td style="text-align: left;">0.313</td>
+<td style="text-align: left;">0.259</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Seat allocation</th>
+<td style="text-align: left;">Equal-population unicameral chamber</td>
+<td style="text-align: left;">0.341</td>
+<td style="text-align: left;">0.244</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Selection and retention</th>
+<td style="text-align: left;">Appointment and retention eligibility filter</td>
+<td style="text-align: left;">0.362</td>
+<td style="text-align: left;">0.236</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Upper-chamber composition</th>
+<td style="text-align: left;">Bicameral malapportioned upper chamber + conference</td>
+<td style="text-align: left;">0.363</td>
+<td style="text-align: left;">0.255</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sec:appendix-limitations">Assumptions and Limitations</h2>
+<p>The policy space is one-dimensional. Public benefit is generated rather than empirically estimated. Legislators are synthetic and do not represent named real officials. Lobby groups are abstract collective actors. The empirical boundary layer screens plausible ranges and narrow held-out slices but does not fit raw datasets automatically. Leadership, initiative, conference, judicial, court-architecture, district-public, influence-system, long-horizon learning, and norm-erosion processes are stylized mechanism prototypes rather than detailed institutional models. Institutional mechanisms are simplified so they can be compared in bundles without modeling the full legal, administrative, judicial, media, and electoral environment. Omnibus and package bargaining are proxies for side payments, delays, exemptions, jurisdictional trades, distributive load, and harm reduction, not full models of legal text, appropriations, or multidimensional coalition formation.</p>
+<h2 id="sec:appendix-reproducibility">Reproducibility</h2>
+<p>From the extracted supplement, run <code>make test</code>, then <code>make reproduce-paper-offline</code>. The latter includes the paper checks. The separate <code>make framework-contrast-check</code> replays the additional seed panels. The main campaign output is <code>reports/simulation-campaign-v21-paper.csv</code>. The review README specifies the tools and companion checks. The source manifest compares extracted PDF text and source digests. The Java campaign CSV and the focal cells provide a check independent of PDF rendering.</p>
+<p>For the House diagnostic, <code>make house-agenda-control-calibration-check</code> verifies the source, grid, selected triple, simulation outputs and failed gate. For the executive model, <code>make presidential-choice-study-check</code> verifies the prediction and scoring files. Historical checks use pinned panels. Downloading external archives, changing vintages or regenerating source metadata is a separate operation. The historical empirical audits describe those dependencies and the limitations of their measures.</p>
+<h2 class="unnumbered" id="use-of-large-language-models">Use of large language models</h2>
+<p>OpenAI ChatGPT and Codex assisted with the design, code, debugging, documentation, source review and drafting of this appendix and its companion article, including the worked comparison. The evidence files distinguish recorded values from interpretation. The revision awaits author verification. Automated and AI-assisted checks do not constitute independent human review.</p>
+<h2>References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-BormannGolder2022" class="csl-entry" role="listitem">
+Bormann, Nils-Christian, and Matt Golder. 2022. <span>“Democratic Electoral Systems around the World, 1946–2020.”</span> <em>Electoral Studies</em> 78: 102487. <a href="https://doi.org/10.1016/j.electstud.2022.102487">https://doi.org/10.1016/j.electstud.2022.102487</a>.
+</div>
+<div id="ref-CenterEffectiveLawmaking" class="csl-entry" role="listitem">
+Center for Effective Lawmaking. 2026. <em>Legislative Effectiveness Scores</em>. <a href="https://thelawmakers.org/">https://thelawmakers.org/</a>.
+</div>
+<div id="ref-ComparativeAgendasProject" class="csl-entry" role="listitem">
+Comparative Agendas Project. 2026. <em>Datasets and Codebooks</em>. <a href="https://www.comparativeagendas.net/datasets_codebooks">https://www.comparativeagendas.net/datasets_codebooks</a>.
+</div>
+<div id="ref-GelmanEtAl2008" class="csl-entry" role="listitem">
+Gelman, Andrew, Aleks Jakulin, Maria Grazia Pittau, and Yu-Sung Su. 2008. <span>“A Weakly Informative Default Prior Distribution for Logistic and Other Regression Models.”</span> <em>The Annals of Applied Statistics</em> 2 (4): 1360–83. <a href="https://doi.org/10.1214/08-AOAS191">https://doi.org/10.1214/08-AOAS191</a>.
+</div>
+<div id="ref-GneitingRaftery2007" class="csl-entry" role="listitem">
+Gneiting, Tilmann, and Adrian E. Raftery. 2007. <span>“Strictly Proper Scoring Rules, Prediction, and Estimation.”</span> <em>Journal of the American Statistical Association</em> 102 (477): 359–78. <a href="https://doi.org/10.1198/016214506000001437">https://doi.org/10.1198/016214506000001437</a>.
+</div>
+<div id="ref-Grimm2010" class="csl-entry" role="listitem">
+Grimm, Volker, Uta Berger, Donald L. DeAngelis, J. Gary Polhill, Jarl Giske, and Steven F. Railsback. 2010. <span>“The ODD Protocol: A Review and First Update.”</span> <em>Ecological Modelling</em> 221 (23): 2760–68. <a href="https://doi.org/10.1016/j.ecolmodel.2010.08.019">https://doi.org/10.1016/j.ecolmodel.2010.08.019</a>.
+</div>
+<div id="ref-Grimm2020" class="csl-entry" role="listitem">
+Grimm, Volker, Steven F. Railsback, Christian E. Vincenot, et al. 2020. <span>“The <span>ODD</span> Protocol for Describing Agent-Based and Other Simulation Models: A Second Update to Improve Clarity, Replication, and Structural Realism.”</span> <em>Journal of Artificial Societies and Social Simulation</em> 23 (2): 7. <a href="https://doi.org/10.18564/jasss.4259">https://doi.org/10.18564/jasss.4259</a>.
+</div>
+<div id="ref-HeniszPOLCON2017" class="csl-entry" role="listitem">
+Henisz, Witold J. 2017. <em>The Political Constraint Index (POLCON) Dataset: 2017 Release</em>. The Wharton School, University of Pennsylvania. <a href="https://mgmt.wharton.upenn.edu/faculty/heniszpolcon/polcondataset/">https://mgmt.wharton.upenn.edu/faculty/heniszpolcon/polcondataset/</a>.
+</div>
+<div id="ref-CumulativeCES2025" class="csl-entry" role="listitem">
+Kuriwaki, Shiro. 2018. <em>Cumulative <span>CES</span> Common Content</em>. Harvard Dataverse. <a href="https://doi.org/10.7910/DVN/II2DB6">https://doi.org/10.7910/DVN/II2DB6</a>.
+</div>
+<div id="ref-Voteview2021" class="csl-entry" role="listitem">
+Lewis, Jeffrey B., Keith Poole, Howard Rosenthal, Adam Boche, Aaron Rudkin, and Luke Sonnet. 2021. <em>Voteview: Congressional Roll-Call Votes Database</em>. <a href="https://voteview.com/">https://voteview.com/</a>.
+</div>
+<div id="ref-CongressGovData" class="csl-entry" role="listitem">
+Library of Congress. 2026. <em>Congress.gov API and Legislative Data</em>. <a href="https://api.congress.gov/">https://api.congress.gov/</a>.
+</div>
+<div id="ref-Muller2013" class="csl-entry" role="listitem">
+Müller, Birgit, Friedrich Bohn, Gunnar Dreßler, et al. 2013. <span>“Describing Human Decisions in Agent-Based Models – ODD + d, an Extension of the ODD Protocol.”</span> <em>Environmental Modelling and Software</em> 48: 37–48. <a href="https://doi.org/10.1016/j.envsoft.2013.06.003">https://doi.org/10.1016/j.envsoft.2013.06.003</a>.
+</div>
+<div id="ref-HouseRollCall2024064" class="csl-entry" role="listitem">
+Office of the Clerk, U.S. House of Representatives. 2024. <em>Roll Call 64: H. Res. 1061, Motion to Suspend the Rules and Agree</em>. <a href="https://clerk.house.gov/Votes/202464">https://clerk.house.gov/Votes/202464</a>.
+</div>
+<div id="ref-SenateLDA" class="csl-entry" role="listitem">
+Office of the Clerk, U.S. House of Representatives, and U.S. Senate Office of Public Records. 2026. <em>Lobbying Disclosure Act Database</em>. <a href="https://lda.gov/system/public/">https://lda.gov/system/public/</a>.
+</div>
+<div id="ref-HousePartyGovernment2026" class="csl-entry" role="listitem">
+Office of the Historian, U.S. House of Representatives. 2026. <em>Party Government since 1857</em>. <a href="https://history.house.gov/Institution/Presidents-Coinciding/Party-Government/">https://history.house.gov/Institution/Presidents-Coinciding/Party-Government/</a>.
+</div>
+<div id="ref-QoGDataFinder2026" class="csl-entry" role="listitem">
+Quality of Government Institute. 2026. <em>QoG Data Finder</em>. <a href="https://datafinder.qog.gu.se/">https://datafinder.qog.gu.se/</a>.
+</div>
+<div id="ref-GovinfoBillStatus2020" class="csl-entry" role="listitem">
+United States Government Publishing Office. 2020. <em><span>GPO</span> and Library of Congress Release Ten Years of Legislative Data</em>. <a href="https://www.govinfo.gov/features/bill-status-xml-bulk-data">https://www.govinfo.gov/features/bill-status-xml-bulk-data</a>.
+</div>
+<div id="ref-SenatePresidentialVetoes2026" class="csl-entry" role="listitem">
+United States Senate. 2026. <em>Summary of Bills Vetoed, 1789-Present</em>. <a href="https://www.senate.gov/legislative/vetoes/vetoCounts.htm">https://www.senate.gov/legislative/vetoes/vetoCounts.htm</a>.
+</div>
+<div id="ref-HouseResolution1061EH" class="csl-entry" role="listitem">
+U.S. House of Representatives. 2024. <em>H. Res. 1061, Engrossed in House, March 6, 2024</em>. U.S. Government Publishing Office. <a href="https://www.govinfo.gov/content/pkg/BILLS-118hres1061eh/html/BILLS-118hres1061eh.htm">https://www.govinfo.gov/content/pkg/BILLS-118hres1061eh/html/BILLS-118hres1061eh.htm</a>.
+</div>
+<div id="ref-HouseRulesSurvey116" class="csl-entry" role="listitem">
+U.S. House of Representatives, Committee on Rules. 2021. <em>Survey of Activities of the House Committee on Rules for the 116th Congress</em>. House Report 116-722. U.S. Government Publishing Office. <a href="https://www.govinfo.gov/content/pkg/CRPT-116hrpt722/html/CRPT-116hrpt722.htm">https://www.govinfo.gov/content/pkg/CRPT-116hrpt722/html/CRPT-116hrpt722.htm</a>.
+</div>
+<div id="ref-HouseRulesSurvey117" class="csl-entry" role="listitem">
+U.S. House of Representatives, Committee on Rules. 2023. <em>Survey of Activities of the House Committee on Rules for the 117th Congress</em>. House Report 117-709. U.S. Government Publishing Office. <a href="https://www.govinfo.gov/content/pkg/CRPT-117hrpt709/html/CRPT-117hrpt709.htm">https://www.govinfo.gov/content/pkg/CRPT-117hrpt709/html/CRPT-117hrpt709.htm</a>.
+</div>
+<div id="ref-HouseRulesSurvey118" class="csl-entry" role="listitem">
+U.S. House of Representatives, Committee on Rules. 2025. <em>Survey of Activities of the House Committee on Rules for the 118th Congress</em>. House Report 118-979. U.S. Government Publishing Office. <a href="https://www.govinfo.gov/content/pkg/CRPT-118hrpt979/html/CRPT-118hrpt979.htm">https://www.govinfo.gov/content/pkg/CRPT-118hrpt979/html/CRPT-118hrpt979.htm</a>.
+</div>
+<div id="ref-VDemDataset" class="csl-entry" role="listitem">
+V-Dem Institute. 2026. <em>V-Dem Dataset</em>. <a href="https://www.v-dem.net/data/the-v-dem-dataset/">https://www.v-dem.net/data/the-v-dem-dataset/</a>.
+</div>
+<div id="ref-OWIDVDEMJudicial2026" class="csl-entry" role="listitem">
+V-Dem, and Our World in Data. 2026a. <em>Judicial Checks on Government Index</em>. <a href="https://ourworldindata.org/grapher/judicial-constraints-on-the-executive-index">https://ourworldindata.org/grapher/judicial-constraints-on-the-executive-index</a>.
+</div>
+<div id="ref-OWIDVDEMLegislative2026" class="csl-entry" role="listitem">
+V-Dem, and Our World in Data. 2026b. <em>Legislative Checks on Government Index</em>. <a href="https://ourworldindata.org/grapher/legislative-constraints-on-the-executive-index">https://ourworldindata.org/grapher/legislative-constraints-on-the-executive-index</a>.
+</div>
+<div id="ref-VoldenWiseman2014" class="csl-entry" role="listitem">
+Volden, Craig, and Alan E. Wiseman. 2014. <em>Legislative Effectiveness in the United States Congress: The Lawmakers</em>. Cambridge University Press.
+</div>
+</div>
+</main></body></html>

@@ -2067,20 +2067,22 @@ def write_directional_scoreboard(
     (FIGURE_DIR / "directional_scoreboard.tex").write_text("\n".join(lines))
 
 
+TIMELINE_SERIES = [
+    (CURRENT_SYSTEM_KEY, "CUR", "red", "line width=0.55pt"),
+    ("simple-majority", "SM", "black", "line width=0.38pt"),
+    ("committee-regular-order", "COMM", "black!55", "line width=0.34pt,dash pattern=on 3pt off 1.8pt"),
+    ("parliamentary-coalition-confidence", "PARL", "black!70", "line width=0.36pt,dash pattern=on 5pt off 1.8pt"),
+    ("simple-majority-alternatives-pairwise", "PAIR", "black!80", "line width=0.36pt"),
+    ("portfolio-hybrid-legislature", "PORT", "black", "line width=0.42pt"),
+    ("default-pass", "DP", "black!25", "line width=0.32pt"),
+    ("default-pass-multiround-mediation-challenge", "DPM", "black!60", "line width=0.34pt,dash pattern=on 2pt off 1.6pt"),
+]
+
+
 def write_timeline_contention(
     case_keys: list[str],
     timeline: dict[str, dict[str, dict[str, float]]],
 ) -> None:
-    scenarios = [
-        (CURRENT_SYSTEM_KEY, "CUR", "red", "line width=0.55pt"),
-        ("simple-majority", "SM", "black", "line width=0.38pt"),
-        ("committee-regular-order", "COMM", "black!55", "line width=0.34pt,dash pattern=on 3pt off 1.8pt"),
-        ("parliamentary-coalition-confidence", "PARL", "black!70", "line width=0.36pt,dash pattern=on 5pt off 1.8pt"),
-        ("simple-majority-alternatives-pairwise", "PAIR", "black!80", "line width=0.36pt"),
-        ("portfolio-hybrid-legislature", "PORT", "black", "line width=0.42pt"),
-        ("default-pass", "DP", "black!25", "line width=0.32pt"),
-        ("default-pass-multiround-mediation-challenge", "DPM", "black!60", "line width=0.34pt,dash pattern=on 2pt off 1.6pt"),
-    ]
     picture_width, picture_height = 128.0, 76.0
     left, bottom, width, height = 18.0, 12.0, 92.0, 54.0
     label_x = left + width + 3.5
@@ -2120,7 +2122,7 @@ def write_timeline_contention(
     ])
 
     endpoint_labels: list[tuple[str, str, str, float, float]] = []
-    for scenario_key, label, color, style in scenarios:
+    for scenario_key, label, color, style in TIMELINE_SERIES:
         points: list[tuple[float, float]] = []
         for index, case_key in enumerate(case_keys):
             if scenario_key not in timeline.get(case_key, {}):

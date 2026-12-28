@@ -2,22 +2,22 @@
   "generatedBy": "paper/scripts/write_pdf_manifest.py",
   "pdfs": [
     {
-      "normalizedTextBytes": 29505,
-      "normalizedTextSha256": "0507c4c508bc6663f8238710725fdf76a6f6fc76afaae03d97a0fd818e125606",
+      "normalizedTextBytes": 29644,
+      "normalizedTextSha256": "5a854cf679d0409313212f23c0b4dc3eafeb3c04ad08556a0a307e67022ab58c",
       "pages": 8,
       "path": "paper/acm-ci-framework/acm-ci-framework.pdf",
-      "sizeBytes": 446680
+      "sizeBytes": 446758
     },
     {
-      "normalizedTextBytes": 66512,
-      "normalizedTextSha256": "0d64dbe99799b920820761388c82d023f8103ca5effb55c33d8ae9f501f3c9ff",
+      "normalizedTextBytes": 66741,
+      "normalizedTextSha256": "068f956153ba1096cdb46d4f2866d1434b45b68f60e4c0966449c139ec6d7c1a",
       "pages": 18,
       "path": "paper/technical-appendix/odd-d-appendix.pdf",
-      "sizeBytes": 520741
+      "sizeBytes": 520931
     }
   ],
   "schema": 1,
-  "sourceInputSha256": "a7170f9244ed1b5e6589914929497d8c1f56577a5b58582393b30f05ddb357da",
+  "sourceInputSha256": "1dbf96b86e8fa97716ebf21e6b30e00c64ba3affdf0e906c61a31aae38cbd527",
   "sourceInputs": [
     {
       "path": "Makefile",
@@ -341,7 +341,7 @@
     },
     {
       "path": "paper/acm-ci-framework/acm-ci-framework.tex",
-      "sha256": "fb2f878a29702d876039527d76c3d9ed2696064093e7220d6ddfc399fb61243a"
+      "sha256": "146b11e501cd439f24a111b852b9c956681684f353f964e8964829058c9df1cf"
     },
     {
       "path": "paper/acmart.cls",
@@ -349,7 +349,7 @@
     },
     {
       "path": "paper/evidence/claims.md",
-      "sha256": "7b2738798bca574f53d7008558aeab79412ee5bd323b51d4435e1be03012c814"
+      "sha256": "06ce48dceab65fff01bc9f82e6c1979b0d8eeda20f5f409ea38e1e6ca2eb5e80"
     },
     {
       "path": "paper/evidence/contrast-design.md",
@@ -373,11 +373,15 @@
     },
     {
       "path": "paper/evidence/framework.html",
-      "sha256": "b1bf385ef285edd8e110b09e17d68295b7b374e52131df9fff5781df321efbf4"
+      "sha256": "63bfb28a817761341e8f5306de9f8684a991b924d44aa8eeac744d2d09ca771c"
     },
     {
       "path": "paper/evidence/literature-and-sources.md",
       "sha256": "308e214009962274aed777f214fd6ad7b0cdec193e047be705d68c08875ef47f"
+    },
+    {
+      "path": "paper/evidence/odd-d-appendix.html",
+      "sha256": "95fa266e54a6e0bd91f424d3d90801138e74e36c4f0542c2fc3ed744bb06e330"
     },
     {
       "path": "paper/figures/broad_system_comparison.tex",
@@ -481,11 +485,15 @@
     },
     {
       "path": "paper/scripts/generate_figures.py",
-      "sha256": "3509ca0ef4abcec30015c36340fdfe98a04f3f946474ae53e2b7e0e827a960ab"
+      "sha256": "c8e2233a80c08b5236e58a47501880bc1d8a95effeae21d14c3ba00d994d7966"
+    },
+    {
+      "path": "paper/scripts/odd_reading.py",
+      "sha256": "9efe7e35e52de1b0c19cbc1e049576c7cc2ed10b1c1c2a8642aa600f1b507a0b"
     },
     {
       "path": "paper/scripts/reading_copy.py",
-      "sha256": "b1fb0fbd8e52412cb5648bba88e66dbd854094badafd3acd33c063665e56557b"
+      "sha256": "1e9c8e0bfab053cca92bc632d46d3136a5d0eb4553aa4848de5e7937e979ccf1"
     },
     {
       "path": "paper/scripts/test_pdf_manifest.py",
@@ -497,7 +505,7 @@
     },
     {
       "path": "paper/technical-appendix/odd-d-appendix.tex",
-      "sha256": "37cc8892d322869815b7168a4df2f51b5e09456acafc8103da79f94924835e7b"
+      "sha256": "1c4f71277dd3b4a5917178bf8b1246c94c053acc2b0176c8cf9c6983775efaaf"
     },
     {
       "path": "reports/ablation-analysis-summary.csv",
@@ -617,7 +625,7 @@
     },
     {
       "path": "scripts/packaging/build_anonymous_supplement.py",
-      "sha256": "2f83fc58d1130f5f1915b75c7ba74506b05fc001f0867c6cfc7894e5658edc5f"
+      "sha256": "269c26c52ad204d57d604fab7a8dabce4521b2f9c074e2b9deb6a1a674e38ae2"
     },
     {
       "path": "scripts/reporting/adversarial_replication_common.py",

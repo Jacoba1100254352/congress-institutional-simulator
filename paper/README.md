@@ -19,11 +19,12 @@ Use `make framework-contrast-check` to rerun all six panels and verify the
 unrounded focal cells. The ordinary build checks the retained cells against
 the rounded campaign and seed summaries and verifies the generated tables.
 
-The review PDFs have visible line numbers and are untagged. The article also
-has a [reflowable reading copy](evidence/framework.html) with the diagram in
-words, native MathML, table headers and references. The alternative is
-checked with Python. Rebuilding it after a source change uses Pandoc 3.15
-and `python3 paper/scripts/reading_copy.py --write`.
+The review PDFs have visible line numbers and are untagged. Reflowable copies
+of the [article](evidence/framework.html) and [appendix](evidence/odd-d-appendix.html)
+use native MathML, labeled tables and linked citations. The diagram has a
+text description. Two data tables give the plotted series and points.
+Python checks both copies offline. To refresh them after regenerating the
+figure inputs, use Pandoc 3.15 and `python3 paper/scripts/reading_copy.py --write`.
 
 ## Template Source
 
