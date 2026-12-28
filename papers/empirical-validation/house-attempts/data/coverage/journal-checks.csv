@@ -1,0 +1,5 @@
+bill_id,journal,status,pdf_page,source,sha256
+116-hr-6589,118.19,only_amended_passage_described,256,https://www.govinfo.gov/content/pkg/GPO-HJOURNAL-2020/pdf/GPO-HJOURNAL-2020-2-2.pdf#page=256,af77207acb25dfdb83e6be1be1e3fa3d76afc14838ef4d8c43893309d641c9f4
+116-hr-6092,118.21,only_amended_passage_described,256,https://www.govinfo.gov/content/pkg/GPO-HJOURNAL-2020/pdf/GPO-HJOURNAL-2020-2-2.pdf#page=256,af77207acb25dfdb83e6be1be1e3fa3d76afc14838ef4d8c43893309d641c9f4
+117-hr-978,96.22,ordered_and_postponed,1201,https://www.govinfo.gov/content/pkg/GPO-HJOURNAL-2021/pdf/GPO-HJOURNAL-2021.pdf#page=1201,4d4025833e833aebc379c5ffbd091ef10e2993f9e51f66a1eb318ff0c925f904
+117-hr-978,124.25,withdrawn,2245,https://www.govinfo.gov/content/pkg/GPO-HJOURNAL-2021/pdf/GPO-HJOURNAL-2021.pdf#page=2245,4d4025833e833aebc379c5ffbd091ef10e2993f9e51f66a1eb318ff0c925f904

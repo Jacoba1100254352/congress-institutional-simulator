@@ -1,0 +1,7 @@
+bill_id,item,date,time,code,source,sha256,action
+117-hr-978,0,2021-09-29,17:55:12,H8D000,House floor actions,08707eca72b5da8473deba7742a35e5a5e375862786bd9326f6bfbf967af85b0,"UNANIMOUS CONSENT REQUEST - Mr. DeSaulnier asked unanimous consent that the ordering of the yeas and nays on the motion that the House suspend the rules and pass the bill H.R. 978 be vacated, to the end that the motion be considered as withdrawn. Agreed to without objection."
+117-hr-978,1,2021-05-13,,,House committee actions,08707eca72b5da8473deba7742a35e5a5e375862786bd9326f6bfbf967af85b0,Ordered to be Reported in the Nature of a Substitute (Amended) by Voice Vote.
+117-hr-978,2,2021-05-13,,,House committee actions,08707eca72b5da8473deba7742a35e5a5e375862786bd9326f6bfbf967af85b0,Committee Consideration and Mark-up Session Held.
+117-hr-978,3,2021-02-11,,H11100,House floor actions,08707eca72b5da8473deba7742a35e5a5e375862786bd9326f6bfbf967af85b0,Referred to the House Committee on Oversight and Reform.
+117-hr-978,4,2021-02-11,,INTRO-H,Library of Congress,08707eca72b5da8473deba7742a35e5a5e375862786bd9326f6bfbf967af85b0,Introduced in House
+117-hr-978,5,2021-02-11,,1000,Library of Congress,08707eca72b5da8473deba7742a35e5a5e375862786bd9326f6bfbf967af85b0,Introduced in House
