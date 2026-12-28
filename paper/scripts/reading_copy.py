@@ -50,6 +50,8 @@ def convert(source, appendix):
         "--metadata=link-citations:true", "--wrap=none", "--fail-if-warnings"
     ], input=tex, text=True, check=True, stdout=subprocess.PIPE).stdout
     html = html.replace('<div id="refs"', '<h2>References</h2>\n<div id="refs"')
+    # Display equations scroll independently on narrow screens.
+    html = re.sub(r'(<math\b[^>]*\bdisplay="block")', r'\1 tabindex="0"', html)
     html = re.sub(r"<th(?=[ >])", '<th scope="col"', html)
     html = re.sub(r'(<tr>\s*)<td([^>]*)>(.*?)</td>', r'\1<th scope="row"\2>\3</th>', html)
     html = re.sub(r'<table id="(.*?)">', r'<div class="wide" role="region" tabindex="0" aria-labelledby="\1-caption"><table id="\1">', html)
@@ -64,7 +66,7 @@ def convert(source, appendix):
 <style>
 body {{margin: 2em auto 5em; max-width: 72ch; padding: 0 1em; color: #16252a; font: 1.16rem/1.55 Georgia,serif}}
 h1,h2,h3,caption {{line-height: 1.2; text-wrap:balance}} h2 {{margin-top:1.75em}}
-a {{color:#09526a}} a:focus-visible,.wide:focus-visible {{outline: 3px solid #974400; outline-offset:2px}}
+a {{color:#09526a}} a:focus-visible,.wide:focus-visible,math[display=block]:focus-visible {{outline: 3px solid #974400; outline-offset:2px}}
 math[display=block],.wide {{overflow:auto; margin: 1.2em 0}}
 table {{border-collapse:collapse; font: .93rem/1.45 system-ui,sans-serif; width:100%; font-variant-numeric:tabular-nums}}
 th,td {{border-bottom:1px solid #9caeaf; padding:.5em}} th[scope=col] {{border-bottom:2px solid #16252a}}
@@ -92,6 +94,8 @@ class Structure(HTMLParser):
         attrs = dict(attrs)
         if tag in {"script", "iframe", "img"}:
             raise ValueError(tag)
+        if tag == "math" and attrs.get("display") == "block" and attrs.get("tabindex") != "0":
+            raise ValueError("Scrollable equation must be reachable by keyboard")
         if "id" in attrs:
             if attrs["id"] in self.ids:
                 raise ValueError("Duplicate HTML ID")

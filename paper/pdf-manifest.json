@@ -17,7 +17,7 @@
     }
   ],
   "schema": 1,
-  "sourceInputSha256": "1dbf96b86e8fa97716ebf21e6b30e00c64ba3affdf0e906c61a31aae38cbd527",
+  "sourceInputSha256": "e27cb07b5fa71cb8b8b668ee26b6e2160cbc739d870f30897df6c9b2ad98aed1",
   "sourceInputs": [
     {
       "path": "Makefile",
@@ -373,7 +373,7 @@
     },
     {
       "path": "paper/evidence/framework.html",
-      "sha256": "63bfb28a817761341e8f5306de9f8684a991b924d44aa8eeac744d2d09ca771c"
+      "sha256": "9661e3ab5aec7a86409af07b743a10155f543249cfd04c3436fd47879de31f7c"
     },
     {
       "path": "paper/evidence/literature-and-sources.md",
@@ -381,7 +381,7 @@
     },
     {
       "path": "paper/evidence/odd-d-appendix.html",
-      "sha256": "95fa266e54a6e0bd91f424d3d90801138e74e36c4f0542c2fc3ed744bb06e330"
+      "sha256": "401206633ec482a0a12c47194dc2715fe9a418c6059f8656a4ea0cf6b11976bc"
     },
     {
       "path": "paper/figures/broad_system_comparison.tex",
@@ -493,7 +493,7 @@
     },
     {
       "path": "paper/scripts/reading_copy.py",
-      "sha256": "1e9c8e0bfab053cca92bc632d46d3136a5d0eb4553aa4848de5e7937e979ccf1"
+      "sha256": "03215facae9422da63cd3c51ec6a5e73effeb733ea3402d77e1814d63a0c0fdc"
     },
     {
       "path": "paper/scripts/test_pdf_manifest.py",
