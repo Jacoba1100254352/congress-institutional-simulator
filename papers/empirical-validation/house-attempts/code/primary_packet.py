@@ -10,6 +10,7 @@ from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile, ZipInfo
 
 import amendment_evidence
 import authorities
+import ballots
 import chronology
 import negatives
 import order_inputs
@@ -79,6 +80,7 @@ def replay(folder, out, external=None):
     snapshot.collect_hr(cache, out)
     snapshot.collect_hres(cache, out)
     snapshot.collect_clerk(folder, out)
+    dump_csv(out/"paired-votes.csv", list(ballots.collect(folder/"clerk", STUDY/"results")))
     chronology.extract(cache, out/"committee-clocks.csv")
     amendment_evidence.collect(cache, out/"amendment-descriptions.jsonl.gz")
     grants = [g for g in rows(RAW/"house_special_rule_grants.csv") if g["covered_measure_type"] == "hr"]

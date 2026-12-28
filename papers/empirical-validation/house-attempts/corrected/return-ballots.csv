@@ -1,0 +1,9 @@
+bill_id,initial,later,first_day,second_day,first_yea,first_nay,second_yea,second_nay,change_yea,initial_majority,later_two_thirds,yea_both,nay_both,to_yea,to_nay,new_yea,lost_yea,net_switch,net_participation,binary_both,text,first_source,second_source
+116-hr-549,2019-498,2019-514,2019-07-23,2019-07-25,268,154,272,158,4,1,0,265,150,4,2,3,1,2,2,421,match,https://clerk.house.gov/evs/2019/roll498.xml,https://clerk.house.gov/evs/2019/roll514.xml
+117-hr-239,2021-160,2021-184,2021-06-15,2021-06-24,240,188,245,181,5,1,0,239,179,5,1,1,0,4,1,424,match,https://clerk.house.gov/evs/2021/roll160.xml,https://clerk.house.gov/evs/2021/roll184.xml
+117-hr-1443,2021-162,2021-182,2021-06-15,2021-06-24,248,177,252,176,4,1,0,248,173,2,0,2,0,2,2,423,match,https://clerk.house.gov/evs/2021/roll162.xml,https://clerk.house.gov/evs/2021/roll182.xml
+117-hr-1629,2021-134,2021-150,2021-05-11,2021-05-19,250,168,402,23,152,1,1,247,23,145,0,10,3,145,7,415,match,https://clerk.house.gov/evs/2021/roll134.xml,https://clerk.house.gov/evs/2021/roll150.xml
+117-hr-2116,2022-048,2022-082,2022-02-28,2022-03-18,235,188,235,189,0,1,0,232,182,0,1,3,2,-1,1,415,match,https://clerk.house.gov/evs/2022/roll048.xml,https://clerk.house.gov/evs/2022/roll082.xml
+117-hr-6531,2022-163,2022-211,2022-05-11,2022-05-18,262,156,258,165,-4,1,0,249,151,2,12,7,1,-10,6,414,changed_on_return,https://clerk.house.gov/evs/2022/roll163.xml,https://clerk.house.gov/evs/2022/roll211.xml
+117-hr-6538,2022-289,2022-307,2022-06-22,2022-07-13,259,162,260,169,1,1,0,253,159,3,4,4,2,-1,2,419,match,https://clerk.house.gov/evs/2022/roll289.xml,https://clerk.house.gov/evs/2022/roll307.xml
+118-hr-9495,2024-458,2024-477,2024-11-12,2024-11-21,256,145,219,184,-37,1,0,208,138,0,34,11,14,-34,-3,380,changed_on_return,https://clerk.house.gov/evs/2024/roll458.xml,https://clerk.house.gov/evs/2024/roll477.xml

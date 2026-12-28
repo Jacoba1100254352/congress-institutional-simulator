@@ -51,6 +51,7 @@ rebuild: trial-build
 	$(PYTHON) code/additional_rules.py --out $(LATER)
 	$(PYTHON) code/amendment_roles.py --base $(FIRST) --out $(LATER)
 	$(PYTHON) code/reading.py --base $(FIRST) --out $(LATER)
+	$(PYTHON) code/ballots.py --base $(FIRST) --out $(LATER)
 	$(PYTHON) code/measurement.py --base $(FIRST) --out $(LATER)
 	$(PYTHON) code/receipts.py --base $(FIRST) --out $(LATER)
 	$(TRIAL) $(WORK)/trial-votes.csv

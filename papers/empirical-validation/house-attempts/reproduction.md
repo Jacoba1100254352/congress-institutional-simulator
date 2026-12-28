@@ -26,9 +26,9 @@ Python libraries or credentials are required.
    the frozen 118th test, replays all 618 orders, the adjudication, the
    29,335 bill outcomes, committee chronology, both forecast editions,
    the motion and publication comparisons, the amendment links, the
-   reading file and the diagnostic of route membership. It generates the
+   reading file, paired ballots and the diagnostic of route membership. It generates the
    potential votes in Java and replays the complete experiment in Python.
-   The last check compares 50 result files,
+   The last check compares 52 result files,
    both retry tables and the uncompressed Java vote table byte for byte.
    Recompression can change gzip wrappers. Two further files are retained
    source checks, `results/index-comparison.csv` and
@@ -63,9 +63,9 @@ with the location of that file.
 
 This checks the exact member list and every outer member hash before use.
 It checks 29,335 bill-level hashes over 166,060 H.R. actions. It rebuilds
-ten tables in temporary storage, including both candidate history
+eleven tables in temporary storage, including both candidate history
 extracts, the 48 full sample histories, the H.Res. reference index, the
-3,193 recounts, committee clocks, 2,433 amendment descriptions,
+3,193 recounts, eight paired ballot matrices, committee clocks, 2,433 amendment descriptions,
 354 survey links and the order texts with report citations. The order
 HTML itself comes from the main packet. The negative search rereads the
 underlying XML using different criteria from the first classifier.
