@@ -1,0 +1,5 @@
+bill_id,sample,actions,action_candidates,rule_files,referenced_by,survey_grants,voteview_rows,voteview_matches,voteview_source,voteview_sha256,bill_xml_sha256
+116-hr-4895,original20,9,0,1273,,0,952,0,https://voteview.com/static/data/out/rollcalls/H116_rollcalls.csv,8b91ad604328944da73907e51016dd656d3f1d96ed4e4115bc2337a6ff823d6e,10676c5227a13968fc6ff46b2784c9a5051ec9d127d431e7b0d7619359971363
+116-hr-6785,original20,4,0,1273,,0,952,0,https://voteview.com/static/data/out/rollcalls/H116_rollcalls.csv,8b91ad604328944da73907e51016dd656d3f1d96ed4e4115bc2337a6ff823d6e,f88788b45647c2d52c82ce96df0f1f10b462ba9f2c1059cbc9098eb70a3b043c
+117-hr-6861,original20,7,0,1532,,0,996,0,https://voteview.com/static/data/out/rollcalls/H117_rollcalls.csv,59c64dbe98c595a7fabfc91d1f570a5e3fe20a29d06503bbf739f256cd2d0d05,e13a528e394c3e850608e2a4f8712e6c4364e78d25f35d6a586dffac5d883806
+117-hr-8312,original20,3,0,1532,,0,996,0,https://voteview.com/static/data/out/rollcalls/H117_rollcalls.csv,59c64dbe98c595a7fabfc91d1f570a5e3fe20a29d06503bbf739f256cd2d0d05,2ed8e2e3d19c54b6b496ee20f132c5360227e505c7941ac0fa544fd9e1c163a3

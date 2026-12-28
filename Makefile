@@ -17,6 +17,7 @@ PAPER_APPENDIX_PDF := paper/technical-appendix/odd-d-appendix.pdf
 .PHONY: adversarial-replication-a1-a8 adversarial-replication-a9 robustness-evidence legislative-lifecycle-calibration legislative-executive-action-diagnostic legislative-lifecycle-temporal-replication presidential-choice-study presidential-choice-study-check govinfo-executive-action-panel govinfo-joint-resolution-panel govinfo-final-chamber-vote-panel govinfo-bill-census-116 govinfo-bill-census-118 govinfo-bill-census-check build-govinfo-executive-action-panel-raw build-govinfo-joint-resolution-panel-raw build-govinfo-final-chamber-vote-panel-raw build-govinfo-bill-census-116-raw build-govinfo-bill-census-118-raw
 .PHONY: build-house-agenda-control-raw house-agenda-control-panel house-agenda-control-study house-agenda-control-study-check house-agenda-control-calibration house-agenda-control-calibration-check
 .PHONY: build-house-procedure-audit-actions house-procedure-source-audit house-procedure-source-audit-check
+.PHONY: house-floor-attempt-pilot house-floor-attempt-pilot-check
 .PHONY: build-house-resolution-link-reference house-resolution-link-reference
 .PHONY: ces-policy-snapshot-check member-vote-snapshot-check offline-empirical-snapshot-check
 
@@ -371,6 +372,12 @@ house-agenda-control-calibration: build house-agenda-control-study
 
 house-agenda-control-calibration-check:
 	python3 scripts/checks/check_house_agenda_control_calibration.py
+
+house-floor-attempt-pilot:
+	python3 scripts/validation/write_house_floor_attempt_pilot.py
+
+house-floor-attempt-pilot-check:
+	python3 scripts/validation/write_house_floor_attempt_pilot.py --check
 
 govinfo-executive-action-panel:
 	python3 scripts/validation/build_govinfo_executive_action_panel.py --offline
