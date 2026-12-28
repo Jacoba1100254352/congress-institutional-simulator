@@ -1,0 +1,17 @@
+cohort,original_order,cooccurring_bills,later_date,same_day_later_time,unknown_order,no_subsequent_visit
+116,advanced_first,515,515,0,0,0
+116,floor_first,67,8,0,0,59
+116,same_day,32,3,0,29,0
+116,all,614,526,0,29,59
+117,advanced_first,528,528,0,0,0
+117,floor_first,30,1,0,0,29
+117,same_day,4,1,0,3,0
+117,all,562,530,0,3,29
+118,advanced_first,584,584,0,0,0
+118,floor_first,15,1,0,0,14
+118,same_day,1,0,0,1,0
+118,all,600,585,0,1,14
+development,advanced_first,1043,1043,0,0,0
+development,floor_first,97,9,0,0,88
+development,same_day,36,4,0,32,0
+development,all,1176,1056,0,32,88

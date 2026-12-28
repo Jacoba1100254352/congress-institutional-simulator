@@ -60,6 +60,9 @@ class CensusCheck(unittest.TestCase):
     def test_recommittal_delays_and_divisions(self):
         self.assertEqual([x.outcome for x in self.seq["118-hr-2925"]], ["recommitted", "passed"])
         self.assertEqual(self.seq["118-hr-2670"][0].rules, ("582", "583"))
+        self.assertEqual(self.seq["116-hr-2740"][0].rules, ("431", "436"))
+        self.assertEqual(self.seq["117-hr-3684"][0].rules, ("504", "508"))
+        self.assertEqual(self.seq["117-hr-5585"][0].rules, ("1191",))
         self.assertEqual([x.scope for x in self.seq["116-hr-133"]][-3:], ["division", "division", "completion"])
         self.assertEqual(self.seq["117-hr-3648"][0].outcome, "open")
         self.assertEqual(len(self.seq["118-hr-7888"]), 1)

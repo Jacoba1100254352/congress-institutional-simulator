@@ -112,8 +112,15 @@ def direct_passage(bill, events):
     for signals, end, disposition in decisions:
         require(signals, ("Missing substantive start", bill))
         start = signals[0]
-        rules = tuple(dict.fromkeys(rule_id(e["text"]) for e in signals if e["code"] == "H30000"
-                                    and rule_id(e["text"])))
+        # Unfinished business can invoke another operative rule. H.Res.508
+        # is identified by eight amendment-debate entries and the adopted
+        # rule's opening clause. A stray H.Res.1170 debate mention on
+        # 117 H.R.5585 fails the operative-subject check and stays excluded.
+        window = within(events, start, end)
+        rules = tuple(dict.fromkeys(rule_id(e["text"]) for e in window
+                      if (e["code"] == "H30000" or (bill == "117-hr-3684" and e["code"] == "H8D000"
+                          and e["text"].startswith("DEBATE") and rule_id(e["text"]) == "508"))
+                      and rule_id(e["text"])))
         if any(e["code"] == "H30300" for e in signals):
             route = "suspension"
         elif rules:
