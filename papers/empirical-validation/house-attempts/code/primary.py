@@ -30,8 +30,9 @@ def clerk_row(file):
     c = str(116 + (year - 2019)//2)
     get = lambda k: (meta.findtext(k) or "").strip()
     date = dt.datetime.strptime(get("action-date"), "%d-%b-%Y").date()
+    body = get("chamber") or get("committee")
     require(date.year == year and get("congress") == c and int(get("rollcall-num")) == num and
-            "house" in get("chamber").lower(), f"Unexpected Clerk key {file.name}")
+            "house" in body.lower(), f"Unexpected Clerk key {file.name}")
     source = f"https://clerk.house.gov/evs/{year}/roll{num:03d}.xml"
     subj = SUBJECT.fullmatch(get("legis-num"))
     bill = c + "-h" + subj[1].lower() + "-" + str(int(subj[2])) if subj else ""
@@ -45,6 +46,7 @@ def clerk_row(file):
             require(int(yes) == votes["yea"] + votes["aye"] and
                     int(no) == votes["nay"] + votes["no"], f"Published totals disagree {source}")
     return dict(year=year, roll=num, subject=bill, source_subject=get("legis-num"), date=date.isoformat(),
+                body_field="chamber" if get("chamber") else "committee",
                 clerk_time=meta.find("action-time").get("time-etz", "") if meta.find("action-time") is not None else "",
                 question=get("vote-question"), vote_type=get("vote-type"), result=get("vote-result"),
                 yes=yes, no=no, present=present, source=source, sha256=digest(file))
