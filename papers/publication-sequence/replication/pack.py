@@ -15,6 +15,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 STRATEGIC = "papers/robustness-failure-modes/portfolio-sensitivity"
 VETO = "papers/empirical-validation/veto-transport"
+HOUSE = "papers/empirical-validation/house-attempts"
 PRIVATE = re.compile(rb"/(?:Users|Volumes|private/tmp)/|-----BEGIN [\w ]*PRIVATE KEY-----|"
                      rb"(?:gh[pousr]_[a-zA-Z0-9]{30,}|github_pat_[a-zA-Z0-9_]{30,})")
 
@@ -24,6 +25,34 @@ def git(*args):
 
 
 def scope(name):
+    if name=="house":
+        return HOUSE,(
+            "src/main/java/*.java",
+            "scripts/validation/build_govinfo_bill_census_dataset.py",
+            "scripts/validation/build_house_agenda_control_panel.py",
+            "scripts/validation/reproducible_metadata.py",
+            "scripts/validation/write_house_agenda_control_calibration.py",
+            "scripts/validation/write_house_floor_attempt_pilot.py",
+            "scripts/validation/write_house_procedure_source_audit.py",
+            "scripts/validation/write_house_resolution_link_reference.py",
+            "data/validation/raw/house_agenda_control.*",
+            "data/validation/raw/house_special_rule_grants.*",
+            "data/validation/raw/house_procedure_audit_actions.*",
+            "data/validation/reference/house-procedure-resolution-sources/*",
+            "reports/house-agenda-control-metrics.csv",
+            "reports/house-agenda-control-resolution-linkage.json",
+            "reports/house-agenda-control-source-audit*",
+            "reports/house-agenda-control-calibration*",
+            "reports/legislative-lifecycle-calibration.csv",
+            "reports/house-floor-attempt-pilot*",
+            "papers/empirical-validation/house-agenda-control-*.md",
+            "papers/empirical-validation/house-floor-attempt-study-protocol.md",
+        ),"House floor procedure, attempts and returns",(
+            "Use Java 21 and Python 3.11 or newer. The default offline rebuild verifies the "
+            "historical selection and replays the temporal test, linked histories, text comparisons, "
+            "aggregate scores and paired experiment. See the study's reproduction.md for the "
+            "separate ordered-grid run, optional official-source replay and document production."
+        )
     if name=="strategic":
         return STRATEGIC,(
             "src/main/java/*.java",
@@ -104,7 +133,7 @@ includes AI-assisted research, programming, checks and drafting. Human authorshi
 data rights, venue disclosures and any external submission require confirmation.
 """.encode()
     recipes = f".PHONY: check rebuild\ncheck rebuild:\n\t$(MAKE) -C {folder} $@\n"
-    if name=="strategic":
+    if name in ("strategic", "house"):
         recipes += "\n"+build_rule()
     files["Makefile"] = recipes.encode()
     for k,data in files.items():
@@ -133,7 +162,7 @@ data rights, venue disclosures and any external submission require confirmation.
 
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("study",choices=("strategic","veto"))
+    parser.add_argument("study",choices=("strategic","veto","house"))
     parser.add_argument("--out",type=Path,default=ROOT/"dist"/"studies")
     args=parser.parse_args()
     package(args.study,args.out)

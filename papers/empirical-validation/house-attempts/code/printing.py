@@ -96,10 +96,10 @@ def flags(questions, ref):
                 yield dict(key=q["key"], bill_id=b, record_date=q["day"][5:15], reason="|".join(reasons))
 
 
-def diagnostics(questions, engrossed):
+def diagnostics(questions, engrossed, base=CORRECTED):
     ledger = {
         r["key"]: r
-        for r in rows(CORRECTED / "ledger.csv")
+        for r in rows(base / "ledger.csv")
         if r["phase"] == "passage" and r["path"] == "suspension"
     }
     printed = {r["key"]: r for r in questions}
@@ -240,12 +240,12 @@ def tabulate(effects):
         )
 
 
-def run(data, out):
+def run(data, out, base=CORRECTED):
     questions = list(load(data / "motions.jsonl.gz"))
     editions = list(load(data / "engrossed.jsonl.gz"))
     refs = {e["bill_id"]: e for e in editions}
     require(len(editions) == len(refs), "Duplicate edition")
-    inventory, effects, changes = diagnostics(questions, refs)
+    inventory, effects, changes = diagnostics(questions, refs, base)
     totals = list(tabulate(effects))
     dump_csv(out / "printing-locators.csv", inventory)
     dump_csv(out / "text-comparisons.csv", effects)
@@ -258,6 +258,7 @@ def run(data, out):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     cli.add_argument("--data", type=Path, default=DEST)
+    cli.add_argument("--base", type=Path, default=CORRECTED, help="Directory of corrected ledger")
     cli.add_argument("--out", type=Path, default=CORRECTED)
     opt = cli.parse_args()
-    run(opt.data, opt.out)
+    run(opt.data, opt.out, opt.base)

@@ -41,8 +41,8 @@ def test_absence(evidence, cache=CACHE, holdback=False, clerk=None):
                                if n.findtext("type", "").upper() == "HR")
                 for n in matches & set(chosen):
                     mentioned[n].add(r.findtext("number"))
-        vfile = evidence / "voteview" / f"H{c}.csv"
-        index = rows(vfile)
+        vfile = evidence / "voteview" / f"H{c}.csv" if evidence is not None else None
+        index = rows(vfile) if vfile else []
         with ZipFile(paths["hr"]) as bills:
             for n, key in sorted(chosen.items(), key=lambda x: int(x[0])):
                 b = ET.fromstring(bills.read(f"BILLSTATUS-{c}hr{n}.xml")).find("bill")
@@ -58,10 +58,12 @@ def test_absence(evidence, cache=CACHE, holdback=False, clerk=None):
                           if r["covered_measure_id"] == key]
                 result = dict(bill_id=key, sample=labels[key], actions=len(items),
                               action_candidates=len(candidates), rule_files=len(files),
-                              referenced_by="|".join(sorted(mentioned[n], key=int)), survey_grants=len(grants),
-                              voteview_rows=len(index), voteview_matches=len(votes),
-                              voteview_source=f"https://voteview.com/static/data/out/rollcalls/H{c}_rollcalls.csv",
-                              voteview_sha256=digest(vfile), bill_xml_sha256=panel[key]["source_xml_sha256"])
+                              referenced_by="|".join(sorted(mentioned[n], key=int)), survey_grants=len(grants))
+                if vfile:
+                    result.update(voteview_rows=len(index), voteview_matches=len(votes),
+                                  voteview_source=f"https://voteview.com/static/data/out/rollcalls/H{c}_rollcalls.csv",
+                                  voteview_sha256=digest(vfile))
+                result.update(bill_xml_sha256=panel[key]["source_xml_sha256"])
                 if clerk is not None:
                     series = [r for r in clerk if (int(r["year"]) - 2019)//2 + 116 == c]
                     result.update(clerk_rows=len(series), clerk_matches=sum(r["subject"] == key for r in series))
