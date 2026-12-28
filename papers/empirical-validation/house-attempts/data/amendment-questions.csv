@@ -1,0 +1,1087 @@
+vote_id,bill_id,clerk_number,author,listed,xx_yea,xx_nay,xx_other,reversal,sha256
+2019-037,116-hr-268,2,McGovern of Massachusetts Part B Amendment No. 2,439,4,0,2,0,49ba0272d5e3335d84e6171e5b451d3b18479c86731f531145ae168f9f827778
+2019-062,116-hr-790,3,Trahan of Massachusetts Part B Amendment No. 3,438,3,1,2,0,ca74e670e0fcde5f55e504e1ad182e28f1a334ceb24ace0a0a44f234b7e9472f
+2019-072,116-hr-840,4,Bergman of Michigan Amendment No. 4,438,0,4,2,0,7e2f195d83ec4f863a3e360766929a6380f00b52dde747020de83a5e1993c802
+2019-073,116-hr-840,19,Sherrill of New Jersey Amendment No. 19,438,4,0,2,0,e19c254e566c6ba5d24a1bbb512a8ac20eb6f81bc18a146860e94d52045d1bcd
+2019-096,116-hr-8,1,Lesko of Arizona Part A Amendment No. 1,437,1,3,2,0,bb8b2d161a92811c2d175b7328a12c535fcfb75a6205b072f70b807afd465d2c
+2019-097,116-hr-8,3,Horn of Oklahoma Part A Amendment No. 3,437,4,0,2,0,f62d7c0a76ff8867e83167b75951cca16aaf3eb17f725e1ea045fe299d9fac5c
+2019-100,116-hr-1112,2,Schneider of Illinois Part B Amendment No. 2,437,2,0,4,0,93fd387ba7008b8af5eb23ef9253e9408fc8ef9120b0ba12504c5497a584d28d
+2019-101,116-hr-1112,5,Van Drew of New Jersey Part B Amendment No. 5,437,2,0,4,0,1404766ebfd22fb8a6f26e77d8517c3fa6d06e4c8ea1f1a5b826c6eed0430a8f
+2019-109,116-hr-1,3,Raskin of Maryland Part B Amendment No. 3,437,3,2,1,0,57962596d53430df36a8d868a1f6184fca796a8de5aa912d6f40a8a4eb9bae30
+2019-110,116-hr-1,5,Cole of Oklahoma Part B Amendment No. 5,437,2,3,1,0,6ad2b9c787c91fa664a5e4e319abab65d887e5d03dba7324360431914816b85f
+2019-111,116-hr-1,23,Pressley of Massachusetts Part B Amendment No. 24,437,3,2,1,0,e6343f4247648bad54fad20bba3b157fb71432d4785f73cfbe4bf39f432a25ee
+2019-112,116-hr-1,24,Green of Tennessee Part B Amendment No. 25,437,2,3,1,0,0384a220a0b0bbd4e54a244acecd121e5eaa28e14ea3d4ec6c391199d1e98d02
+2019-113,116-hr-1,31,Davidson of Ohio Part B Amendment No. 32,437,2,3,1,0,71c53a47852c316e7298db873066f24325d00910c96160a1674a0039586ab4d2
+2019-114,116-hr-1,32,Davidson of Ohio Part B Amendment No. 33,437,2,3,1,0,432922b6d790bc464c114461cc34c0dc1db9757b969d0a0bacff2499e66c906c
+2019-115,116-hr-1,42,Brindisi of New York Part B Amendment No. 54,437,2,1,3,0,dd550dfb7521e7407b514249433b9244292ddf5f2ef5289263a3bfe625309433
+2019-116,116-hr-1,52,Neguse of Colorado Part B Amendment No. 70,437,3,0,3,0,12c9971f6d43f63c5adca07e774fce2e80bafd149e3d04ae806a05d1c3bda489
+2019-132,116-hr-7,6,Beyer of Virginia Part B Amendment No. 7,437,3,0,3,0,63e7ecf599c51f8814bea746f2737cdfcd4361e9ae1df94f8e9a102c350c9e14
+2019-147,116-hr-1585,1,Jeffries of New York Part B Amendment No. 1,437,5,0,1,0,f829444c0eaa4f87a05a5cf212a734c4ece7e87d8250896ce56bc22089045a6f
+2019-148,116-hr-1585,2,Scanlon of Pennsylvania Part B Amendment No. 2,437,5,0,1,0,84bd83a1ccc356dd235f075937e07dd8381fa166b39f2315a8bbd6fc2ef7712e
+2019-149,116-hr-1585,7,Waters of California Part B Amendment No. 7,437,4,1,1,0,8749b3cf48d6cbe8614425b4c8559b31bab45fcb95728534f87bbe7b8e141f06
+2019-150,116-hr-1585,10,Wagner of Missouri Part B Amendment No. 10,437,5,0,1,0,2e743f4caeb11ff52729615c494119c13e381e92797e860c63444084827ca996
+2019-154,116-hr-1585,40,Torres Small of New Mexico Part B Amendment No. 40,437,2,0,4,0,0898cb90980394b98f49a6ec972942e26d8cae66d5d141962a5b8c4668e21e67
+2019-163,116-hr-1644,4,Delgado of New York Part A Amendment No. 4,437,5,0,1,0,48ac78a44edf42e32a68b950dd5dbe3c46913e9f233bd9c695e30be369677af9
+2019-164,116-hr-1644,6,Wexton of Virginia Part A Amendment No. 6,437,5,0,1,0,65e7bf5003b62bd48c49a6fa80dd3c6931aca4379d831dbe0f342879b2640f17
+2019-165,116-hr-1644,12,McAdams of Utah Part A Amendment No. 12,437,5,0,1,0,d09f9349c4c747565637b994d6d1f6403e8396659be5b2bf76a5c368132b7923
+2019-175,116-hr-9,1,Espaillat of New York Amendment No. 2,437,3,2,1,0,b80b61a236cd107c46e8eacd912a9af24d471663b4cdc1c55ee3495ba7d6bbd4
+2019-176,116-hr-9,9,Gosar of Arizona Amendment No. 10,437,2,3,1,0,3ec0e004a855b3df27afa62b84502c61371aaa8d8ff5f6c935026866d3bee85b
+2019-177,116-hr-9,10,Gosar of Arizona Amendment No. 11,437,2,3,1,0,e97a17212c32e37a3505c233542651bccd007c77d342965251d7df66f523936c
+2019-178,116-hr-9,18,Porter of California Amendment No. 19,437,4,1,1,0,601ccffe7adfc0d2bea90c7761ff7295744a50461d43480f5f3aae916e8edb64
+2019-179,116-hr-9,21,Fletcher of Texas Amendment No. 22,437,4,1,1,0,ad2e3e26fc1692382ce8421bd80c986f1260795133b608b6940a028df28387c5
+2019-180,116-hr-9,23,Schrier of Washington Amendment No. 24,437,4,1,1,0,62e6bf9689941f98b5f709f979aa81c8a17aea5bad4a00749b08c7b92c16b118
+2019-181,116-hr-9,25,Van Drew of New Jersey Amendment No. 26,437,3,2,1,0,8795ef81c1898919fe73d4f88635f4c639bb5403a448ac5cf008a0c0a9e6682c
+2019-182,116-hr-9,28,Engel of New York Amendment No. 29,437,4,1,1,0,c266e4b58c23fa8914001a8241b198586f3e40d3a53977931ab9fe889805091b
+2019-191,116-hr-986,2,Brown of Maryland Part A Amendment No. 2,437,5,0,1,0,d23664a0b64584dbef1b6e887bd96bdcf2740d4e1afece4c2adbcdf1cd9b3fb4
+2019-192,116-hr-986,6,Holding of North Carolina Part A Amendment No. 7,437,2,3,1,0,61aa3fa4cb7effe71d685ecb4a0e207c765c2e8adc87b4727c0ef8fc7eafd912
+2019-193,116-hr-986,10,Malinowski of New Jersey Part A Amendment No. 11,437,5,0,1,0,78f01984e8ca02a089260e4d4f5364118de6ac2575b5139a0c9676b38bdbe34d
+2019-194,116-hr-986,11,Wild of Pennsylvania Part A Amendment No. 12,437,5,0,1,0,895b2cd73de21b23197b96af0bb55bf1d7333b5e9bf88708baea2ca2dbaf2583
+2019-197,116-hr-2157,1,Perlmutter of Colorado Part C Amendment No. 1,437,4,0,2,0,11a29de7cd6780d11621990ef9a6d562c5954e2389268c1db12fb64e182edd17
+2019-198,116-hr-2157,3,Sablan of Northern Mariana Islands Part C Amendment No. 3,437,4,0,2,0,cc90095177a36074c3982dc840f6c4aacef0f1315267d25e5da8d8d90099af8c
+2019-199,116-hr-2157,6,Huffman of California Part C Amendment No. 6,437,2,1,3,0,b32c262666d775e525f4e79e7a7a0a042a06d0db49cab12fd40f33a16292bb79
+2019-200,116-hr-2157,8,Fletcher of Texas Part C Amendment No. 8,437,4,0,2,0,7435c132ec911e3c9bd3a445afb059ea3eeb1813a16b77ffa1633cb0c2a56467
+2019-210,116-hr-987,2,McKinley of West Virginia Amendment No. 2,437,1,3,2,0,31fb60f3808d2fb8b21860934ac538b5d6ea859586d95507d4a2c32aeaf4f217
+2019-211,116-hr-987,6,Harder of California Amendment No. 6,437,4,0,2,0,751b77f60b6370e305cbcbe53137f43ca2acb18f48e2d482f91fbe199bdf3962
+2019-212,116-hr-987,21,Wexton of Virginia Amendment No. 21,437,3,0,3,0,5a2250c17d01745eab4ef5b67d5ffc2340ddbfb3e001e455d125d2eaba2fd655
+2019-222,116-hr-1500,2,Steil of Wisconsin Part A Amendment No. 2,437,2,4,0,0,c7fd80e0ee78c7dcb17aebfe2100b1b6f007e77425d0ad5336a9ea0d1c96acd9
+2019-223,116-hr-1500,6,Burgess of Texas Part A Amendment No. 6,437,2,4,0,0,d03bf5b47e7dc19aaf05945a61a4ca9cb0e866d6a3a7b793e121bc3967ee2dc1
+2019-224,116-hr-1500,7,Burgess of Texas Part A Amendment No. 7,437,2,4,0,0,22c0197515493a62343d7e85be3b424cc0789a0bfa240f784e345ba6220ebdf0
+2019-225,116-hr-1500,14,Stevens of Michigan Part A Amendment No. 14,437,6,0,0,0,6bc7d4f38918c4808ff46e498d55a1b4d4be1fc318689132956a76bf7de63f7d
+2019-226,116-hr-1500,17,Green of Texas Part A Amendment No. 17,437,4,2,0,0,8f5e4d011e880304d839323c9eea7efa8cf661aae88b71e2ef1c86223bbcc249
+2019-251,116-hr-2740,2,McGovern of Massachusetts Part B Amendment No. 2,438,2,0,4,0,cf47f3d1fdb0c5e9809f55e21822db54ce41c8a2b7e9bed3c06cada21fe5391f
+2019-252,116-hr-2740,4,Shalala of Florida Part B Amendment No. 4,438,2,0,4,0,ab5ee19b5158bbb0656001323ce723ed8b64af8a90781e6ec2f68c6ece5a459f
+2019-253,116-hr-2740,5,DeSaulnier of California Part B Amendment No. 5,438,2,0,4,0,d014c39e8d265c9d8212f0874156e141bd1bb5ad0ae22100cf6ff576f8c685c3
+2019-254,116-hr-2740,6,DeSaulnier of California Part B Amendment No. 6,438,2,0,4,0,83d1726302e10be17ae53a3cc40671904bb6fa69dec41edcbefd3ab47e20465f
+2019-255,116-hr-2740,7,DeSaulnier of California Part B Amendment No. 7,438,2,0,4,0,d81d511d3428942a7ccb7952763a0626c0c3086b1ac1e496f166d50f46a86ab4
+2019-256,116-hr-2740,8,DeSaulnier of California Part B Amendment No. 8,438,2,0,4,0,4783dbcad86bb399cf2b7edbe4da01e74a405f86b684702cd2f57b69aae80d98
+2019-257,116-hr-2740,11,Smith of New Jersey Part B Amendment No. 11,438,2,0,4,0,1c37cf39f05d5bb132fbf0bcbd6ac7b1a2fbf3dd683f2bfd13b6e0bc06098ee4
+2019-258,116-hr-2740,12,Scott of Virginia Part B Amendment No. 12,438,2,0,4,0,453c766bb6239de374d66366c0023694385066b4d5fe5b94c07c90f43d470de6
+2019-259,116-hr-2740,13,DeFazio of Oregon Part B Amendment No. 13,438,2,0,4,0,6a5b1101496fbbb885ca32cf0adb89ef797b1e1599546becddc9bf37226df803
+2019-260,116-hr-2740,14,Jackson Lee of Texas Part B Amendment No. 14,438,2,0,4,0,334422a1415054f83dfd6d23834e0386d8c346b83de3184058e45c2216d2d82c
+2019-261,116-hr-2740,15,Jackson Lee of Texas Part B Amendment No. 15,438,2,0,4,0,d54d0d42f05bece0606e1747543f6e88e2c2cc9abd8a22053770ce8991dee6a5
+2019-262,116-hr-2740,16,Pascrell of New Jersey Part B Amendment No. 16,438,2,0,4,0,f6bc095a3e8cbddf1468cebff83abf9ba89d979f07976868895e27d8b518220b
+2019-263,116-hr-2740,17,Danny K. Davis of Illinois Part B Amendment No. 17,438,2,0,4,0,91dbb69b6e163d29c9afa0f5d1ddeb1d19f856941ac38955fa21c1ec09ed57e6
+2019-266,116-hr-2740,1,Cole of Oklahoma Part B Amendment No. 1,438,0,2,4,0,592ee42bac7bd1b0abc4e9be1e60a1382692e599adf43cf92cde4d2dfef8dfd5
+2019-267,116-hr-2740,9,Roby of Alabama Part B Amendment No. 9,438,0,2,4,0,2681808dac1abc19e6d50c4e67dfd1551fad18015d2547e1ffb3871c1e5474d7
+2019-268,116-hr-2740,18,Buchanan of Florida Part B Amendment No. 18,438,2,0,4,0,eae63864f1f249cbf718f8db49cfa58c85d9046010228c96199aad79a8538fe9
+2019-269,116-hr-2740,19,Langevin of Rhode Island Part B Amendment No. 19,438,2,0,4,0,41cff9d42944a9af58ab1994b54d010a35c935dc5bcf3310f57ab20de2ca2e22
+2019-270,116-hr-2740,20,Foster of Illinois Part B Amendment No. 20,438,2,0,4,0,29013dbab444c4545d556739792ccb56a3291015dbf3ba8c2d2c32ab847d2753
+2019-271,116-hr-2740,21,Foster of Illinois Part B Amendment No. 21,438,2,0,4,0,b1a6206214c1064ff1feea4573f9ac8210fa783460473df5c4bf271c210859f2
+2019-272,116-hr-2740,22,Foster of Illinois Part B Amendment No. 22,438,2,0,4,0,419ee0e9f754f2834267a37a1feb9ae1470a23564a5ad4b584365871a7055fcb
+2019-273,116-hr-2740,23,Foster of Illinois Part B Amendment No. 23,438,2,0,4,0,73e83d2c706fc3958cbc71d7cf347c99910dc773c13558f42ad2c2bb02d310b6
+2019-274,116-hr-2740,24,Schiff of California Part B Amendment No. 24,438,2,0,4,0,5f636c4f4e5a17fa8ead22f8ee44fb63b681bc726b0af21f826ce1f99c7b68ec
+2019-275,116-hr-2740,25,McKinley of West Virginia Part B Amendment No. 25,438,2,0,4,0,aab5363e6243703791d9a3090089e47cc995d3f9485f8b09012df4044166521c
+2019-276,116-hr-2740,26,Butterfield of North Carolina Part B Amendment No. 26,438,2,0,4,0,1afc9cb6941141e9e5449f1aa71baebd6964858df05c63fdd876c9e4e75af3f7
+2019-277,116-hr-2740,27,Johnson of Ohio Part B Amendment No. 27,438,2,0,4,0,10940c6ee19e7ff9bf7fd8fc24cb58a009882d39887102ea6748b77ebc7b52fc
+2019-278,116-hr-2740,28,Moore of Wisconsin Part B Amendment No. 28,438,2,0,4,0,9bec2324dca3c5e2b27ad1f9085dd9a7bbfd23aa83d29a808be16afd670bee51
+2019-279,116-hr-2740,29,Moore of Wisconsin Part B Amendment No. 29,438,2,0,4,0,758c8850d59c621194cd03806b4d90e754ccb31691ff1f8363538ef1f62c68b1
+2019-280,116-hr-2740,31,Matsui of California Part B Amendment No. 32,438,2,0,4,0,d62563bf0c5be560ba022031618944d82e9a7285dc49989226ec077220dfb59a
+2019-281,116-hr-2740,32,Barr of Kentucky Part B Amendment No. 33,438,2,0,4,0,150904745f3c127e2e076dac05f9686d4dfd0ca99bf96ea8e6a01e3e1f42f2c9
+2019-282,116-hr-2740,33,Cleaver of Missouri Part B Amendment No. 34,438,2,0,4,0,6b2e1cdfa7cb0e0786a2daf796188c6d1e890702c701da73ca28f8dd641c189b
+2019-283,116-hr-2740,34,Castor of Florida Part B Amendment No. 36,438,2,0,4,0,d5c58f479ac51272146b7c1cc0954299c7022eb7e2f540a04a91c3915be23d29
+2019-284,116-hr-2740,35,Hill of Arkansas Part B Amendment No. 37,438,0,2,4,0,6ba27d6b5b0026cd1eaf7e373affca6a2641dcd6fdd78c64a2f5f578f420b62e
+2019-285,116-hr-2740,36,Hill of Arkansas Part B Amendment No. 38,438,0,2,4,0,140d97c480a7fe086e7b4969df073a6f9ea802ab3b7b39541d35cb77963c35bc
+2019-286,116-hr-2740,37,Pressley of Massachusetts Part B Amendment No. 39,438,2,0,4,0,0437fb20a1ba13293a1f1dfb705b8caf21d9c762d48bc3197dcfa0f762d7ad53
+2019-287,116-hr-2740,38,Khanna of California Part B Amendment No. 40,438,2,0,4,0,489eefad0f0108f3a0ebe171e7ef0919306588356eb75e8d1c627f4414c250cd
+2019-288,116-hr-2740,39,Richmond of Louisiana Part B Amendment No. 41,438,2,0,4,0,495fd9b779868b8e2b439c38ae18826e7e673dbc2279c21354608faadbbfd47d
+2019-289,116-hr-2740,40,Banks of Indiana Part B Amendment No. 42,438,0,2,4,0,4efed12b237c2df772938680af4755e46134352e62e4ef3b2da992b047a4a776
+2019-290,116-hr-2740,41,Keating of Massachusetts Part B Amendment No. 43,438,2,0,4,0,759a7de86c05e388583f0bb041cce7494e55148e1113df97831dd76a495158aa
+2019-291,116-hr-2740,42,Miller of West Virginia Part B Amendment No. 44,438,2,0,4,0,ee815605a77117f6bd0dcb0a548ee21c5ea75e7b01a8b5b6984580df5ba90d40
+2019-292,116-hr-2740,43,Cicilline of Rhode Island Part B Amendment No. 45,438,2,0,4,0,084b13009f9d4fe0aacf6864d387c9418440935944a55f1a84aeb79a8cc4dca7
+2019-293,116-hr-2740,44,Bera of California Part B Amendment No. 46,438,2,0,4,0,0895b34d4df0d6fc97d8f923542ab3edf11b263bf14ed1e8a7594f0a939cfca1
+2019-294,116-hr-2740,45,Castro of Texas Part B Amendment No. 47,438,2,0,4,0,a02b921773df6b18ef5d6b76ebe73d4f0de6fe28b1f3a2bffe1eedab04bc8cfa
+2019-295,116-hr-2740,46,Jeffries of New York Part B Amendment No. 48,438,3,0,3,0,5863f6d95245410925998f3268aebd23f39aee62cb734b667c3f8450c0ed4dea
+2019-296,116-hr-2740,47,Sean Patrick Maloney of New York Part B Amendment No. 49,438,2,1,3,0,236e38077610497b623c873e01fc910392c76332ab129514dbfe75aa9970916c
+2019-297,116-hr-2740,48,Adams of North Carolina Part B Amendment No. 50,438,3,0,3,0,87bc839792be85e52e5c8c44872f87f1407480f3333236279f599730b89effe8
+2019-298,116-hr-2740,49,Adams of North Carolina Part B Amendment No. 51,438,3,0,3,0,0bc802cda48cf3eeae32eb8ea35d89cf3e69665f20fd1990f81328e31a8bd695
+2019-299,116-hr-2740,50,Beyer of Virginia Part B Amendment No. 52,438,3,0,3,0,97b8966e0a77307549f51c24c341dc995279d74de3f9f0991b5dcff3f820434d
+2019-300,116-hr-2740,51,Beyer of Virginia Part B Amendment No. 53,438,3,0,3,0,cfc0b692b29e2be9878bfb0cd8d9d2871776571dcc43d3b259742e4050160b07
+2019-301,116-hr-2740,52,Blunt Rochester of Delaware Part B Amendment No. 54,438,3,0,3,0,385976143724e4c9bbac59237f009ddaf1fd3df7f70363d1136874881a6a569f
+2019-302,116-hr-2740,53,Murphy of Florida Part B Amendment No. 56,438,2,0,4,0,3a541a5d71c63508611912aa74005a1d0bcee61f1a6651102fa809cc9c2329d3
+2019-303,116-hr-2740,54,Ocasio-Cortez of New York Part B Amendment No. 57,438,3,0,3,0,9c9ac70139f53fca80da74280ad9348eaa64ebf142334ca67b10a070741dd835
+2019-304,116-hr-2740,55,Ocasio-Cortez of New York Part B Amendment No. 58,438,1,2,3,0,01755fa5ad12fdf7fd33e57ffa025f3882c70fe959d644413adbd373a73ff57b
+2019-305,116-hr-2740,56,McAdams of Utah Part B Amendment No. 59,438,3,0,3,0,83e2b832459855b4926cfd8edee03d46f526867be650b0bc5f4da485374a05f7
+2019-306,116-hr-2740,57,Schrier of Washington Part B Amendment No. 60,438,2,0,4,0,961f12f86cdd1b7cf0aa2800b2e5ba617f08862f942a643b773e114d0c755c48
+2019-307,116-hr-2740,58,Lee of Nevada Part B Amendment No. 61,438,2,0,4,0,226d53468ce0f993d9c78cf576f7e0f782f9cd6c39718cd51d0a9e9d2417cf7f
+2019-308,116-hr-2740,59,Craig of Minnesota Part B Amendment No. 62,438,2,0,4,0,f3fc9d2c919a028dfd6fe62372b8bcdc813f67fdd14f6ad463d5c6031ef9bc3f
+2019-309,116-hr-2740,60,Craig of Minnesota Part B Amendment No. 63,438,1,0,5,0,cc4f4565b087cc810690b8d938af79c45e00c5a83fccdbc06c89911db0396926
+2019-310,116-hr-2740,61,Craig of Minnesota Part B Amendment No. 64,438,2,0,4,0,288335bdd5d3a4bc151690d69972bf5c4be1497ba45b6e72c25577b33cc110d4
+2019-311,116-hr-2740,62,Porter of California Part B Amendment No. 65,438,2,0,4,0,eea4955dac4f2e1b90068b41563986fe6d5a5068337752a635bfca739ca416d6
+2019-312,116-hr-2740,63,Porter of California Part B Amendment No. 66,438,2,0,4,0,e9b4e1343437e3fdd6cd312dd054895f24336bd505b4f1699932ebb5a2a93dc4
+2019-313,116-hr-2740,64,Porter of California Part B Amendment No. 67,438,1,1,4,0,97a44e3a42cd95c7fc73dce66d337bfeb152b4532c6c6c25e076c3053379d39e
+2019-314,116-hr-2740,65,Mucarsel-Powell of Florida Part B Amendment No. 68,438,2,0,4,0,4a013ad40a15d9a7fc4141827589789c5309b33b2e6c82d19057afb75eadac7f
+2019-315,116-hr-2740,66,Levin of Michigan Part B Amendment No. 70,438,1,1,4,0,61dbe596fe11293c7901d230e060b66ed8989ada8b8a8aa29684232fbf074c9f
+2019-316,116-hr-2740,67,Pressley of Massachusetts Part B Amendment No. 71,438,2,0,4,0,0769a1552fa7fc2bfacfea7025da8bd32b1a774de604483b484c70e44816a733
+2019-317,116-hr-2740,68,Spanberger of Virginia Part B Amendment No. 74,438,2,0,4,0,da9602663d4ebc12735a3767cd966d54aee7ab0f4c95636e159565a73f3639e5
+2019-318,116-hr-2740,69,Delgado of New York Part B Amendment No. 75,438,2,0,4,0,c3b9ad08cde9321e6964cc70ed8aed6564fb17ac150593bf98356913f4121cbb
+2019-319,116-hr-2740,70,Crow of Colorado Part B Amendment No. 76,438,2,0,4,0,de2864c125b5086e8744601f8647c439c6f4b9702a370fa440b1e2ba1bd63df5
+2019-320,116-hr-2740,71,Houlahan of Pennsylvania Part B Amendment No. 77,438,2,0,4,0,ae13bd365eb75d7b8f2acadeaf257ee0d603195aee0c968f30309f8903698556
+2019-321,116-hr-2740,72,Pocan of Wisconsin Part B Amendment No. 1,438,1,1,4,0,ac4a4bfe82feb6e24fc13ff47714a88ab44291041cf340ef59039108eeda381d
+2019-322,116-hr-2740,73,Pascrell of New Jersey Part B Amendment No. 2,438,2,0,4,0,b461d4e78b0b3eea1faf3063220b3c03ecf033ff8f7149d50b56860530eb9852
+2019-324,116-hr-2740,74,Lesko of Arizona Part B Amendment No. 78,438,1,3,2,0,80e8e0558d76850ea48e913e189765f7ab02d13dcc9540437dcdb5a6fa526df0
+2019-325,116-hr-2740,75,Jackson Lee of Texas Part B Amendment No. 79,438,4,0,2,0,d30a79944789d0bfb2c6ed142d4d269171f042aec9cc57dc4ab8f2dcabf98c83
+2019-326,116-hr-2740,76,Jackson Lee of Texas Part B Amendment No. 80,438,4,0,2,0,aaeb2a6216847b0b79290e8d56465dda38ce340d9068c48f821b265f38c7f489
+2019-327,116-hr-2740,77,Gosar of Arizona Part B Amendment No. 81,438,0,4,2,0,a840f738e49814e2dbf94cb94f6dc9153fdd66602cc2223e1184324e05f48008
+2019-328,116-hr-2740,78,Grijalva of Arizona Part B Amendment No. 82,438,4,0,2,0,5ea5daf634a18f2f39b33c314991cc9710f0c02ec12ff5ba4a1af64903c1e5a6
+2019-329,116-hr-2740,79,Gosar of Arizona Part B Amendment No. 83,438,0,4,2,0,7337b3f54a3c7d51ad72d5f5f917ab71f9627160e724dfa08dbf3ff63dd760b1
+2019-330,116-hr-2740,80,Speier of California Part B Amendment No. 84,438,3,1,2,0,ec7a4b6b2e527cb22c73c6fed6d58d7a18c99ca2eae4a25edfff90289f43e702
+2019-331,116-hr-2740,81,Meadows of North Carolina Part B Amendment No. 85,438,4,0,2,0,887b7a6668fade8e470955a0bdce2a315522712583940732bb1161b72561fe43
+2019-332,116-hr-2740,82,Lowey of New York Part B Amendment En Bloc No. 1,438,3,1,2,0,3dceb6a1b7c2bf7d6c6eec821bcc409a2be3f3862dd2b9f705e040aab2b47353
+2019-334,116-hr-2740,83,Grothman of Wisconsin Part B Amendment No. 87,438,0,5,1,0,9c1808b5d467b3cbeb14af41ba74e7faf00b2e96ec8732185aae22f9b3bd4698
+2019-335,116-hr-2740,85,Walker of North Carolina Part B Amendment No. 89,438,0,5,1,0,adfd8011165e95280582a86e1e3ffecd1d49e54a62a4368510a1948baba7d4f8
+2019-336,116-hr-2740,86,Palmer of Alabama Part B Amendment No. 91,438,1,4,1,0,fc50a85cbe68d8af43ddb9c4af3ee84702410605a51a45b609a336870b1eb85c
+2019-337,116-hr-2740,87,Arrington of Texas Part B Amendment No. 94,438,1,4,1,0,209392930055af79696690e34f2b01843e1d44a1866e3137af8d05a0e3921d8a
+2019-338,116-hr-2740,88,Banks of Indiana Part B Amendment No. 98,438,0,5,1,0,af24390c7e0aa441bc16ba988aca6d3ac0d4338467b30de5128ccb6d9dec93b3
+2019-339,116-hr-2740,84,Lowey of New York Part A Amendment En Bloc No. 1,438,4,1,1,0,6f23b6626f2d7f7c0e5a0b22256b54a543beb36d588d199fd75286cdde694915
+2019-340,116-hr-2740,89,Allen of Georgia Part A Amendment No. 2,438,0,5,1,0,51ec37e6635926a7216bed9b7f58054a8ef007f60c3cd106a8781abe40383383
+2019-341,116-hr-2740,92,Visclosky of Indiana Part A Amendment En Bloc No. 2,438,5,0,1,0,319b2b6eec76ded8576337b1c85475b7ca026f30802b8d202c7f4c736df1a7b1
+2019-342,116-hr-2740,93,Langevin of Rhode Island Part A Amendment No. 13,438,5,0,1,0,d0c412febd9e2597fa7d9c2d39087b5d258582bbafa7082d3376b6acd80fbb95
+2019-343,116-hr-2740,94,Langevin of Rhode Island Part A Amendment No. 15,438,4,1,1,0,87d1b1a45685149e2966fafe1379da989873e4e70792e23154b0f2c0ffd8fb12
+2019-344,116-hr-2740,96,Brown of Maryland Part A Amendment No. 21,438,3,1,2,0,7af2ecc9419226fa1ae6d2876c5f75fdc871b1bab408ac5df53bb82f0fcb963e
+2019-345,116-hr-2740,97,Amash of Michigan Part A Amendment No. 24,438,2,3,1,0,fd0aebf3f19432dea5c85c8be9ca4e07247ecc2cc78bf26acacf8649656b884d
+2019-346,116-hr-2740,100,"Kuster of New Hampshire Part A Amendment No. 34, as modified",438,5,0,1,0,8286cab85a849cc3db186567d65d64309794785aac2beb1202eacf886eaa7a4d
+2019-347,116-hr-2740,101,Visclosky of Indiana Part A Amendment No. 38,438,5,0,1,0,b248d18b50e253b20a5b9beaccb771203aaac507a19c876b08eb1e280e840b94
+2019-348,116-hr-2740,102,Visclosky of Indiana Part A Amendment No. 40,438,4,1,1,0,4528af2d75a38a9c051519321867aff845e934b8aee2050e6102206e400e7c83
+2019-349,116-hr-2740,105,Ted Lieu of California Part A Amendment No. 44,438,4,1,1,0,51bbf12eabc7325ecf182ddba0177b05e07a231226a5018ef3ad45ce1b8892bb
+2019-350,116-hr-2740,106,Gallagher of Wisconsin Part A Amendment No. 45,438,1,4,1,0,e821a6afb236607a9c9c7fadb3cf4cb74eb4952f928e5bb21fdf6090b694b94c
+2019-351,116-hr-2740,107,Gallagher of Wisconsin Part A Amendment No. 47,438,1,4,1,0,25b9056c0763a6f90ee187e427e17265d08f7aef3d4b3328cc776d0bb6842cef
+2019-352,116-hr-2740,108,Blunt Rochester of Delaware Part A Amendment No. 50,438,5,0,1,0,7f74a5137d4400bdc8b44e646c86bf8d98c0d9c6a959f923d1bf3839ffbd8ffb
+2019-353,116-hr-2740,109,Jayapal of Washington Part A Amendment No. 51,438,2,3,1,0,daad4dd2bcec7d367d160e71674be316f628f6a7cb97723f57fb55b757ccb979
+2019-354,116-hr-2740,110,Crow of Colorado Part A Amendment No. 59,438,5,0,1,0,deaa3dfbcd5d01fcf2d0d81214f57b790eb5d05bb5910215a8b7284020ac2edf
+2019-355,116-hr-2740,112,Cox of California Part A Amendment No. 61,438,5,0,1,0,d9ba4d4774b3101df5a79b8f7ae263bed92a7fec2cd7dc04a05224f039fc5b1e
+2019-358,116-hr-2740,113,Burgess of Texas Part A Amendment No. 63,438,0,5,1,0,33ff4fc5660eb331c0bf6e634aaf9e20bf4b43393b4d4d647b97594f4bb91f2b
+2019-359,116-hr-2740,114,Burgess of Texas Part A Amendment No. 64,438,0,5,1,0,e18e9f21c60518129334b201fcc61b02898aa53287c275d3e977d2d5381cd31d
+2019-360,116-hr-2740,115,Kaptur of Ohio Part A Amendment En Bloc No. 3,438,4,1,1,0,dca4765962d0ebeed000775386f5604ff7c865cc112547f6171fd54f15b5a2b9
+2019-361,116-hr-2740,116,Kaptur of Ohio Part A Amendment En Bloc No. 4,438,5,0,1,0,90f2f2c1d733bbda351d63ae2d8ffd0ab933f057b58c84ad99b533e9d2542aab
+2019-362,116-hr-2740,117,Mullin of Oklahoma Part A Amendment No. 89,438,1,4,1,0,424c3decdb88f94fe8ce62bb1d56412f8cd6c09b4f871f811f9677d3d3f84f4c
+2019-363,116-hr-2740,118,Huffman of California Part A Amendment No. 90,438,4,1,1,0,ee0f151cb216a901a1f59db10a85ddf297dec037ec28a5b2c5054301f00e5795
+2019-364,116-hr-2740,119,Graves of Louisiana Part A Amendment No. 91,438,1,4,1,0,9cf16ab2fe08f22eaa8f78356db2845acf579f8b7a03ca042f1bc2184193a18d
+2019-365,116-hr-2740,120,Banks of Indiana Part A Amendment No. 97,438,0,5,1,0,e684d1a72984487dac305123db63915a25584ba36764181706e0090f289d9b0a
+2019-368,116-hr-3055,3,Rutherford of Florida Part B Amendment No. 3,438,2,4,0,0,db41028317f79510287375b7194dbe3c4e3c4ff8da4c02e2b635fe5e7b184a80
+2019-369,116-hr-3055,7,King of Iowa Part B Amendment No. 9,438,0,6,0,0,41bebef3784bd304c92d42bd400f0b762eeca28f7f3a903f320e986da44c3bb4
+2019-370,116-hr-3055,12,Blumenauer of Oregon Part B Amendment No. 17,438,6,0,0,0,6df3babe3d89f879160a788501c2a7c2adde304c906759e9b36003b746240b8a
+2019-371,116-hr-3055,16,Banks of Indiana Part B Amendment No. 36,438,1,5,0,0,2933482c2b8ac46c2caf8cb35030dcd0a4aee470f4135087fab2aeff9568f00f
+2019-372,116-hr-3055,25,Golden of Maine Part B Amendment No. 70,438,0,5,1,0,9aa10e3accca1763866c4a3b88549d6f2e6a151de83d731d0726c966048bc73f
+2019-373,116-hr-3055,37,Stevens of Michigan Part B Amendment No. 85,438,5,1,0,0,e7c7c65cef0aa085813fe0493d4b5f9824f097a80c3956e1f82187f380593f66
+2019-374,116-hr-3055,38,Underwood of Illinois Part B Amendment No. 89,438,4,2,0,0,4bc745cde9f6a7686974577fb077455f4a345454087ec0a79cd6174ccd15fb5f
+2019-375,116-hr-3055,40,Banks of Indiana Part B Amendment No. 99,438,0,6,0,0,2ce4e0364687bc7f05ba16d60bdf547fe81792c9b71329a8904c4ce0d6bff4ae
+2019-376,116-hr-3055,42,Pence of Indiana Part B Amendment No. 105,438,6,0,0,0,62213e5b541374bf3a869281a9f51ca7d71b8e8e9ea574a439f035ba831a71dd
+2019-377,116-hr-3055,43,Spanberger of Virginia Part B Amendment No. 114,438,6,0,0,0,a936b46083867684e0564e0aae3594d86d1eced302e6c9824193dd1c5f7b0214
+2019-378,116-hr-3055,46,Wasserman Schultz of Florida Part B Amendment No. 128,438,5,0,1,0,76922d77cb58400cbf19d195ed78060f65f171fb374faa42cac062c6bf3c2be8
+2019-379,116-hr-3055,48,Pallone of New Jersey Part B Amendment No. 132,438,4,2,0,0,a63ab54c000f7ef69e122fee45a3d3a6a84ae4698a73c2b1cf4898a83e6b56f6
+2019-380,116-hr-3055,49,Buchanan of Florida Part B Amendment No. 133,438,4,2,0,0,b12cfe23783374b9a0b22dd3d8da919fa60dc213ec53f639c63d9544067d375a
+2019-381,116-hr-3055,51,Duncan of South Carolina Part B Amendment No. 135,438,2,4,0,0,5593c889c55087a648a647fc35512819973ce735aacd1a7a0567abd79022faf5
+2019-382,116-hr-3055,52,Blumenauer of Oregon Part B Amendment No. 136,438,4,1,1,0,bf81710aae4267654758fd7cf1c8305a71fcec4a0345eacf51b1324c7d2480a7
+2019-383,116-hr-3055,53,Gosar of Arizona Part B Amendment No. 139,438,2,4,0,0,fc23d138c9ca698acc91b57be088d47a104c485d6d0cdd6c7af576b6240ecad5
+2019-384,116-hr-3055,55,Duncan of South Carolina Part B Amendment No. 143,438,2,4,0,0,0f5babc52bc73000f5493592fc8cc7fdd693cc608bae15fd6f5fb8a923264d6f
+2019-385,116-hr-3055,56,Mullin of Oklahoma Part B Amendment No. 147,438,2,4,0,0,ec73d31fe8fad8b75571d44d55c0f843bffe0f6703742fafb741c2ac9ea5360b
+2019-386,116-hr-3055,57,Mullin of Oklahoma Part B Amendment No. 148,438,2,4,0,0,d29fd9cb76c0c691ab98e9e7ff38b073d1b7aeff394cc9792b65e01dbc67563d
+2019-387,116-hr-3055,60,Graves of Louisiana Part B Amendment No. 158,438,2,4,0,0,ea7783c62b20cb8507cd259b420d79208df65a931c0c5122fb876a92e4594d46
+2019-388,116-hr-3055,61,Hice of Georgia Part B Amendment No. 161,438,0,6,0,0,0e1857698b7328389031bad4431646ea7905d12ec750d0294af6d74f57291366
+2019-389,116-hr-3055,62,Banks of Indiana Part B Amendment No. 163,438,0,6,0,0,b7a26c929ec620ce09a3769a9bba29bd69b0ac5e49752cb72101d96dd6a08bdd
+2019-390,116-hr-3055,63,Biggs of Arizona Part B Amendment No. 165,438,2,4,0,0,842a53d95880b4c828f106475f5b3291693054dc5a5581f7746a498a41d5aedb
+2019-391,116-hr-3055,64,Cunningham of South Carolina Part B Amendment No. 167,438,4,2,0,0,2106801fce139fc0afe5111c9d9a2d1346cdf5bc711df1c17ef9fc7de42f97f3
+2019-392,116-hr-3055,65,Cunningham of South Carolina Part B Amendment No. 168,438,6,0,0,0,1075acb38b1d3692a32b6b220084ddfb21345a783339e60ec7aa4b21532d2e6e
+2019-393,116-hr-3055,66,Carbajal of California Part B Amendment No. 176,438,4,2,0,0,af95700348e774e9e6256f2a06ea9001769bff5ec4b7aa5129776343e22950db
+2019-394,116-hr-3055,67,Hill of California Part B Amendment No. 187,438,6,0,0,0,9f6ebe8302b2e628bcbb8a59820b862fac49b7c4f71c9920e94669f0f6eab091
+2019-395,116-hr-3055,68,Schrier of Washington Part B Amendment No. 190,438,6,0,0,0,49c9e98dd4e02d06856a501935e53381065c2dfab8edb86981e79d7f151678ed
+2019-396,116-hr-3055,73,Bost of Illinois Part B Amendment No. 206,438,2,0,4,0,f86ff2a6b499f340e3560026ffe08fef33eb73c03aba6800bef779bd20f66be7
+2019-397,116-hr-3055,75,Golden of Maine Part B Amendment No. 220,438,1,1,4,0,cc2fab519b07eb1463acad6cf86ec0bd264e63a3506acfe5e18e2e70642a6d28
+2019-398,116-hr-3055,76,McAdams of Utah Part B Amendment No. 221,438,2,0,4,0,8551b37009523fe301a14261ed2f637138b9591c71c1ef4b3ae576f30b883047
+2019-399,116-hr-3055,82,DeFazio of Oregon Part B Amendment No. 233,438,4,0,2,0,78549546e017c50b295fef98ac2f432082d6716854f8e7743c431743b449bc7e
+2019-400,116-hr-3055,83,Duncan of South Carolina Part B Amendment No. 234,438,0,4,2,0,0f8d4341fabd1e3c33c8de2f31fdcabfdaff11f458bb7a5b8bd8e823eaf13a9a
+2019-401,116-hr-3055,84,Duncan of South Carolina Part B Amendment No. 235,438,0,4,2,0,4c11ff820692264484f13511d931b2abfbb5ea83f7d42a4ef896d921c69a1321
+2019-402,116-hr-3055,86,Grothman of Wisconsin Part B Amendment No. 244,438,0,4,2,0,13217bc47a53e1ef88642de7417dcfcd80d34d8552e89eedae9f2e5bf9d3b06d
+2019-405,116-hr-3055,88,Banks of Indiana Part B Amendment No. 251,438,0,4,2,0,f4fe78c6bb57f5ecdb1e0cb7bb0f23e51ec59603f629499c32b7eadc7e60fcb7
+2019-406,116-hr-3055,91,Jayapal of Washington Part B Amendment No. 268,438,3,1,2,0,1599d4424fea4ae83c9245316580f8802d674614cf8a51d860c21a7d56e4d133
+2019-411,116-hr-3351,2,King of Iowa Part B Amendment No. 3,438,0,2,4,0,4a1c1928bf1d8e006607a18511b6431eaed6ae8a4f8d5a2e15c8c99d281b3e5c
+2019-412,116-hr-3351,3,Norton of District of Columbia Part B Amendment No. 4,438,2,0,4,0,3d045d0ab5f34771de2cebd2f7989c61f15e558d9f84a3a13057354675675882
+2019-415,116-hr-3351,11,Grothman of Wisconsin Part B Amendment No. 13,438,0,5,1,0,5ff5727313a735776ef0c70e13db0115f7240134286f5ce18aa0520771023aa6
+2019-416,116-hr-3351,12,Quigley of Illinois Part B Amendment En Bloc No. 2,438,4,2,0,0,d555ed9cbe41c81ee7cabc24a5e2d6d09b13b7aed645c4120de1d984f9411f29
+2019-417,116-hr-3351,14,Banks of Indiana Part B Amendment No. 19,438,1,5,0,0,2d52641c0ce758fe03c153bea4fb46d5a4f0d1785977972413419562daad3ba6
+2019-418,116-hr-3351,15,Suozzi of New York Part B Amendment No. 26,438,6,0,0,0,62a8a81bdc10c93969aca1d60698b88e9c4b489aff1ce79c465e799385597e1b
+2019-419,116-hr-3351,16,Lee of Nevada Part B Amendment No. 27,438,6,0,0,0,70f7c1381180839c13d06b426aee6be4e47714bbe026e893cefcc2b54072c0ba
+2019-420,116-hr-3351,17,Dean of Pennsylvania Part B Amendment No. 32,438,6,0,0,0,dc5bdb6cacf75c2468650d0ae9edc06409574a3c32a9054f25422abbc5685145
+2019-421,116-hr-3351,18,Kim of New Jersey Part B Amendment No. 35,438,6,0,0,0,29ceeb2cfcdc3abba9ea442ae95b9150b048a64de55ed3a6cf937077eaa16b2f
+2019-422,116-hr-3351,19,Malinowski of New Jersey Part B Amendment No. 40,438,6,0,0,0,a88438b6c2c794a9f80a9b06fce1f623d7124a70d299d181eba457ac19198d2a
+2019-438,116-hr-2500,1,Smith of Washington Part B Amendment No. 1,438,2,1,3,0,541ad5c0934611dac7f0f0c2e0711567fc7e6b058cf1902d2ed75773dd69d81a
+2019-439,116-hr-2500,3,Speier of California Part B Amendment No. 3,438,2,1,3,0,e686c449f85f37944944c1dd256095dd4ff5707760874e8fe1267775ffb3007e
+2019-440,116-hr-2500,4,Speier of California Part B Amendment No. 6,438,2,1,3,0,6c9999bee7c75f10cd942eb2c7101585f9fefb93f3f70e42abee654fe88b664d
+2019-441,116-hr-2500,5,Brindisi of New York Part B Amendment No. 9,438,3,0,3,0,fd621249929dfa216045e06acd3e1538c09a0142c8901af26bcb8665035eeca2
+2019-442,116-hr-2500,6,Torres of California Part B Amendment No. 10,438,2,1,3,0,22ae40f3a2fb883eab1b308ef8699fc22a0e0abe44adf7674a251d05ca2d6c96
+2019-443,116-hr-2500,7,Connolly of Virginia Part B Amendment No. 11,438,2,1,3,0,23f80c6dcd666707192831b8d77e932d0f079a8b81b7732cdee8395d061a95dd
+2019-444,116-hr-2500,9,Shalala of Florida Part B Amendment No. 14,438,3,0,3,0,cbe77e25144d287200411ea096d3f4b3cf576cdd9aae56fdc0b574521e1e0de9
+2019-445,116-hr-2500,10,Omar of Minnesota Part B Amendment No. 17,438,2,1,3,0,6c6f2f835b6c0b85fb0a6744dbccd9e6173fe8d74c40517e0b4a3b34ad002ce3
+2019-446,116-hr-2500,11,Smith of Washington Part B Amendment No. 19,438,2,1,3,0,eda58c99ead76bf5d58b0bfb432bd30e334eb4d845389274c71827785fec24bd
+2019-447,116-hr-2500,15,Sherman of California Part B Amendment No. 21,438,2,1,3,0,3420eb2ac0f07b8bc42c43e86e23f14670342eb5bf36866c2e06052b82c34d1f
+2019-448,116-hr-2500,16,Lieu of California Part B Amendment No. 23,438,2,1,3,0,61cf35b2106d706568e121f576251b7c7b9bbf1e63dd1fcccb391e2a8d764831
+2019-449,116-hr-2500,17,Lieu of California Part B Amendment No. 24,438,2,1,3,0,d950f2b3f189e77a178702fae184008208231629f7ddb029e86f687390e1aa3d
+2019-450,116-hr-2500,18,Smith of Washington Part B Amendment No. 26,438,2,1,3,0,335e835656aa93b0891ae300656a719a10e400fbf972289c428e60f648efd7cd
+2019-451,116-hr-2500,19,Cicilline of Rhode Island Part B Amendment No. 27,438,3,0,3,0,2e163726fd07afdc16df5d518dfbfdff4c70cd6ef5933c8335d96b12e4218899
+2019-452,116-hr-2500,20,Engel of New York Part B Amendment No. 29,438,2,1,3,0,a01eefdabd440e5c17a2027ade5575edd572eee94ea1a7158699a3777f6090b6
+2019-453,116-hr-2500,21,Engel of New York Part B Amendment No. 31,438,2,1,3,0,982e52c663b70c89e0984f8bbd65ce183ad0f64702b927f859bbe2f6d7bf7702
+2019-454,116-hr-2500,22,Blumenauer of Oregon Part B Amendment No. 32,438,1,1,4,0,c7d285f5dc1233175fa76713528f5c1a818dca92913697cd6acbe6c29cd5460c
+2019-455,116-hr-2500,23,Blumenauer of Oregon Part B Amendment No. 33,438,1,1,4,0,14316c2c8b9fc532da77a507ee45ae6dcb0bedcfe4b35c42c1898fa598348432
+2019-456,116-hr-2500,24,Frankel of Florida Part B Amendment No. 34,438,1,1,4,0,9d52afd8cb8a368615681c5008d7d4b0927c6debb33b3ed9de788f1460787cfb
+2019-457,116-hr-2500,28,Ted Lieu of California Part B Amendment No. 44,438,1,1,4,0,eab900626ebb057d166a7d298d08bb8e6facfd7a613679e8819017e01f41e386
+2019-458,116-hr-2500,29,Raskin of Maryland Part B Amendment No. 45,438,1,1,4,0,0fd39074dc131ce8e0799bb132debc994269d04424713144724e62103da65fa4
+2019-459,116-hr-2500,32,Lee of California Part B Amendment No. 49,438,1,1,4,0,4d79739527de50504255e3f1d171b33b62ce510050f4b2551fee45ce80aff6db
+2019-460,116-hr-2500,33,Amash of Michigan Part B Amendment No. 50,438,1,1,4,0,4a9414b6fcd85bf70a2d4ccd06e15a98ff0291e2685c0a887ea42491fa8b9cd6
+2019-461,116-hr-2500,46,Tipton of Colorado Part B Amendment No. 375,438,2,0,4,0,e3c8db5240ea75859fd0d40a17306fb3cc28f0fb6e49ffe0cab9d72289aa1f91
+2019-462,116-hr-2500,47,Turner of Ohio Part B Amendment No. 386,438,0,1,5,0,49a0d40767d6bbd9de7f2122dfd69f02c462dc1d3764b3fe3541210a2650419c
+2019-463,116-hr-2500,48,Khanna of California Part B Amendment No. 423,438,1,0,5,0,ce8a379d1ad2ea097937a5682df2799e82b32217dc6449f3a2842de9c76abfa1
+2019-464,116-hr-2500,49,Lee of California Part B Amendment No. 424,438,1,0,5,0,fb06b83ef8e7d5ce6de29728ddab411e1a882f17164836310cded8899cbcca37
+2019-465,116-hr-2500,50,Lee of California Part B Amendment No. 425,438,1,0,5,0,9e0d58249608d4bf13027fb5afb53d83d64bf9cc61e3af13e524925eecef68e3
+2019-466,116-hr-2500,51,Garcia of Texas Part B Amendment No. 428,438,1,0,5,0,e02537a6194402282551b5277a819e69c93b20ce2a4a7ee77ddb71a572804f33
+2019-467,116-hr-2500,52,Ocasio-Cortez of New York Part B Amendment No. 429,438,1,0,5,0,b1b5204f1f1061ccb3480cb47d85a13c34d037300628bd7d91c5c647a34d7b7b
+2019-468,116-hr-2500,53,Ocasio-Cortez of New York Part B Amendment No. 430,438,1,0,5,0,5e461e96abc16cf8dff8e3f3f7e35206b3f967f6949274207817b383d25b9a9d
+2019-469,116-hr-2500,54,Thompson of Mississippi Part B Amendment No. 437,438,1,0,5,0,7339cf9656fdc9414784295db8c6e15674a590c9dc51787c1b18e9f167222934
+2019-470,116-hr-2500,55,Malinowski of New Jersey Part B Amendment No. 438,438,1,0,5,0,005aa00a906e68ff63f2ae3b0e3361634c035c42152597eac25d158e23d25845
+2019-471,116-hr-2500,57,Jayapal of Washington Part B Amendment No. 441,438,1,0,5,0,287120563acfdf01b074aebf014256e3cf465b3d1b869ff9f80c4de3c6acd5f1
+2019-490,116-hr-3494,7,Chabot of Ohio Part B Amendment No. 7,438,2,3,1,0,c3b735149b8ff2df362d3c72baedcd9f77ad301c5126c3b868c7a08cdac6c381
+2019-491,116-hr-3494,11,Kennedy of Massachusetts Part B Amendment No. 11,438,3,2,1,0,8b4a784ddf11346f41be670697174316014d228990f4a81f047cd2f2e58ef42f
+2019-494,116-hr-582,1,O’Halleran of Arizona Part B Amendment No. 1,432,0,0,0,0,26cea22b3eb95316231b3de1512b4c3b363b5f42fc42000ec0b5e9cd982c7c2d
+2019-503,116-hr-397,1,Roe of Tennessee Part A Amendment No. 1,432,0,0,0,0,b910825976c787169da7d8ae1b91a91fc06be068de94ed22e31eb5b5210021bb
+2019-512,116-hr-3877,,,432,0,0,0,0,e5c7a63c54d7fb6533efe0ba4f29334431cdb7c1349796744fed5cc1abbc921e
+2019-520,116-hr-205,3,"Gosar of Arizona Part B Amendment No. 3, as Modified",438,1,4,1,0,2e6311587a980ca5de59075680e854544b35c786b2a97e0270e1fd27a4ec5c67
+2019-522,116-hr-1941,2,Gosar of Arizona Part F Amendment No. 2,438,1,4,1,0,8be60c6f4c231de10ee93956221054ab1542ede1b6280f61660f5a68b9e7e570
+2019-523,116-hr-1941,7,Gosar of Arizona Part F Amendment No. 7,438,1,3,2,0,da9bb0f9469b6f9758fdd1e1a47eec47bc3fa12be713d6318ac84a15469e55bd
+2019-526,116-hr-1146,1,Young of Alaska Part D Amendment No. 1,438,1,4,1,0,4a12161cdda46d0b299a194a48df349e4f789fcd1bff33ae1a448fa68953dcff
+2019-527,116-hr-1146,2,Gosar of Arizona Part D Amendment No. 2,438,1,4,1,0,8d69f6deb4692656a99d7717dbf78a4f6a4c82815ea92a5b42787f93cac96673
+2019-528,116-hr-1146,3,"Gosar of Arizona Part D Amendment No. 3, as Modified",438,1,4,1,0,3e3997813abed1d5a83183fbebf2c444c40e52f1d3878e449d6f9356bfcb6f2a
+2019-539,116-hr-1423,1,Jordan of Ohio Part B Amendment No. 1,440,0,3,3,0,9adaad64dda792906c6d82065039c43a7105689a10ab439cb19b19801e31c6ee
+2019-561,116-hr-1815,1,Huizenga of Michigan Part B Amendment No. 1,437,1,3,2,0,6e9d5fa03d00891f99245e0fd685131717b8d609382c3b34749d29e02eee4548
+2019-562,116-hr-1815,2,Gottheimer of New Jersey Part B Amendment No. 2,437,3,1,2,0,f2acc20802a12e5c3aa3bfbdc387baf7fe1d9f6558f1a98195f0802c1aebfb38
+2019-563,116-hr-1815,3,Wagner of Missouri Part B Amendment No. 3,437,1,3,2,0,2e883f16d06ee66eabc7c8b92322074fe887e485ea92262c0c628047d2c2bc8e
+2019-565,116-hr-3624,1,Huizenga of Michigan Part C Amendment No. 1,437,0,2,4,0,996a54c09b94c0d9fe1d0f22da4cd207f557f9d216c8b10fa21407edfacf4ce5
+2019-566,116-hr-3624,2,Hill of Arkansas Part C Amendment No. 2,437,0,2,4,0,6172ce04a20990f45523eabe986f8a596481afae8e940df3fcf0600d6374d345
+2019-573,116-hr-2513,1,Burgess of Texas Part B Amendment No. 1,437,5,0,1,0,4b818b83fb2d5e41746a41cf840d63b76a5f3c3ad1d9fabf35037e9ef056df77
+2019-574,116-hr-2513,4,Carolyn B. Maloney of New York Part B Amendment No. 4,437,4,1,1,0,521e3459bc6f7a756cfc4fc7da0361262c4749e1bbd08ef337ba8ee08809209c
+2019-575,116-hr-2513,5,Davidson of Ohio Part B Amendment No. 5,437,1,3,2,0,95e395cdcbaad6c837822dba288a587ec5dc89cfc32a6242683c931ec1050a55
+2019-581,116-hr-4617,2,Lesko of Arizona Part B Amendment No. 2,437,0,4,2,0,3a5a9481d612a6b0e97ff2f4bbfeb4c03b4ee909255bdd5cb787bb1c756f5ed5
+2019-593,116-hr-2181,2,Gosar of Arizona Part E Amendment No. 2,437,0,4,2,0,e1b560c16344964ba0853d20de3ef4ba4db679ba30e27892f9054cd326a5a76b
+2019-594,116-hr-2181,3,Gosar of Arizona Part E Amendment No. 3,437,0,4,2,0,147af46199d963dd3b229aa5985bd1bee587b2147cab604aa6b6eb7d9fd89f52
+2019-595,116-hr-2181,4,Arrington of Texas Part E Amendment No. 4,437,0,4,2,0,a87f20e3a55dd27cf2a8c331b3e1f2b56b801f849d38b30bed259f34af1ce48d
+2019-598,116-hr-1373,1,Gosar of Arizona Part C Amendment No. 1,437,0,4,2,0,7d98e37c37329eb9b03e56bbd81020b2ca14140d46c72605b90ef4570fa52b19
+2019-599,116-hr-1373,2,Gosar of Arizona Part C Amendment No. 2,437,0,4,2,0,ba8cb3171fb98d436f8d42112ba1adb5c612472eaf9a3a43475c06e53d646d9a
+2019-600,116-hr-1373,3,Gosar of Arizona Part C Amendment No. 3,437,0,3,3,0,0359292221ffa4ef60bace9310d6cf9ac717218ad1a74a4b97f2a81772681aed
+2019-605,116-hr-823,1,Curtis of Utah Part B Amendment No. 1,437,0,3,3,0,31e7b9573c89bff20328d99e69640373c48d1a6affe6fef219f2650c277ce2f5
+2019-606,116-hr-823,5,Tipton of Colorado Part B Amendment No. 5,437,0,3,3,0,22355efe364a2b683aa8e974c7474fa0dd6790efd0fe8822cbe386cb18c44e67
+2019-607,116-hr-823,6,Crow of Colorado Part B Amendment No. 6,437,3,0,3,0,ea12d0bbb992aa6db0f9bce07467cb93dff1ef4a281db18e3edd71460864d5b3
+2019-617,116-hr-4863,2,Torres of California Amendment No. 2,436,3,0,3,0,eba0789bc30885529ed507e691248fbc492da40395ee3e6033240576f11a399e
+2019-618,116-hr-4863,3,Flores of Texas Amendment No. 3,436,0,3,3,0,6be4d8c5a6d6cb63dcfad1f1a10c0cfa9427fa15b48b2ceb80a3d6d865d8c39c
+2019-619,116-hr-4863,4,McAdams of Utah Amendment No. 4,436,3,0,3,0,65eab0e3b087a11498a5cd7c484e0089820dc5b2e7e922a818da70e2115e7497
+2019-620,116-hr-4863,5,Davidson of Ohio Amendment No. 5,436,0,3,3,0,4583aac1df79aff987df2a2a41c48d0f2764cf09d37f8f26d4872538a97121d8
+2019-621,116-hr-4863,18,Stevens of Michigan Amendment No. 18,436,3,0,3,0,4c97ec7c98d654268564a89172bf6878373b2ff2f4e6c2bbefac8e30ae9b84d4
+2019-622,116-hr-4863,21,Torres Small of New Mexico Amendment No. 21,436,3,0,3,0,544d41eeb67428c2a738e7beba67680b8ffe93ccb1327ced54719156eeec63aa
+2019-637,116-hr-1309,3,Byrne of Alabama Part B Amendment No. 3,436,1,4,1,0,47f6642ef7eb5ac1ae7bacb9134310951986cf4a075628c2e89078863de7875e
+2019-638,116-hr-1309,4,Harder of California Part B Amendment No. 4,436,5,0,1,0,563bf549122bb711c9486f2bdc28e47cc8cd261ab22d59805f414caac2feb72a
+2019-639,116-hr-1309,9,Wexton of Virginia Part B Amendment No. 9,436,5,0,1,0,9346119aba61b98d9ed52c105abbbe1439af2fb606abd918c022a235c77bacf7
+2019-640,116-hr-1309,10,Delgado of New York Part B Amendment No. 10,436,4,1,1,0,d1cdaef4d8920746da4827eec2b8f2792880aae8fb5fa8c6d5be4600e3ed9757
+2019-648,116-hr-2534,2,Huizenga of Michigan Amendment No. 2,436,1,3,2,0,827e11bed81734060013f49c03a456e60ed1c61e2857e49d802efbbfbd30dc97
+2019-660,116-hr-729,1,Case of Hawaii Amendment En Bloc No. 1,436,4,0,2,0,1c51f31e32dd622c76fcb44808a72e4a8779fffef0c3f6ccc75537de5dc11709
+2019-661,116-hr-729,2,Brown of Maryland Amendment No. 4,436,4,0,2,0,6945eaba2f4ad5ef6e6958a3ded9502e6f9e4ed6b1f1b72d6c3f2316418864b8
+2019-662,116-hr-729,6,Crist of Florida Amendment No. 12,436,4,0,2,0,8fac4ff3edc0bd5ba47ffe0a727ae758cf508ad4eb7f43387ee6a6ca6fdc92d5
+2019-663,116-hr-729,7,Panetta of California Amendment No. 14,436,4,0,2,0,50eccda04f16361d233b599b48d88e5f90fce96b38bb27602d8ab0a361fd34ce
+2019-664,116-hr-729,8,Mucarsel-Powell of Florida Amendment No. 23,436,4,0,2,0,33cfe00f4cc5ea0ea8687e0102b6f08c1c76189ce9af37055b7d75547b578779
+2019-665,116-hr-729,9,Luria of Virginia Amendment No. 26,436,4,0,2,0,6dcc453a1fb72ca6d89681093c2dcc6f9134e3437c7539fed5fbccd2ff96df20
+2019-666,116-hr-729,10,Johnson of Louisiana Amendment No. 29,436,1,3,2,0,894b8378c4548e32fe3df3e799486614c34336b8827be54cd002b07b5f5ccdfe
+2019-676,116-hr-3,1,Walden of Oregon Part B Amendment No. 1,436,1,3,2,0,2591b9580e0b5535163633da4f495c978af3f84cba05197e228123d7558d3c67
+2019-677,116-hr-3,5,O’Halleran of Arizona Part B Amendment No. 5,436,4,0,2,0,192861924685945811266df8a6bcfa6b2385832d449d4ead11ced490baf1ca03
+2019-678,116-hr-3,7,Gottheimer of New Jersey Part B Amendment No. 7,436,4,0,2,0,eafa1e782a5150f5ec79764bf9de5370a43b43de38c66d12566057f350752107
+2019-679,116-hr-3,10,Luria of Virginia Part B Amendment No. 10,436,2,2,2,0,f7307afedaf2f1bd73ef2646db832e28c59eb80299d2b9169e9d8a351d9e5474
+2019-680,116-hr-3,11,Cunningham of South Carolina Part B Amendment No. 11,436,2,2,2,0,44881fb238c9427976bc2f65271e4a8d2dda19b0e8708a0aeacb93746c272ecf
+2020-009,116-hr-535,2,Burgess of Texas Part B Amendment No. 2,436,0,4,2,0,fa33a638c7b3443c5be76c8a313440f2b97bff5348c4c77361745152bd78ca0e
+2020-010,116-hr-535,5,Balderson of Ohio Part B Amendment No. 6,436,0,4,2,0,a5e076f0a50025425128650cb2fa4751ef9866a823ffda390c6f7139a6c4bba8
+2020-011,116-hr-535,12,Pappas of New Hampshire Part B Amendment No. 13,436,4,0,2,0,11a90c9ef02b48c0b34cb962222b95bdbc1bdbb7e5eab0d59575d80bb2a6d881
+2020-019,116-hr-1230,3,Allen of Georgia Amendment No. 3,435,1,4,1,0,1f997fdf293997aba33eae44eadc88d9a0c54133a0e4bde25d970cdba4505c29
+2020-028,116-hr-3621,4,Clay of Missouri Part B Amendment No. 4,435,4,1,1,0,05224d2442ba1a0cbf3f4ae3ee99bf81cd78e9948a0ee98caa54823d2688ae5f
+2020-029,116-hr-3621,13,Brown of Maryland Part B Amendment No. 13,435,5,0,1,0,a035986f514eb2c92492a01396f287c6a3e7f92e94ee935ff8816b26b7962089
+2020-041,116-hr-2474,1,Stevens of Michigan Part B Amendment No. 1,435,3,1,2,0,67af55905e081da478fa43eef2aba2f181c4d148ac21c031b90c92aa433514b1
+2020-042,116-hr-2474,2,Foxx of North Carolina Part B Amendment No. 2,435,1,3,2,0,968d75c247971647394c33794bcdc8443514428ba610a9769e53f2dd5eea3c4f
+2020-043,116-hr-2474,4,David P. Roe of Tennessee Part B Amendment No. 4,435,1,3,2,0,215ea11b1fecce8752911bff5a194552224e6213fbb174bb7e7faa81b8badc64
+2020-044,116-hr-2474,5,Wild of Pennsylvania Part B Amendment No. 5,435,3,1,2,0,c0bae1fff9e0206501e130fff6fe9501dd3a179e428d3f01643c77150d951bf6
+2020-045,116-hr-2474,6,Allen of Georgia Part B Amendment No. 6,435,1,3,2,0,cf900f64029f2b9339243a6f22c023c5b3918e29b2c1c762db8a1c10e2ed9581
+2020-046,116-hr-2474,10,Meadows of North Carolina Part B Amendment No. 10,435,1,3,2,0,4c71dfce337874ec49afe1fb6f7fce7f9a9eaada8d6bfc523f6c9e4f63ffa63e
+2020-047,116-hr-2474,11,Jackson Lee of Texas Part B Amendment No. 11,435,4,0,2,0,97149da78e83f76f93bfdfeaa9c64e9f55e7cc6765e78894af6d2b68bcc9bd22
+2020-048,116-hr-2474,16,Rouda of California Part B Amendment No. 16,435,3,1,2,0,d35d052552f5a3cd5ad3d05f0b2fa0cbfcaec0c22a8a9d3db68e48820fe4fada
+2020-052,116-hr-5687,1,Shalala of Florida Part C Amendment No. 1,435,5,0,1,0,22dc2d93597309f9e43111204a0d0599df04fd912717a0c12102a582751266bf
+2020-060,116-hr-2546,1,DeGette of Colorado Amendment No. 1,435,4,1,1,0,5348b77d66102ef0bc5e7d7b9e7bf26648653b3d5857089a02c8dec8bcd74226
+2020-061,116-hr-2546,2,McClintock of California Amendment No. 2,435,1,4,1,0,5111aefe4d6407094a274e3ffaf19290d7c5773953fa7cdb490150b08395b4ef
+2020-062,116-hr-2546,3,McClintock of California Amendment No. 3,435,1,4,1,0,220c8c8d76e453a67380a01ed8ced8080825d917c84d5ff3dc77e96074583e32
+2020-063,116-hr-2546,5,Panetta of California Amendment No. 5,435,5,0,1,0,70312b002ca9726c48529135a8c7205717325b0d1a92f81396ab573eb16c8ea9
+2020-064,116-hr-2546,6,Westerman of Arkansas Amendment No. 6,435,1,4,1,0,cbb854167aa08d5c3d6f5571fa21227570545215b2f37451f8299ba609e7cbe5
+2020-065,116-hr-2546,7,Westerman of Arkansas Amendment No. 7,435,1,4,1,0,9f187d1f91d5dbf9c16cc1af5492272999b1282c82d0d0e0b0254eb2a21e4025
+2020-066,116-hr-2546,8,Cunningham of South Carolina Amendment No. 8,435,5,0,1,0,817a0f47e6f0d017f19d1aadf0d2a08edf05a24c52a0fc0712c0455f0b005e0b
+2020-067,116-hr-2546,9,Tipton of Colorado Amendment No. 9,435,1,4,1,0,e0a0fe151d66c99e4cb0bc4271b26254ee013d12ce59d863cd30ed40aeb86276
+2020-087,116-hr-1140,6,Cisneros of California Amendment No. 7,435,5,0,1,0,dd76af8e60c057546f268b65909a37a6591ea941b50a93f5eb9a9f818a7f52bc
+2020-088,116-hr-1140,8,Mucarsel-Powell of Florida Amendment No. 9,435,5,0,1,0,ecd0717d3a15b28a4482091ef4edf6c68426f1245f02d7c02248334e3a6e84d2
+2020-099,116-hr-6172,,,429,0,0,0,0,e3ec93ceecaeeafde3bf3c26b1439a3507e65d498460b69b24ea9817f9982712
+2020-132,116-hr-2,1,DeFazio of Oregon Part B Amendment En Bloc No. 1,430,0,0,0,0,ae6a6e98dee4981cbcb90bdaaceecce04434d32c40eee74f6d4634373f7eb02a
+2020-133,116-hr-2,3,Pallone of New Jersey Part D Amendment En Bloc No. 3,430,0,0,0,0,1a16bda7b4d1d7dd2719b8c7d660a3cdc7004e1dda1d6eac62c9992200bcde25
+2020-134,116-hr-2,6,Graves of Missouri Part G Amendment En Bloc No. 6,430,0,0,0,0,4a8408794874beeb96254310ea6018d4a9a75d1496c051ac7ff8f1172aad1ccf
+2020-135,116-hr-2,7,Foxx of North Carolina Part H Amendment No. 1,430,0,0,0,0,b59bfb2ed015cf863b9e229de7491267e398c0cf8f08e21a93beb71ee8f33e80
+2020-136,116-hr-2,9,Tlaib of Michigan Part H Amendment No. 3,430,0,0,0,0,71c578cd17628ef63a9771765bb6c60f283d8022a9434c704f4931647440f7c3
+2020-141,116-hr-6395,1,Escobar of Texas Amendment No. 3,429,0,0,0,0,5630a20d38eb43eb6c1114f0d6cfa9478def498586a935e8c6cb7b78322d0bd5
+2020-142,116-hr-6395,2,McAdams of Utah Amendment No. 4,429,0,0,0,0,785c7f1c786a37841c0fe2930b4dd54281f6c86610240f04b62f02382b13d69e
+2020-143,116-hr-6395,9,Smith of Washington Amendment En Bloc No. 1,429,0,0,0,0,c93d9e86d30dcd23b5427d67469fe0d948cffc9206533889169b921f94d290a4
+2020-144,116-hr-6395,3,Omar of Minnesota Amendment No. 5,430,0,0,0,0,ed471d150d859e411da0159f7fdb0108b7c379e3a8cd6d74086a35646491f2a9
+2020-145,116-hr-6395,4,Jayapal of Washington Amendment No. 6,430,0,0,0,0,a983e4c25d19a278681ef816f334cf86fb5bc468f7b9b2330d56361ddec58fa9
+2020-146,116-hr-6395,5,DeGette of Colorado Amendment No. 7,430,0,0,0,0,edaa6e28c6ed371c9c7e18737c77c67defb9383ae28e8e598013bc5fef99ad03
+2020-147,116-hr-6395,6,Neguse of Colorado Amendment No. 8,430,0,0,0,0,53fb2635a5e9fafbf13c0b2b9fdc371d0e59f13a671aa821c11a724697e3667f
+2020-148,116-hr-6395,7,Pocan of Wisconsin Amendment No. 9,430,0,0,0,0,83e8b8c45c7c84920369f9fd4004493641447e878bddc3e7af767eb0947d4abd
+2020-149,116-hr-6395,8,Dean of Pennsylvania Amendment No. 11,430,0,0,0,0,1728e5a75fd7866fb73f16552bed5c1acaf990ea2c82887ca3d73c054f74c15b
+2020-150,116-hr-6395,13,Takano of California Amendment No. 29,430,0,0,0,0,adf46c0596190cf53ae5c7232f26d0848206e28b249e39510e1f0eb621dca801
+2020-159,116-hr-7608,1,Allen of Georgia Amendment No. 1,430,0,0,0,0,6af521ba8c5c95a8aaef23bf0f1619920043cca67f4b83aad388ba16e1eea46c
+2020-160,116-hr-7608,3,Lowey of New York Amendment En Bloc No. 2,430,0,0,0,0,68c3b4f2134e059e7d80514da23437f39d48da217a360fec0fcd468f1aff1989
+2020-161,116-hr-7608,4,Lowey of New York Amendment En Bloc No. 3,430,0,0,0,0,2ed9f9d89e5fbfe774e5e209dec91ced3175d7994fe147bc2f9a855bae7ea4fe
+2020-162,116-hr-7608,5,Allen of Georgia Amendment No. 62,430,0,0,0,0,7676b21756edb9c1ab26f4bf756614de5a0e2f80f28ce9e74f16be22b04bd311
+2020-163,116-hr-7608,6,Tonko of New York Amendment No. 67,430,0,0,0,0,64c6e6f833e1d0dafbcd9d9625b92eb183a93eaec5790d99ebea1a6d2ac08f08
+2020-164,116-hr-7608,8,Smith of Missouri Amendment No. 102,430,0,0,0,0,6ad8a77f080e23704a501f89aebfef7a141ab8bceb4c608466997b2b5b56b7bf
+2020-173,116-hr-7617,4,Ocasio-Cortez of New York Part B Amendment No. 49,430,0,0,0,0,4cf3a1be9b33defc60de6f258a9aee34a58af1d10f688641d1cffd07330c93df
+2020-174,116-hr-7617,5,Blumenauer of Oregon Part B Amendment No. 87,430,0,0,0,0,cd346d303f50a11a5625f35c8a2d3a24c7457cb9f9c8b67941a28a14b424dc00
+2020-175,116-hr-7617,6,Underwood of Illinois Part B Amendment No. 148,430,0,0,0,0,e0aae8b3b63b8ac301cef011ac87d8176985f6873d01e00a8a9a4d3803fc960f
+2020-176,116-hr-7617,10,Allen of Georgia Part B Amendment No. 219,430,0,0,0,0,866811c3410985bebf8bc3220a0be4e5a07e646f84908e55716446b2a9a7428c
+2020-187,116-hr-2639,2,Allen of Georgia Part B Amendment No. 2,430,0,0,0,0,1b668f004fda59c2f685afd9cd4dcf39612f03f6d569cc1cbd9c10cd6bb3ce80
+2020-188,116-hr-2639,5,Moulton of Massachusetts Part B Amendment No. 9,430,0,0,0,0,13c950eb0640094baecbde8ec37d787bb88f2c5711c08cc06aa34a66f0e3a9ab
+2020-202,116-hr-4447,1,Stevens of Michigan Part B Amendment En Bloc. No. 1,430,0,0,0,0,6afbc651a5a932f124b90bf35ab0eda039afcbe4ca7026c9b7ff4e93e6bef14a
+2020-203,116-hr-4447,4,Haaland of New Mexico Part B Amendment No. 32,430,0,0,0,0,5faf1a0897fbd04298a77caa6df757f9c85660cdafc54362304ec78a8d32dc76
+2020-204,116-hr-4447,5,Levin of California Part B Amendment En Bloc No. 4,430,0,0,0,0,c60a82e332eef8e43be3b9b68704f89278ebd886244b5b420e72945cae107c91
+2020-225,116-hr-8294,3,Levin of Michigan Part B Amendment No. 9,429,0,0,0,0,a5d2fceda264ff9354bbdbfa56bdc678f71dd9263001c91874d2eb0f36a1c161
+2020-226,116-hr-8294,4,Smucker of Pennsylvania Part B Amendment No. 15,429,0,0,0,0,3b870a0bb230a6f590582634b18946b625b640a3446d7349a87a0ee6e7e7a72d
+2021-028,117-hr-447,1,Levin of Michigan Part B Amendment En Bloc No. 1,431,0,0,0,0,efb541c47945f9e06df11e5da1bf4f5524fcf818a51b10b8d7ce3ed30bd0aa23
+2021-029,117-hr-447,4,Hill of Arkansas Part B Amendment No. 10,431,0,0,0,0,6ae800f48621dc9b4995e097f991ed65000d781413d893c2a0dbfae2613f82ce
+2021-030,117-hr-447,5,Stefanik of New York Part B Amendment No. 22,431,0,0,0,0,987b2d3056e19641a9870aba23f0faeaa81fa57fed4259caf26caf2be79529a1
+2021-041,117-hr-803,1,Neguse of Colorado Part B Amendment En Bloc No. 1,431,0,0,0,0,79666c1f048e98d007808434af70d5e89266c774ab9852e1bcdca97425be7dd1
+2021-042,117-hr-803,2,Curtis of Utah Part B Amendment No. 3,431,0,0,0,0,c7949863a268a7c8af215699f28f83ce46ce72ad7869ed3e59a935ffd5530089
+2021-043,117-hr-803,3,Neguse of Colorado Part B Amendment En Bloc No. 2,431,0,0,0,0,38c1ad5df421242682180c03f0d9beac8aae8be0288e5d767057e2daa72ab9cd
+2021-052,117-hr-1,1,Lofgren of California Part B Amendment En Bloc No. 1,431,0,0,0,0,649099e96fb15e9e71084f36399a4c49d3e125fc1e444957d962db28c46f9ba6
+2021-053,117-hr-1,3,Bush of Missouri Part B Amendment No. 14,431,0,0,0,0,2240d1fb30120133718e44e94550b2fb3a4d21f4346773e0ebf7f45da5c5acf7
+2021-054,117-hr-1,4,Rodney Davis of Illinois Part B Amendment No. 19,431,0,0,0,0,58181af9f78627bc4a254463d5c2da3d2dee6abe4774229327a9dc3ce9de310f
+2021-055,117-hr-1,5,Lofgren of California Part B Amendment En Bloc No. 3,431,0,0,0,0,12a967c20540278778d6455da0a1de0ce735fd2b3442fbe4716291d1f29e81a7
+2021-057,117-hr-1,7,Pressley of Massachusetts Part B Amendment No. 37,431,0,0,0,0,4cde2d041a94545fa1e8e76077e125db74c53057cbb1a0d584c9ca61809ea28b
+2021-058,117-hr-1,8,Lofgren of California Part B Amendment En Bloc No. 4,431,0,0,0,0,ff36137bb55ba67e213770875aebea5699925100c67bcd0f570054c341233b6a
+2021-067,117-hr-842,1,Scott of Virginia Part B Amendment En Bloc No. 1,431,0,0,0,0,b262372e0d2a819c68e4c83eedf7db035a5fb03b1bc8e36b21c7d8fea38ae476
+2021-068,117-hr-842,2,Scott of Virginia Part B Amendment En Bloc No. 2,431,0,0,0,0,cc5f5c5613c08f645c033dd55742e940ab033c0888bb5e527bfb9162a5fb3534
+2021-073,117-hr-1446,1,Nadler of New York Part D Amendment En Bloc No. 1,430,0,0,0,0,61c8a404e1138559eae0ddbc5ecab186a00be16571ce173d12959c759d03aadd
+2021-083,117-hr-1620,1,Nadler of New York Part B Amendment En Bloc No. 1,429,0,0,0,0,fdf3130b5e1ee3031b72c48d01024032e9a1c00abea89aa4b8550e9eeabf8915
+2021-084,117-hr-1620,3,Wagner of Missouri Part B Amendment No. 40,429,0,0,0,0,469c666b0a27ef885b18fe14acc5e5dc0319c8f595a69d87e462e949ae9d965a
+2021-085,117-hr-1620,2,Stefanik of New York Part B Amendment No. 36,429,0,0,0,0,5ab2bb8646c644ded66502fae26ed8bc8aab20bd45d571657c0f85deaf3e3b99
+2021-106,117-hr-7,1,Scott of Virginia Part B Amendment En Bloc No. 1,429,0,0,0,0,2f2f57e0c6207a975e4607e539ee2ede4b25c48c22995a85fef5871cb7e2c36d
+2021-107,117-hr-7,2,Miller-Meeks of Iowa Part B Amendment No. 4,429,0,0,0,0,e0bf9321082eeafd73c66100ad8cb3bbea90dd5c74d60895c8e706f02369ee2f
+2021-117,117-hr-1195,2,Keller of Pennsylvania Part C Amendment No. 5,429,0,0,0,0,2df5d8ec3ec793b31541690dea2c800d37f1b634ca84918a8973ffe7fb0ba247
+2021-138,117-hr-2547,1,Waters of California Part B Amendment En Bloc No. 1,430,0,0,0,0,0ae79cb411559a65556f027c0056a22cc5399c18778aa25f8fe11121ad544902
+2021-139,117-hr-2547,2,Waters of California Part B Amendment En Bloc No. 2,430,0,0,0,0,d361f9a35c0acff86c0ff479ab94e538e20a6cb5bdb1765669c3538dc86b2769
+2021-140,117-hr-2547,3,Wagner of Missouri Part B Amendment No. 9,430,0,0,0,0,42cdf6c4d86a9d7ef11ec791da89d3d081635cf2a8e57edb1bd580ddfb7e782c
+2021-164,117-hr-1187,1,Burgess of Texas Amendment No. 1,430,0,0,0,0,967d68034e72c0c206c2f5ee28303e76603f47d7f263af36b809cd9fa8054458
+2021-165,117-hr-1187,2,Waters of California Amendment En Bloc No. 1,430,0,0,0,0,480c0e81eea1b466185f2cc6e0229b7b65a58715bba79fa2a6c3c0c565d704f2
+2021-166,117-hr-1187,3,Hill of Arkansas Amendment No. 4,430,0,0,0,0,2e0952f8afd0c83cf2e1a969133a5041a44458897f43bfb731f62f1387400b0d
+2021-167,117-hr-1187,4,Schrier of Washington Amendment No. 8,430,0,0,0,0,297655e214180a9a3495a7f5f2218c022c49ff43127af50a658612fa4f2647c6
+2021-178,117-hr-2062,1,Scott of Virginia Part B Amendment En Bloc No. 1,430,0,0,0,0,e8e2c1b8b5039374174f57d7580da1b4568f379b8c07df42e902214bd24f2800
+2021-179,117-hr-2062,2,Scott of Virginia Part B Amendment En Bloc No. 2,430,0,0,0,0,16e398c6a6abe3013cdf6e8a5a065c62bd4c3b599f85ba74f013422d807ed9e6
+2021-193,117-hr-2662,1,Carolyn B. Maloney of New York Part A Amendment En Bloc No. 1,430,0,0,0,0,d30612cbc01e9e53e8d152be7578c40ab87037d0febd89b7765461bfc7e48999
+2021-194,117-hr-2662,2,Comer of Kentucky Part A Amendment No. 4,430,0,0,0,0,d917054aed43ca6d99966978a14dba0783cfd172a26436c18b4905a100ab5d7a
+2021-201,117-hr-3684,1,Lamb of Pennsylvania Amendment En Bloc No. 1,430,0,0,0,0,1de19cb8fdac91df7c1a60f2fd3649c276f121a2655b15bf965d62a33d5fcb32
+2021-202,117-hr-3684,3,DeFazio of Oregon Amendment En Bloc No. 3,430,0,0,0,0,440479c1ec52cd7e332ff8a631d7df2b1cf60fbfda59b68683e9721cfebc74eb
+2021-203,117-hr-3684,4,DeFazio of Oregon Amendment En Bloc No. 4,430,0,0,0,0,33eedb9b37073e096cf65182c2853324ecb5b35620a5244a5e7b960c23b065d3
+2021-204,117-hr-3684,6,Van Duyne of Texas Amendment No. 108,430,0,0,0,0,72b8766d70cd644c49a4075c00b12e70071a9cde301a029df8b4ee17f1f8cccf
+2021-205,117-hr-3684,7,Davids of Kansas Amendment En Bloc. No. 5,430,0,0,0,0,1446f837ec1be03ea18d1c3b010c7a2d43c5b8bf592bf77c3b8c37e4a8b86f8b
+2021-206,117-hr-3684,8,Lee of Nevada Amendment No. 132,430,0,0,0,0,53f5b647fba84241cff086f4cf04c6bad9ef4e7a75dff49cc9b85bfcc0d92578
+2021-215,117-hr-2467,1,Tonko of New York Part B Amendment En Bloc,430,0,0,0,0,d3825fa7b01fb1e190d7e7a1e2a1b5afbaff40f615b59963c7799dffd16d5d7f
+2021-226,117-hr-4502,1,DeLauro of Connecticut Part B Amendment En Bloc No. 1,430,0,0,0,0,a2d31b98fca2adc93d0ab02de944ac03dc7b468885e1a9d0bd402a5b97e95d8f
+2021-227,117-hr-4502,2,DeLauro of Connecticut Part B Amendment En Bloc No. 2,430,0,0,0,0,7779d241cc3221efbf38563296c0dfb123407deb1298dda1a3666174b1ac0fca
+2021-228,117-hr-4502,4,DeLauro of Connecticut Part B Amendment En Bloc No. 4,430,0,0,0,0,213085344e8158a590d68674909f09fc46500db966446a83127a9c7a899e747f
+2021-229,117-hr-4502,5,Lesko of Arizona Part B Amendment No. 29,430,0,0,0,0,80a9c4649a782b28a54ed59777cfca883fd1ee551cfdf11ddbc163267aa45fad
+2021-230,117-hr-4502,6,Ocasio-Cortez of New York Part B Amendment No. 36,430,0,0,0,0,534adda07c5f1cdf09f0689751159f795eec88302cbdcb17d5290e8ad41ca9b6
+2021-236,117-hr-4346,1,Ryan of Ohio Part B Amendment En Bloc No. 1,430,0,0,0,0,6432fb0a74efc7e12ed5f86ef6611d638d959eb3d6413601c0ef0ac4dc1882fc
+2021-237,117-hr-4346,3,Ryan of Ohio Part B Amendment En Bloc No. 3,430,0,0,0,0,94b5fb6ecbc8864e9feb34fce623da9a308994372e3492542589a0657e6bf792
+2021-240,117-hr-4373,2,Lee of California Part D Amendment En Bloc No. 2,430,0,0,0,0,fddcf9ddc2ab8800d1409677116cee04b1e8064ca646627de65a4def9a64cde6
+2021-241,117-hr-4373,3,Lee of California Part D Amendment En Bloc No. 3,430,0,0,0,0,3156077c05598980dc28903c041161299a3cc70ef88281616aef30be36517d9b
+2021-244,117-hr-4502,7,"DeLauro of Connecticut Part B Amendment En Bloc No. 5, as Modified",430,0,0,0,0,9b83eda8d6f1b4fceebdeaa65742cfae7c7803350e84e8c87223d76c153060d1
+2021-245,117-hr-4502,8,DeLauro of Connecticut Part B Amendment En Bloc No. 6,430,0,0,0,0,9ea502e4dd90550689f0afbde740d7c2ceebaf16b10d1352d0a85ca7c1510138
+2021-269,117-hr-4350,2,Dean of Pennsylvania Part C Amendment No. 5,431,0,0,0,0,e831bf92ffba3cce018c15106bb7d85babd8ab5101c2f5b002db1ca5f9184663
+2021-270,117-hr-4350,3,Plaskett of Virgin Islands Part C Amendment No. 6,431,0,0,0,0,3dda9bec0f323b00189773eb7ced16c3eba6308c3059e47d0bbf354026ef9f24
+2021-271,117-hr-4350,6,Tlaib of Michigan Part C Amendment No. 11,431,0,0,0,0,3e413e7f7234b103691398f0111b990aa991ba968a10ade08c2517dae0e482d1
+2021-272,117-hr-4350,7,Slotkin of Michigan Part C Amendment No. 15,431,0,0,0,0,610cdede9f6f13de3f3bffa5cef158f2987456feb0aa3ae6b22ac479b06a1685
+2021-273,117-hr-4350,8,DeGette of Colorado Part C Amendment No. 16,431,0,0,0,0,02343f3bbfc99859634ec37c2c507c62ac6d66dcbf8ec54f7ac076dafb9c1341
+2021-274,117-hr-4350,9,Neguse of Colorado Part C Amendment No. 17,431,0,0,0,0,ec7d7a82872ef809d8ed53e79ed40aaeb9b2496013987b0315159e49ba24a481
+2021-276,117-hr-4350,15,Bowman of New York Part C Amendment No. 25,431,0,0,0,0,b4d1f8bbd344ccd4c6f1fd452afdfa911121df4f1a74a1e71e67446940f3b2a0
+2021-277,117-hr-4350,16,Mfume of Maryland Part C Amendment No. 26,431,0,0,0,0,9e0d9b9e3f0f228d4bc3ec325f58d4264d621734b0e927ebae397a688e6538a5
+2021-278,117-hr-4350,17,Khanna of California Part C Amendment No. 28,431,0,0,0,0,a4b0b74511b0889b8e91d04e7d0b8a9bc51754100807d7eaca0264e2106ad5e4
+2021-279,117-hr-4350,18,Meeks of New York Part C Amendment No. 30,431,0,0,0,0,e06dbb7ae1beaad59967125c3bad66cd77ee2bfb6e945cde9352286c8afef472
+2021-280,117-hr-4350,19,Carolyn Maloney of New York Part C Amendment No. 35,431,0,0,0,0,0ca3f1d668f7bb4167437cc8128a23dde3e64acb24962a7d7b9410914f1e3724
+2021-281,117-hr-4350,20,Johnson of Georgia Part C Amendment No. 36,431,0,0,0,0,acbcd54da8544eccfb26e947de809979acaf29d8f930bc6a9fdb2e4aa421228a
+2021-282,117-hr-4350,21,Garamendi of California Part C Amendment No. 38,431,0,0,0,0,e0940b697f37618a5746f3305726f1d988c34e0522acbc120f9f1ec7d961bb7b
+2021-283,117-hr-4350,22,Schrader of Oregon Part C Amendment No. 39,431,0,0,0,0,53730f473e36122aaef3cbb01adef8ab95535dfd6fc65fede08458238cbafcf6
+2021-284,117-hr-4350,23,Ocasio-Cortez of New York Part C Amendment No. 40,431,0,0,0,0,9fa4d57e6b10d2f79aac7ca67d6b417b5d18e2ff9d96798c210c073ff4596456
+2021-285,117-hr-4350,24,Jacobs of California Part C Amendment No. 41,431,0,0,0,0,fe13b4ae9e617d31a1dcbbf85c32523ef620d7e39748e8742720c7017956d40d
+2021-286,117-hr-4350,25,Langevin of Rhode Island Part C Amendment No. 42,431,0,0,0,0,d9600d3636c15975e6bd465dc993aeb332042d3fe1a8fedbb163c8d01368343a
+2021-287,117-hr-4350,26,Bowman of New York Part C Amendment No. 105,431,0,0,0,0,2f974d71eba44296cba6612084a177dfc6749bdd644652165cf26533d23195b4
+2021-288,117-hr-4350,27,"Smith of Washington Part C Amendment En Bloc No. 2, as Modified",431,0,0,0,0,456968474b5cf689351fe2935a92fe8befac8e0f9411a88496275f30fbebf461
+2021-289,117-hr-4350,28,Smith of Washington Part C Amendment En Bloc No. 3,431,0,0,0,0,6ea6128844037bc24a460093e039ee51f2b3234377252c7eec67e55e6d58a05d
+2021-290,117-hr-4350,29,Smith of Washington Part C Amendment En Bloc No. 4,431,0,0,0,0,7b2c68e72cba111c3abbd5f834d5e28f10ca888d5ad05776ffdc2cda73aaa252
+2021-291,117-hr-4350,30,Leger Fernandez of New Mexico Part C Amendment No. 241,431,0,0,0,0,7a53d88f1f157d9ff84f889bb6384d0d799e52892512d685123c51b1fe71002f
+2021-292,117-hr-4350,31,Torres of California Part C Amendment No. 435,431,0,0,0,0,9562470b375587efe645077bd39f242bdaee250095b7a6f79cc3d50f074361ac
+2021-334,117-hr-2119,1,Scott of Virginia Part B Amendment En Bloc No. 1,431,0,0,0,0,3b49daf675f2de14e2370f3f01af5ddadaed2c3e94bf48cf6013aa1ac2b91dda
+2021-335,117-hr-2119,2,Scott of Virginia Part B Amendment En Bloc No. 2,431,0,0,0,0,128551f97df2ba52a85763ac2fd2869a28984aa1e1354a0809eb5374ee4b72e3
+2021-356,117-hr-3992,1,Pappas of New Hampshire Part E Amendment No. 1,431,0,0,0,0,3308f2eeaae33ae5d98d0edad7afcfe6401e6b05b37a459807af8146934c784f
+2021-357,117-hr-3992,2,Keller of Pennsylvania Part E Amendment No. 2,431,0,0,0,0,7f0690b6cb63056c3210faff8512725279c5b013b97ac502907e82efb94edb19
+2021-436,117-hr-5314,1,Carolyn B. Maloney of New York Part B Amendment En Bloc No. 1,433,0,0,0,0,9a5b540f72324a723f598990ca8a52a562ed1fb95a2b64bae483ffbc29a9825c
+2021-437,117-hr-5314,2,Carolyn B. Maloney of New York Part B Amendment En Bloc No. 2,433,0,0,0,0,fbc51b6030a3f0037d9e33fc1db13033957a360d0c7fb4bcaf4689dcce28f092
+2021-438,117-hr-5314,3,Ocasio-Cortez of New York Part B Amendment No. 25,433,0,0,0,0,261921ee123b1a8bdc67c76a64e2bad13fd5038126aca28ea0b69d7ca2c8e52b
+2022-004,117-hr-1836,2,Moore of Alabama Part A Amendment No. 2,432,0,0,0,0,0626b772e8b92ba11253bb089e62ed43a9ee1328b586713e73b1e6f422a7d464
+2022-012,117-hr-4673,2,Escobar of Texas Part B Amendment No. 3,433,0,0,0,0,694cbfae0ef319f3e5787cae0bbf93c3e57cea5d39249c3e7193e779c5d0b480
+2022-018,117-hr-4521,1,Johnson of Texas Part D Amendment En Bloc No. 1,433,0,0,0,0,b3e4d2c1d0e2221ebe41c3c6c9a89b8cf72a34868bb6889748da2532a34ebd90
+2022-019,117-hr-4521,2,Bonamici of Oregon Part D Amendment En Bloc No. 2,433,0,0,0,0,8d5ce1a5a8bbad480665fc66e8ce5f69a5fed4c86ac717d9c612e8bd737ab71a
+2022-020,117-hr-4521,3,Lofgren of California Part D Amendment En Bloc No. 3,433,0,0,0,0,b1226cc06c6d2b39a94d6f5e8a7207b7169ee8221f88cff4b8dd8257466c4ec7
+2022-021,117-hr-4521,4,Jayapal of Washington Part D Amendment No. 22,433,0,0,0,0,60f61c34eaef4b9499de9f84919402c6bc7c7309a0cfb26430859868b46f7238
+2022-022,117-hr-4521,5,Castro of Texas Part D Amendment No. 43,433,0,0,0,0,98f98f27f102c21191dfaea8981c1bf77368071beced0c743c6fab6cc5109d4a
+2022-023,117-hr-4521,6,Crenshaw of Texas Part D Amendment No. 56,433,0,0,0,0,17f6ea27e7cf1873decb161c73cc1f0ce2cf81f09f92540d1b100c961b409b40
+2022-024,117-hr-4521,7,Garamendi of California Part D Amendment No. 89,433,0,0,0,0,4f889b340476e8a81ec5d947f98af9ad0ae72006ad5ceb3b19d467ec0ed5b82d
+2022-025,117-hr-4521,8,Jayapal of Washington Part D Amendment No. 124,433,0,0,0,0,cdf5d5eb4288f25f3e64b2eefcd2cf31715b2523645d575e8de4943b09f1cf13
+2022-026,117-hr-4521,9,Bice of Oklahoma Part D Amendment No. 131,433,0,0,0,0,f8f9db2a92fe859bb6d03e19af8ef31dac1a02e8216bbabcb9ba0c590421b0c9
+2022-027,117-hr-4521,10,Perry of Pennsylvania Part D Amendment No. 184,433,0,0,0,0,31084445b1ec7e8f22536dc06d0ffbb1f48b2d98bf6e1cb43d2c0a011b9abbab
+2022-028,117-hr-4521,11,Steel of California Part D Amendment No. 239,433,0,0,0,0,383b0ebc77404469dee63ec7ea86f8d9005d27b2616dbdebc69ef5ca5fde9309
+2022-029,117-hr-4521,12,Levin of Michigan Part D Amendment No. 260,433,0,0,0,0,dd8d8dc325cae971185d2b442aede565046dd9e05f7ca667071604ac06f9e408
+2022-032,117-hr-4445,1,Buck of Colorado Part B Amendment No. 1,433,0,0,0,0,0cf02aa82e74428b903d2776165c8acf03bcf2f74b25b6ef7f27812af64b1c8d
+2022-042,117-hr-3485,1,Cicilline of Rhode Island Part A Amendment En Bloc,433,0,0,0,0,7ea2e2df68349caa647d6e94202cc1c23086035db155be13db5543897aae7342
+2022-052,117-hr-3967,1,Takano of California Part B Amendment En Bloc,432,0,0,0,0,daa2471231015052bfbe1ad0be4f5e551fdac8b5bfe8dd3da19be804cedfdaaa
+2022-053,117-hr-3967,2,Miller-Meeks of Iowa Part B Amendment No. 5,432,0,0,0,0,bb73306f7edcac6256077ef22e126ce1560333fdd0ae50476eb9cfbc686c7908
+2022-054,117-hr-3967,3,Brownley of California Part B Amendment No. 6,432,0,0,0,0,e4c0aaeeeaf89c2153a8099b3f97c83763569337022425cb4c832b707931d91e
+2022-055,117-hr-3967,5,Ruiz of California Part B Amendment No. 22,432,0,0,0,0,3a7ad69c346f3ac622d4fdc0b9dec75ec4e4399999277473383f261af389fce5
+2022-056,117-hr-3967,6,Ryan of Ohio Part B Amendment No. 23,432,0,0,0,0,b84c75f3b171f3e8dc9879ad35fdfbac69e872f4e7f5232518080a0e6d1a0555
+2022-079,117-hr-963,1,Fitzgerald of Wisconsin Amendment No. 1,432,0,0,0,0,161483d121814fd84ac5e600677d5c5b84537a23ee410d5222584ce17ba07eaf
+2022-103,117-hr-3617,1,Gottheimer of New Jersey Part B Amendment No. 1,429,0,0,0,0,6181cdde3835e704c5ea79b5f835aa4384ae0a6dd5bc6ea091eb6a21718cc59a
+2022-104,117-hr-3617,2,Lamb of Pennsylvania Part B Amendment No. 2,429,0,0,0,0,ebe3393a5dd19450549d99966f0bfbd9e9ef320179ba09abb142aa70406ac6d8
+2022-105,117-hr-3617,3,Raskin of Maryland Part B Amendment No. 3,429,0,0,0,0,3a0d00935dbfffe33d48ec083fe9900d91617d31ecf788a5a9f657f93733eda0
+2022-146,117-hr-2499,1,Scott of Virgnia Part D Amendment En Bloc,428,0,0,0,0,f017c88ae684b55e18991efc04f3ab95e7f0e808027da337cdfb0efcc48d951e
+2022-147,117-hr-2499,2,Joyce of Ohio Part D Amendment No. 3,428,0,0,0,0,40742dd562711e81bb8e200ee39122afb4443c7d73e577198e991f615d8ce178
+2022-148,117-hr-2499,3,Keller of Pennsylvania Part D Amendment No. 4,428,0,0,0,0,1296cfeaa2892c79dd9d1d8f48eb17cab25835685f009e4b305e264ad24c31e1
+2022-168,117-hr-903,1,Thompson of Mississippi Part B Amendment En Bloc,428,0,0,0,0,a3a579bb7549fe4266f5b4cce9b9988ce78d0f832148607c8d91daca2fee8e90
+2022-169,117-hr-903,2,Cammack of Florida Part B Amendment No. 3,428,0,0,0,0,8e4394334bdf2087dbc7248911cee03e008c68d583b041f98e1eb3a9c66e1ca3
+2022-170,117-hr-903,3,Guest of Mississippi Part B Amendment No. 5,428,0,0,0,0,6d22ef71780d1c00fb17eff4cb58b5d942fb97e6750d99b3a0916ab4f0368015
+2022-178,117-hr-5129,1,Bonamici of Oregon Part F Amendment En Bloc No. 1,428,0,0,0,0,e11e4bae277946abe012b53ffb34720d811a43b536b7efea74642ce4e6f71edb
+2022-179,117-hr-5129,2,Bonamici of Oregon Part F Amendment En Bloc No. 2,428,0,0,0,0,abce4f0b056c981b979a778f75ffd1612e6de5b4b70919f56e6f2509b2854253
+2022-180,117-hr-5129,3,Gottheimer of New Jersey Part F Amendment No. 4,428,0,0,0,0,68e786ad43ab7e8b6b03069d6c67eb92bad79d949caa05cb7d0d791d1ec4af89
+2022-188,117-hr-7309,1,Scott of Virginia Part C Amendment En Bloc No. 1,428,0,0,0,0,5a4a3ac353cbcb88fa9cd3a5edbb38d68af8168091059c15e3802ca144f117e7
+2022-189,117-hr-7309,2,Scott of Virginia Part C Amendment En Bloc No. 2,428,0,0,0,0,9b0a5aa6befbb331a3c5cc836b494fe120a7907c0d85b48224015068d9136fe8
+2022-190,117-hr-7309,3,Scott of Virginia Part C Amendment En Bloc No. 3,428,0,0,0,0,91789c5187239848b3102601403c4de3b92ecbab724e571fadef5b07d52d4ef3
+2022-191,117-hr-7309,4,Miller-Meeks of Iowa Part C Amendment No. 28,428,0,0,0,0,c7951a700c286d7e26f9ee18016fc98e19e993c8da6e52519fe411ebdc0dd6e5
+2022-229,117-hr-7688,1,Demings of Florida Part C Amendment No. 1,428,0,0,0,0,67cc2817259914f9f598b5352d7cfd8930396847bd9494c70349725d21f98dcd
+2022-230,117-hr-7688,2,Pappas of New Hampshire Part C Amendment No. 2,428,0,0,0,0,b439447801228837bfc578d83a79b51e6c38b952fc8c00b98561f89fcaf22915
+2022-262,117-hr-2773,1,Dingell of Michigan Part D Amendment En Bloc No. 1,427,0,0,0,0,9b3f0a34d0dbc6db05d720f29068376b1f96d9b319348a378a77899144a92f44
+2022-263,117-hr-2773,2,Dingell of Michigan Part D Amendment En Bloc No. 2,427,0,0,0,0,78a26de055950af4a3ac90131732dbe374c51f801eded5895143bf8d814cec5d
+2022-264,117-hr-2773,3,Kildee of Michigan Part D Amendment No. 4,427,0,0,0,0,d16e12da4786c8f78e96893d50df5b11dfdc60046573c89b2b5b8aa30b1f7b29
+2022-265,117-hr-2773,4,Butterfield of North Carolina Part D Amendment No. 5,427,0,0,0,0,6cffa28e917f021357a8e299efb9592a8d35a71f213d21d385e2d253711619fc
+2022-270,117-hr-2543,1,Green of Texas Part B Amendment En Bloc No. 1,428,0,0,0,0,5293857e2aa965051e65eb32d87e97257d458756e28478a350e8a79e4eaa7355
+2022-271,117-hr-2543,2,Green of Texas Part B Amendment En Bloc No. 2,428,0,0,0,0,3c908c063c95f59e55453991034016ac8402eb0d13cd7541747321abd27d4da7
+2022-272,117-hr-2543,3,Vicente Gonzalez of Texas Part B Amendment No. 10,428,0,0,0,0,43988ef044a6f132eb6221941f35ba7b3e55763e34d34907bef89674127f93bf
+2022-273,117-hr-2543,4,Payne of New Jersey Part B Amendment No. 19,428,0,0,0,0,fa85e47c51e92944b32ee01bec3511613d24c13a7bd799ff8b24fed58707f0d1
+2022-281,117-hr-7666,1,Pallone of New Jersey Part E Amendment En Bloc No. 1,429,0,0,0,0,606e778b89505be00058cb774320d327c3a7cd81beaeb768ce51e3d8750fe0c9
+2022-282,117-hr-7666,2,Pallone of New Jersey Part E Amendment En Bloc No. 2,429,0,0,0,0,784322f2acd6ae81b5f6ee93a3108645f1ec83c281169df906c6f844ea5acafa
+2022-283,117-hr-7666,3,Demings of Florida Part E Amendment No. 4,429,0,0,0,0,0918923d2a7e21ed5b98db2c53809afb96e4196de051f1229aa5b9fe46ec33c2
+2022-284,117-hr-7666,4,Rodgers of Washington Part E Amendment No. 6,429,0,0,0,0,c0c30c5cbd00ed6bc94a23f91e9c5a1babb75c01edc2b0dce15ea86a40ded790
+2022-285,117-hr-7666,5,Griffith of Virginia Part E Amendment No. 8,429,0,0,0,0,cf7b861961fae39de925f11cac4b9767964097536b5105770bd5c9fe1c1fc812
+2022-287,117-hr-5585,1,Eshoo of California Part C Amendment No. 1,429,0,0,0,0,b0291a246e4b4c6717708cad0815b7cbe98b899a27e68d24736d651b2af8755a
+2022-293,117-hr-4176,1,Jackson Lee of Texas Part B Amendment No. 1,429,0,0,0,0,c84f8a7a559ac1f3f98cac376977953d2852fc44021d7995b26aeb77e0d09c81
+2022-294,117-hr-4176,2,Carolyn B. Maloney of New York Part B Amendment No. 2,429,0,0,0,0,54f892213079560e0fb4374dbb1aee3ba89204aa3961ccb57bf229c1e0e587ca
+2022-310,117-hr-7900,1,Schiff of California Part A Amendment No. 1,430,0,0,0,0,ee387055ae268d09d37644d8f02b9f130f523591edc8a55840668cb794fd75f1
+2022-311,117-hr-7900,2,Jones of New York Part A Amendment No. 2,430,0,0,0,0,8f6d375f6785c915de13010374e41d7191b4e573bba6f8e6229037b58a77d511
+2022-312,117-hr-7900,3,Schakowsky of Illinois Part A Amendment No. 3,430,0,0,0,0,2b148c7eee11ef54ca773dbab419cb0d1f8fb05023eaa9587de728846df2a14a
+2022-313,117-hr-7900,4,Kim of New Jersey Part A Amendment No. 4,430,0,0,0,0,14cb71992571affe15d57ecb089d8f549d3561dcd73c940681f64ccf15ad981e
+2022-314,117-hr-7900,6,Escobar of Texas Part A Amendment No. 8,430,0,0,0,0,3c706f35cfaade5915b38653478313b2068e950582b36b0ebf285f585745ca34
+2022-315,117-hr-7900,7,Khanna of California Part A Amendment No. 12,430,0,0,0,0,35dcc902147ac65e3f3fb0907b4d9de2b1ad4d353168b425274560d4717a292d
+2022-316,117-hr-7900,8,Lee of California Part A Amendment No. 13,430,0,0,0,0,bcc37d4ce7ba3d353e751871c0980056e0153a0718555e15d8bd51661d3e8e0b
+2022-317,117-hr-7900,9,Lee of California Part A Amendment No. 14,430,0,0,0,0,922cd73e6181e762f15e276d1598d08b048bdb356ca551c13c5adcb9928ff4f2
+2022-318,117-hr-7900,10,Jayapal of Washington Part A Amendment No. 15,430,0,0,0,0,5f250667af2af207e1eff16259083703a698ac43f44bbf502ec9ff4d14b21861
+2022-319,117-hr-7900,11,Smith of Washington Part A Amendment No. 16,430,0,0,0,0,aa6563baa063b883caa968189b37774a9f7c1f3c03bc848ec3af3a876daa168d
+2022-320,117-hr-7900,12,Foster of Illinois Part A Amendment No. 18,430,0,0,0,0,9b2676d46c40e756f23f79e6d9ba14a6b5920ff518da196f31ecc83af8223b92
+2022-321,117-hr-7900,13,Garamendi of California Part A Amendment No. 19,430,0,0,0,0,88f379d57e1efa4e3e57eb53c6effd0d9fd1f22da491ab9f6bdc17dffed6b7a7
+2022-322,117-hr-7900,14,Tlaib of Michigan Part A Amendment No. 20,430,0,0,0,0,cd2b83f8bd2e2a1df9b2b8da63153769912c7371ca2fcc6b59c7ea1f37f768d6
+2022-323,117-hr-7900,15,Norton of District of Columbia Part A Amendment No. 25,430,0,0,0,0,6b827b98360f55413cf6cc096e5e71f1e23db631fa907924922646caf55f4da6
+2022-324,117-hr-7900,16,Sanchez of California Part A Amendment No. 29,430,0,0,0,0,1a03f77c5d81985198559e9da11cf00a050b13f50856e49dac83810df2a380f3
+2022-325,117-hr-7900,17,Schneider of Illinois Part A Amendment No. 31,430,0,0,0,0,c0de8ea6c1af44cfb228f9ddcd912dc4f40afd63d500ba65e28f887979145963
+2022-326,117-hr-7900,18,Rice of New York Part A Amendment No. 32,430,0,0,0,0,e634cd7b9f392cb77771b0d588fc6e5c7a602314a2a537ba0ca801a281e65406
+2022-327,117-hr-7900,19,Aguilar of California Part A Amendment No. 33,430,0,0,0,0,43318c69bbe7a8c3975751f2876353191a0e8d8d69054640faeac968a4ae74b6
+2022-328,117-hr-7900,20,Torres of Califorina Part A Amendment No. 48,430,0,0,0,0,cc445260967c455e1ce9c183b2ee78cb2b9e6292d8ede3ab0949b4b2f1290957
+2022-329,117-hr-7900,21,Speier of California Part A Amendment No. 49,430,0,0,0,0,9767d3adbe39ebcf6e1e2c676b6f369ef7b01f855a4ddb52e27f227a0e3962db
+2022-330,117-hr-7900,22,Levin of Michigan Part A Amendment No. 79,430,0,0,0,0,f1ee79bf4bf6f281aaed76520f634b07efca71fd9346dca3e341a50e09dbd799
+2022-331,117-hr-7900,23,Speier of California Part A Amendment No. 81,430,0,0,0,0,1c96c8ffe949cb07b73021d34d0e3136263596f3e4edccc17045a24fee90d82c
+2022-332,117-hr-7900,24,"Smith of Washington Part A Amendment En Bloc No. 2, as Modified",430,0,0,0,0,d460d34c00815b59e990909096c473135c0bfdc77cebbbdcb72a257366fe1575
+2022-333,117-hr-7900,25,Smith of Washington Part A Amendment En Bloc No. 3,430,0,0,0,0,5092f792c3f223f0d25885b076a01d61806c548823bca7436872c073c2a86a6e
+2022-334,117-hr-7900,26,Smith of Washington Part A Amendment En Bloc No. 4,430,0,0,0,0,f97c15f0fca99518e2e65088f64b72a6b529bc3d4e6b6e95c6139c4993e14035
+2022-335,117-hr-7900,27,Bowman of New York Part A Amendment No. 384,430,0,0,0,0,0c38f399b7647bf817ecc6b27158bfc1ada12a4d885c287f3d14700919983878
+2022-336,117-hr-7900,28,Keating of Massachusetts Part A Amendment No. 391,430,0,0,0,0,cf68df708d780c52f1d4c56ffbaa8751f3885cab54eccd951ee9d2808700e93e
+2022-337,117-hr-7900,29,Jayapal of Washington Part A Amendment No. 392,430,0,0,0,0,c769bcb6b5127bc32d2d197d5e7c336d317e0e5b9f9bb310b5fb35b3a6457843
+2022-338,117-hr-7900,30,Speier of California Part A Amendment No. 395,430,0,0,0,0,a9a908dccd6de682cfd8bb23fb7213a10f39aebe40e42978060b8b9cef5341d7
+2022-339,117-hr-7900,31,Pallone of New Jersey Part A Amendment No. 399,430,0,0,0,0,70b35828660fa69d896ca73d3e364da99dc48140e33256e8e5484406238a2cb0
+2022-340,117-hr-7900,33,Garamendi of California Part A Amendment No. 410,430,0,0,0,0,6974ea16c810c592cc56a3dfd768a0db5ec75cc69b88a94e7dddc6aac58985df
+2022-341,117-hr-7900,34,Langevin of Rhode Island Part A Amendment No. 426,430,0,0,0,0,c768a55310aa415b8bc62c324da7877099a8a37edbd736f009de630513feda3a
+2022-342,117-hr-7900,35,Schiff of California Part A Amendment No. 447,431,0,0,0,0,cc925c29d9c48b55fd1e322980926b66d1d53a2569f406ea79008d875329adfa
+2022-343,117-hr-7900,36,Green of Texas Part A Amendment No. 448,430,0,0,0,0,91899b279a82a5c23443234bd8259706a82ea1b57fa1dea3776f6deb2eae1b68
+2022-344,117-hr-7900,38,Connolly of Virginia Part A Amendment No. 454,430,0,0,0,0,b51d6d1864abcf41b0fe42b81dc3b54296ff6eca502e2bee9e450dc1356d477b
+2022-345,117-hr-7900,39,Neguse of Colorado Part A Amendment No. 455,430,0,0,0,0,ba457e2333534839d1a32bd553bd52c742089c20b4443046bc05937a0cf6691a
+2022-346,117-hr-7900,40,DeGette of Colorado Part A Amendment No. 456,430,0,0,0,0,979992c7451211800158b604181efc3dc7bd6549215fed6b6b230200b9ca8f6c
+2022-347,117-hr-7900,41,Evans of Pennsylvania Part A Amendment No. 461,430,0,0,0,0,f8a5eff6cc7116ecfe38efa75f8e0ee3346b049e590c7748892d82bf533344e2
+2022-348,117-hr-7900,42,Connolly of Virginia Part A Amendment No. 495,430,0,0,0,0,59393bd5688433da97d2301acb9de5ec6206248f9b9d2a751a04303a97bd5816
+2022-349,117-hr-7900,44,Meng of New York Part A Amendment No. 587,430,0,0,0,0,beaeb4089d4a1a15fb3f9655dce3a9939da4ed67c2e4f9df08740531077ea498
+2022-367,117-hr-8294,1,DeLauro of Connecticut Part A Amendment En Bloc No. 1,436,1,4,1,0,3bfc226616422337d17c35dda34369f9e1bf2ecbba3a20309d55a0df43937c75
+2022-368,117-hr-8294,2,DeLauro of Connecticut Part A Amendment En Bloc No. 2,436,5,0,1,0,444f8b9f6d736a9ab6d7700ec0d1799d32354e1c4602e704efeac155a2d9debc
+2022-369,117-hr-8294,3,DeLauro of Connecticut Part A Amendment En Bloc No. 3,436,5,0,1,0,e2bbe37251c1825c0a14f0d4b8aa6da3149bd6ebec1fc50b0ec524854aa10a81
+2022-370,117-hr-8294,4,DeLauro of Connecticut Part A Amendment En Bloc No. 4,436,1,4,1,0,0ed6cca01c5a0f189d6c47e7a83d2e773df8851caaebaee8910c46eee83fd63e
+2022-371,117-hr-8294,5,DeLauro of Connecticut Part A Amendment En Bloc No. 5,436,1,4,1,0,969932514250aab665a83977ac075aaa430bc81bf3d34761e3c7e135d07b7c81
+2022-372,117-hr-8294,6,DeLauro of Connecticut Part A Amendment En Bloc No. 6,436,4,1,1,0,b1aa2f58d590d8ea96b8a3e0740bebae950e5519fe67f28a8e046ae59af4efd6
+2022-379,117-hr-8294,7,DeLauro of Connecticut Part A Amendment En Bloc No. 7,436,5,0,1,0,47fa3884808c6524cbc78f1f6508bd8ba4b215190868f58a545a601afefb1eee
+2022-380,117-hr-8294,8,Tlaib of Michigan Part A Amendment No. 137,436,4,1,1,0,518217a28bd4dd3c47a3584c449aa37b90f9e563ac28dacb22b9e0aff93af442
+2022-381,117-hr-8294,9,DeLauro of Connecticut Part A Amendment En Bloc No. 8,436,5,0,1,0,51e8f7ce9672e154e4ace444cb208f095ff5ddbd340f0729e59be39d1bb72464
+2022-411,117-hr-5118,2,Schrier of Washington Part C Amendment No. 2,436,4,1,1,0,5a6d77283f19630db992e077bc4cfede765e943b731c34d15a0e4e3f08da403c
+2022-412,117-hr-5118,3,Velazquez of New York Part C Amendment No. 3,436,5,0,1,0,7365b7814440c993c74cf9aefe79a78c60bc7feeff2c9c737db6e6189a097e44
+2022-431,117-hr-302,1,Hice of Georgia Part A Amendment No. 1,432,0,0,0,0,1fafb3839d72bd1422956a8f3e16327ae75ef17aaa0fac5d08da8adc5afcdcb7
+2022-433,117-hr-8326,1,Danny K. Davis of Illinois Part E Amendment En Bloc,438,3,1,2,0,0d5bcafe322099a8d0f2081ef9f9c823105df27530e53d64376f4d414a929213
+2022-434,117-hr-8326,2,Hice of Georgia Part E Amendment No. 2,438,1,3,2,0,f203e793fbe7788d1a44b468d96b116fa739cd00b1241a84b939ade6672f66ee
+2022-436,117-hr-2988,1,Carolyn B. Maloney of New York Part C Amendment En Bloc,438,3,1,2,0,4d44d996e762e33cb5bead9b9c4c64e95e474025844e7cd902acb48a472880d4
+2022-502,117-hr-7946,1,Vicente Gonzalez of Texas Part C Amendment No. 1,431,0,0,0,0,bd534debbcf3533b872f7b1f52dc10ff17a2015300a07f7ad90dd081ea0a82c8
+2023-037,118-hr-21,18,Tlaib of Michigan Amendment No. 11,440,3,0,3,0,6137394c39c738f0c7620645c41afd46d8c383df9e994050287663b76ac584c1
+2023-038,118-hr-21,6,Blunt Rochester of Delaware Amendment No. 71,440,3,0,3,0,3abaf0ef2f8eee927da6884ba584cabd8b49286b57683c192839c587741ed9ab
+2023-039,118-hr-21,4,Castor of Florida Amendment No. 3,440,3,0,3,0,da47783dd223f45659d6ce651965cab410107269131e2d56f2a03fc5dfd41c0d
+2023-040,118-hr-21,2,Pallone of New Jersey Amendment No. 104,440,3,0,3,0,ec53c8795fcae4d0099d2b09057d3886af6a2e4fb4c63b392d40421da96df6bf
+2023-041,118-hr-21,3,Mace of South Carolina Amendment No. 133,439,2,1,3,0,55589da81a1dabdfa57f8c4e01bf4ca7013cace93ea97cf1fcb1e63303bf3924
+2023-042,118-hr-21,5,Greene of Georgia Amendment No. 2,439,0,3,3,0,e002e9a90003864aba5a043c7ec197c7df3391af0a334424f741904d4407d98c
+2023-043,118-hr-21,12,Soto of Florida Amendment No. 44,439,3,0,3,0,5d5c1b76217b1192efcf6a5698f5f9ca35224a12d6904f00bc6da43643ad6c09
+2023-044,118-hr-21,13,Boebert of Colorado Amendment No. 33,439,0,3,3,0,9ed690e0812eca820d657988e8b252504d72578e9e8e6f1b0fe2294a85e9f983
+2023-045,118-hr-21,14,Spanberger of Virginia Amendment No. 29,439,3,0,3,0,1a724dca6f07362bdcd88a1f64e8958acf990d8809113cf1459138bf9c736455
+2023-046,118-hr-21,19,Huffman of California Amendment No. 15,439,3,0,3,0,6c52dc5a159152e21ca96b5001ef0903c2218c27d21dcca7314b709d84fe737f
+2023-047,118-hr-21,20,Huffman of California Amendment No. 65,439,3,0,3,0,fff7736a1de1744df396db9ced41a72aa1e337e4c90c8aba5a389da8361252fd
+2023-048,118-hr-21,21,Panetta of California Amendment No. 26,439,3,0,3,0,adc8a3081e966f08202d6aca6c9ea382cb681f29b51253e5f5a789c6ce58f76c
+2023-049,118-hr-21,22,Levin of California Amendment No. 18,439,3,0,3,0,74cd035795a1936e614a2092cafc452e283bbcfb02b99a82ca376fede9a1719d
+2023-050,118-hr-21,23,DelBene of Washington Amendment No. 7,439,3,0,3,0,b677a7f2f7b91805f9a89a5cd47d8f0184c8233faff74028c7849da787b60d2e
+2023-051,118-hr-21,25,Levin of California Amendment No. 21,439,3,0,3,0,410e47d8d7e7ebc239c3840e7a67d512b2f32e185a1fa17bded5d5248048f497
+2023-052,118-hr-21,26,Grijalva of Arizona Amendment No. 55,439,3,0,3,0,272b784cb0340709d543aa8427d9c587bb8c62d23c099084304e21916a1b6ee6
+2023-053,118-hr-21,27,Grijalva of Arizona Amendment No. 56,439,3,0,3,0,9dac9edb2e5d548a787693a042b3548c880421e109c12f01b7b5ccd22d72fc82
+2023-054,118-hr-21,28,Grijalva of Arizona Amendment No. 57,439,3,0,3,0,20b3c802e29661a2fda6440215dc4b93e5940030c7fcde9beb7229b782114328
+2023-055,118-hr-21,30,DeGette of Colorado Amendment No. 89,439,3,0,3,0,67cb1948cfca2b8733d9dee57c5052eb9562a29629401f807fbe8eefe726ec05
+2023-056,118-hr-21,31,Torres of California Amendment No. 50,439,3,0,3,0,bcc1527ff775d65b4ee3d56676cb750c84aab9839d8378301cc28356298c6f8f
+2023-057,118-hr-21,32,Gottheimer of New Jersey Amendment No. 85,439,3,0,3,0,06f626d586aa37ba7372d8af3da9a0fc027426661f040b056b487f5d92f732c6
+2023-058,118-hr-21,33,Gottheimer of New Jersey Amendment No. 86,439,3,0,3,0,58fb18168cffb9639461169a6e752412f0938dfd3ed07a2868b96d6907cd0899
+2023-059,118-hr-21,34,Cohen of Tennessee Amendment No. 129,439,3,0,3,0,23ab7a8ad650466c7a82557d4b5e172d4125f486e5d615a0ed39ea43d72bf20c
+2023-060,118-hr-21,35,Robert Garcia of California Amendment No. 53,439,3,0,3,0,9f9cbb4fa5a02b7b6184f1914ea9fc88d98d77ca64be8bf9c6851a8a31e58bb3
+2023-061,118-hr-21,36,Lee of California Amendment No. 84,439,3,0,3,0,17701bb0ce75fd1c8fd3ad54b55acbce44830054610695008c0dbd4613d086bc
+2023-062,118-hr-21,37,Payne of New Jersey Amendment No. 76,439,3,0,3,0,21816d1d0e2ce26688b51cab77935337ed2c8b03adcb90ec57db08bcdc8eff4e
+2023-063,118-hr-21,50,Wasserman Schultz of Florida Amendment No. 75,440,3,0,3,0,e8c51d11d686bab191d16e563447519c7bd9982e953fb0e8cec1d9e48d2fea92
+2023-064,118-hr-21,51,Schneider of Illinois Amendment No. 131,440,3,0,3,0,78021a56a9fa0070e43ad2f865d8d5c3263cebdab17101fed4d54d0ad5597538
+2023-065,118-hr-21,38,Magaziner of Rhode Island Amendment No. 59,440,3,0,3,0,f2db95a79d951745b8bc68793a3f0763e55720bec7818554780248e6879364a9
+2023-066,118-hr-21,39,Magaziner of Rhode Island Amendment No. 58,440,3,0,3,0,b43f42ab099ae26dd689abe226879dccc835cd0f2f6ed886e951ec4abcf37b45
+2023-067,118-hr-21,41,Ocasio-Cortez of New York Amendment No. 74,439,2,1,3,0,214b0fb19daefb8b15c0c98442b88a9b6e88dd58b437b3e30b4b7622f07c8895
+2023-068,118-hr-21,42,Ocasio-Cortez of New York Amendment No. 72,439,3,0,3,0,e42c91bdc361d3d1474dfe14757e1e3cdc3b418cac5dc76c7487ecea34ec2149
+2023-069,118-hr-21,43,Ocasio-Cortez of New York Amendment No. 73,439,3,0,3,0,451c175387de12ef788958572b7320285ca61a484e6b15aa71b6ccb78ce8fe3b
+2023-070,118-hr-21,44,Jackson Lee of Texas Amendment No. 35,439,3,0,3,0,91ac005b780aa1eff59e5fb6e4bb40d6ddce083ba292fa5290df015e3edc4158
+2023-071,118-hr-21,45,Jackson Lee of Texas Amendment No. 36,439,3,0,3,0,3c0c0ecd98ffe91b15ce53aed2a74da9b8100ea3f0365805d9af080b5cffac7a
+2023-072,118-hr-21,46,Ross of North Carolina Amendment No. 70,439,3,0,3,0,040bb36f7e78b01bd49422397092119effebc9a967b5a12ab6bb536f0c583f47
+2023-073,118-hr-21,47,Casten of Illinois Amendment No. 66,439,2,1,3,0,03969c410c3e253ac7a63e0e5285596883c17416da5cf15c829719d6a84b7e41
+2023-074,118-hr-21,48,Casten of Illinois Amendment No. 67,439,2,1,3,0,223c1d4b465c26e53138fdfde1c4c540d3918ab3b7cc62d46f876629b1a0eb61
+2023-075,118-hr-21,48,Casten of Illinois Amendment No. 68,439,2,1,3,0,a73e81ea4495b5cb74d5c89fc59bfc8d884ccbfcb9622795159176e9dab54a17
+2023-076,118-hr-21,52,Manning of North Carolina Amendment No. 27,439,3,0,3,0,efed891074b42f5c3fe773438bc49ed4378c353b99614a0db6371f1828eae67f
+2023-077,118-hr-21,53,Scholten of Michigan Amendment No. 60,439,3,0,3,0,8e5c5a837cb06494a9ecef5a0dd744c6571aa66f5f301f5512d2f2962439ed1b
+2023-078,118-hr-21,54,Lee of Nevada Amendment No. 25,439,3,0,3,0,20b357f9492960536caee8369b2bf2c67a4b21b8473986a1e4f6359000e016a3
+2023-079,118-hr-21,55,Porter of California Amendment No. 45,439,2,1,3,0,6a3b8b46da3bb0d5a3d7ed5c09d8abb4685167e0989caae3910881610ce90033
+2023-080,118-hr-21,56,Vasquez of New Mexico Amendment No. 63,439,3,0,3,0,7590c31c77edc5322c34612cb0f4f55592b67a62ca1ffc0404a5fdbf8dcca7bf
+2023-081,118-hr-21,57,Vasquez of New Mexico Amendment No. 64,439,3,0,3,0,868e7af67367944acd1cb1b5cce48343b63f80fb17f39e41bd3f7b1a51fd2507
+2023-082,118-hr-21,58,Cicilline of Rhode Island Amendment No. 135,439,3,0,3,0,1ee838ff1f9b13a6c4043779c5757ea6b6f9471f76805aaf5fd7a8e06d53d102
+2023-083,118-hr-21,61,Takano of California Amendment No. 81,439,3,0,3,0,c6f42d984682804d2edf287100bf6064dce8f3cd6acb541ce189a9406eb20253
+2023-084,118-hr-21,63,Castro of Texas Amendment No.4,439,3,0,3,0,ae9c5c9be474cd2d5ecf7c4d3fb4cade2f9682f1f8aff7053ae0757e1f74193a
+2023-085,118-hr-21,64,Barragan of California Amendment No. 24,440,3,0,3,0,f25b22c8099e1feb0a92ba8ee21a1057afbca2112a084ee73fbb1d2887630ed0
+2023-086,118-hr-21,65,Plaskett of Virgin Islands Amendment No. 43,440,3,0,3,0,2cc594fb6ac978ce2eff48aff44b8ec9d9ed9570de9cba3b62264563d917202b
+2023-087,118-hr-21,66,Perez of Washington Amendment No. 79,440,3,0,3,0,82a50bcfff6dd9d074b7cd5e586bf3b31185381080dd2c5e8315a644693be632
+2023-088,118-hr-21,67,Bowman of New York Amendment No. 92,440,3,0,3,0,9c01d76d8fa9a5558c2783804837fc5681227c19e950df05caa11b6ab185babf
+2023-089,118-hr-21,70,Grijalva of Arizona Amendment No. 145,440,3,0,3,0,68777c6dfdb118c1a98ce43abbcfac518a3cbebe4af6318d36a20f2018bfbaa0
+2023-090,118-hr-21,71,Jackson of North Carolina Amendment No. 46,440,3,0,3,0,e413298a00db55743e89fdd44e6c5a4336ef9010e794b77bc91dc681b4a5dbd7
+2023-091,118-hr-21,75,Lieu of California Amendment No. 61,440,3,0,3,0,1147324e38d02b4b33780ce6cb02565357f6a11493e3fd88452671e35c82ffb0
+2023-092,118-hr-21,77,Nickel of North Carolina Amendment No. 77,440,3,0,3,0,fe0ff7fcf6617725d9ba62663750e9345095c5e01fd8117898cfc5960ea7e836
+2023-110,118-hr-185,1,McGovern of Massachusetts Amendment No. 1,440,3,2,1,0,dd5f395c9cfdf3ba6d5bc549e9f1e59e7a3e3997a53e4e422774291f7165ce2e
+2023-111,118-hr-185,2,Boebert of Colorado Amendment No. 2,440,3,3,0,0,8b63cd616c0ed4ae2007866cc4b64d1a59d3625988ad18070ba5aafe529885f1
+2023-112,118-hr-185,3,Golden of Maine Amendment No. 3,440,3,3,0,0,2d9ff694fa9d58d1801b7c2744676f257d57dd8418b93684f2bca89a15c99e46
+2023-113,118-hr-185,4,Rose of Tennessee Amendment No. 4,440,6,0,0,0,8998a79108ae3217665712e6d929682b38d98107623750a0097510d0a27ea4b3
+2023-114,118-hr-185,5,Torres of California Amendment No. 5,440,3,3,0,0,39956672826f13bb30d3b50e6aee1b37b9f4ea486ed198250abb2854c829e89b
+2023-125,118-hr-347,1,Bost of Illinois Amendment No. 1,439,4,1,1,0,ece81487ca7bef59e17cd37e8c6249d9540b68465f0bf5146095d1dcd7659cbf
+2023-126,118-hr-347,3,Boebert of Colorado Amendment No. 3,439,5,0,1,0,c4d0995f1502f4bfbfad471d5a3e88c19397fad6f05ca52911585db9b5f4e018
+2023-127,118-hr-347,5,Jackson Lee of Texas Amendment No. 6,439,2,3,1,0,69900ab5870a378c3cb2d7975823c1b414a170351a3f30a1d19b83a25f547ad2
+2023-128,118-hr-347,6,Jackson Lee of Texas Amendment No. 7,439,2,3,1,0,4dd6027c67a7a9d4406ec06e7a14a8921162f2cb38f609093960c016f31226d1
+2023-129,118-hr-347,8,Lee of Nevada Amendment No. 9,439,5,0,1,0,eee9633fd90dabac99d1e095291b1e4af701cc7960d1bcceac44e2959f568c87
+2023-130,118-hr-347,13,Roy of Texas Amendment No. 14,439,2,3,1,0,45fcb8c3e52dc7dbde7f9d418f57a3c5dc9624024840e9510ab891b70d824f61
+2023-138,118-hr-140,4,Perry of Pennsylvania Amendment No. 4,440,3,3,0,0,0ce2e17c35b43be78608a3dfc4f9fdfe9e3561f4510ad8bc52ee9957430ec92a
+2023-139,118-hr-140,6,Jackson Lee of Texas Amendment No. 6,440,3,3,0,0,5eacad40d665c1434efc1d3bff6c9ad4daf01780568b5439aa8119b758d36cdd
+2023-150,118-hr-5,5,Bonamici of Oregon Amendment No. 5,440,3,2,1,0,789426fff65138ea619d2d34fe89657b26a923fd672975f7e27612be21e433cd
+2023-151,118-hr-5,6,Crane of Arizona Amendment No. 6,440,0,5,1,0,d7527d8d4f101080731c2cf7fd206a5e75e0533d1392e272bdc3a15091954169
+2023-152,118-hr-5,7,Davidson of Ohio Amendment No. 7,440,0,5,1,0,b2cb3b1fcfd37ae2f2717b856d4c915faed387211d1aa780c3011d4f877916cd
+2023-153,118-hr-5,8,Fitzpatrick of Pennsylvania Amendment No. 8,440,5,0,1,0,d996e3b004a1b39afd94904d2eab71d59b7dca83814febf9f7bb9772b67626c7
+2023-154,118-hr-5,10,Green of Tennessee Amendment No. 10,440,5,0,1,0,8d5d5a01d4f5cd0fc3477e6df66d167d5923c8cd9ccb61d4586a94194326fa57
+2023-155,118-hr-5,12,Jacobs of California Amendment No. 13,441,3,3,0,0,7afe6b38aeed42b90845a701b09bf03d93fbdc08b87d3f191ba4fcccbb7e7fdc
+2023-156,118-hr-5,14,Massie of Kentucky Amendment No. 15,441,2,4,0,0,b3b0db1afb2829426adfaa88e8aeb75740ef06a2862f60bac866ed13683a8a99
+2023-157,118-hr-5,16,McCormick of Georgia Amendment No. 17,440,0,6,0,0,4dd85d8d046fc8beaca6e4cf5aed9f9570d93183d44f1b61cc254b5b268719b0
+2023-158,118-hr-5,18,Roy of Texas Amendment No. 19,440,0,6,0,0,0ee03ee43131d1c78b261f891bbadf9e39207c58098dcd3ae79979362571526a
+2023-159,118-hr-5,19,Roy of Texas Amendment No. 20,440,0,5,1,0,3321b35fd9be1dffa85f4d91a2d1d6675bda73f595914b6c913c81fc02608bd4
+2023-167,118-hr-1,2,Boebert of Colorado Part B Amendment No. 2,440,3,3,0,0,d0076a5b858875e716c7a0de0280d6d1932cc09f68f761b92e558fda56fb6fd5
+2023-168,118-hr-1,5,Hern of Oklahoma Part B Amendment No. 5,440,3,3,0,0,5b6557a1be89fb44029ff7f6e87ea24dacbed2bae7d9f9c4f21fa9d630664448
+2023-169,118-hr-1,7,Jackson of Texas Part B Amendment No. 7,440,3,3,0,0,6864bcac2a8ba018c8a8e00d45fef9ca47ad4977416223433c128ab61f75d3a4
+2023-170,118-hr-1,9,Molinaro of New York Part B Amendment No. 9,440,2,3,1,0,38e0b9a5e97a88331a32d9b989d47cbaf432639402a6e17676c2f4e8a857befa
+2023-171,118-hr-1,10,Palmer of Alabama Part B Amendment No. 10,440,3,3,0,0,bbccf5273d60ca6eba1bf8d2aa955744ad1cac214419666a22d56492909065b0
+2023-172,118-hr-1,11,Perry of Pennsylvania Part B Amendment No. 11,440,3,3,0,0,0c69b57527a264b8b22c126fed29d93df3097185ad253e8316414356188e145b
+2023-173,118-hr-1,12,Perry of Pennsylvania Part B Amendment No. 12,440,0,6,0,0,253358c6f42cbe09e9ed5af3a2e14fd47877df6f68705e4db1d1b663c6dec280
+2023-174,118-hr-1,19,Westerman of Arkansas Part B Amendment No. 20,440,6,0,0,0,03b039e6a9abe86789df8a1446c81be2d71d6b22357adfa0a7ffe723b5fe20d3
+2023-175,118-hr-1,24,Leger Fernandez of New Mexico Part B Amendment No. 25,440,5,1,0,0,75a24baf728f963bac479746945a34d271f26d294f8df9c610e0e56c1c179b2a
+2023-176,118-hr-1,25,Levin of California Part B Amendment No. 26,440,3,3,0,0,f97e5d88de49d767a63e81a0be74b9d9977b8652d0cce823137e433f3f81f055
+2023-177,118-hr-1,30,Ogles of Tennessee Part B Amendment No. 31,440,6,0,0,0,c70f559662967c60746645b67266a85dde73ccf8f63b2e1952ba82be60ac5557
+2023-178,118-hr-1,33,Perry of Pennsylvania Part B Amendment No. 34,440,3,3,0,0,ffcd4e38f8179d456fa732c1a9955e83acc208abf327116c56bd36b8aa5fc472
+2023-179,118-hr-1,34,Smith of New Jersey Part B Amendment No. 35,440,3,3,0,0,692b4ed0b44804f528573fe02d600f85d80683780619cb4b61fcef3e707b4e3f
+2023-180,118-hr-1,35,Van Drew of New Jersey Part B Amendment No. 36,440,3,3,0,0,087b95a74fdc51480cd3b94002e03a4fa9b4bb32e8ce5a32b091b348414f9f8c
+2023-190,118-hr-734,1,Mace of South Carolina Amendment No. 1,440,2,3,1,0,b0efb77d78d274058b31d7ab0dcfdf3f27c8003fa0893e35e73ff003f42d6174
+2023-218,118-hr-3091,1,Jacobs of California Part B Amendment No. 1,440,3,2,1,0,a9b2e54324ad9ba3d29f56371c1516a9e4ab964cbb75d3fa751ced165f7c4b0c
+2023-219,118-hr-3091,2,McCormick of Georgia Part B Amendment No. 2,440,2,3,1,0,6634736ae3d8fe1c18559643fdd159934ae2a241592e8c92d6f3d6a2bc35f02f
+2023-220,118-hr-3091,3,Luttrell of Texas Part B Amendment No. 3,440,2,3,1,0,685f73cb6b2870ea1ec84e55109901f54195f7a2553348da3c1ad85e46b8331e
+2023-221,118-hr-3091,4,Rosendale of Montana Part B Amendment No. 4,441,2,3,1,0,112239ae0670ac0d988ebb254945c5d41a01c6066b9c973afd6a69686b08337c
+2023-223,118-hr-2494,1,Boebert of Colorado Part A Amendment No. 1,440,3,1,2,0,2d80859da40660582b0e86e5a40e5dc3352df596da9f6a89ea86f919b1d258b6
+2023-224,118-hr-2494,2,Correa of California Part A Amendment No. 2,441,2,3,1,0,a0c27ae1172f416b9883c779ac2591e10e8e4da346e354d27140fd6ae6d9f05e
+2023-236,118-hr-467,3,Pettersen of Colorado Amendment No. 3,441,3,1,2,0,b983ffc2f15fc7b6be430d7caa8214152032f513ce3c9c09ae198b91232d6623
+2023-254,118-hr-1615,1,Boebert of Colorado Part C Amendment No. 1,439,2,3,1,0,aa5ba1d79822bc80d8726fdc366ad284b7385f6593b7131182321c46cc393f29
+2023-257,118-hr-277,4,Biggs of Arizona Part A Amendment No. 4,439,1,3,2,0,7e32c87fa20218cde9f3f26a22bf5626683ef8c991b72cece65705c9111a1d77
+2023-258,118-hr-277,9,Good of Virginia Part A Amendment No. 9,439,3,2,1,0,86019ea0a416844ccd98c2227427ff7ef52dee27b2d7bab66bc2b1377c124ecd
+2023-259,118-hr-277,10,Al Green of Texas Part A Amendment No. 10,439,2,3,1,0,25c4c82aa43e665acbf009eb6a4cb9ff2eb08ec2f6bb6a3cc9c4988a7fdee44f
+2023-260,118-hr-277,11,Al Green of Texas Part A Amendment No. 11,439,2,3,1,0,49e6cc9d95b8981718a6a9e61695412ba818a48ddb6e0e74a65a304a3483cdd0
+2023-261,118-hr-277,12,Houlahan of Pennsylvania Part A Amendment No. 12,439,2,3,1,0,c5c3344d930a8385fb6482b10b11bf382e876f0cf7109d4faf80033951f969d5
+2023-262,118-hr-277,14,Roy of Texas Part A Amendment No. 14,439,3,2,1,0,9cb165fb965487fe2448b37333d41046366cf2ffee19902aeb300e9fb5cc9908
+2023-263,118-hr-277,15,Roy of Texas Part A Amendment No. 15,439,3,2,1,0,7d7aa096f823e75a264ee5d3598224c7611b8c5fc5718240f0fbb1c1c5429f90
+2023-266,118-hr-1640,2,McGovern of Massachusetts Part D Amendment No. 2,439,2,2,2,0,9fd14957a01e7a378df7f464521862dcc7c26552b389dc566e3762ab84e80e86
+2023-267,118-hr-1640,3,Pallone of New Jersey Part D Amendment No. 3,439,2,2,2,0,86d1a74939e425c71e42d506bc54d37e8f800b660ee785b9c1dc97ebe82b3653
+2023-278,118-hr-3799,1,Hayes of Connecticut Part D Amendment No. 1,440,3,3,0,0,b421fb7177af30e71c82f7f9bd9798e903f11225567ddc475e991c645dad4d24
+2023-279,118-hr-3799,2,Molinaro of New York Part D Amendment No. 2,439,4,2,0,0,7fb2e0db7d645c2f215788dada24b9b72d22a1e02beb8c517bbb9b9298b9bfdf
+2023-280,118-hr-3799,3,Roy of Texas Part D Amendment No. 3,440,3,3,0,0,676ce988f8d1897a55621c384b114e1d4002992943e913ebff743d1012776356
+2023-287,118-hr-3564,4,Pettersen of Colorado Part B Amendment No. 4,439,2,2,2,0,89acc2862ab8d359fbf4536eea15750f0c48dce13939190ff2f8eeea68e482ae
+2023-297,118-hr-2670,5,Rogers of Alabama Part B Amendment En Bloc No. 5,439,4,0,2,0,6d12f3ed650eb27ce35643bdc2a6000494644536530468fbaee6cf9ebc60e844
+2023-298,118-hr-2670,15,Blumenauer of Oregon Amendment No. 27,439,3,1,2,0,c9c0b8ba1905ecfe3605b67b4b63c63816f1343f5b8f0a4804808d99025e8df7
+2023-299,118-hr-2670,16,Tlaib of Michigan Amendment No. 28,439,2,3,1,0,5739c606113a3cc3866dfc657f32cb72d6bfb43e7f9d2c85017af816b160ffab
+2023-300,118-hr-2670,7,Jackson of Texas Amendment No. 5,440,2,3,1,0,36e3661ad7b7a2289675cb0380468c6b4ef9104c9f37701b0cee71923fffeaaa
+2023-301,118-hr-2670,8,Rosendale of Montana Amendment No. 10,440,2,3,1,0,8d8a9048695f47318a083f0601231fc781ae285be1acdbd579285f566aa02ad2
+2023-302,118-hr-2670,9,Norman of South Carolina Amendment No. 20,440,2,3,1,0,744e3143931824e9be8798f47320a437f011c615ea9f1201fbbb3d61d644273b
+2023-303,118-hr-2670,10,Greene of Georgia Amendment No. 21,439,0,5,1,0,a9ce1e36b540ec113e0b01fbbfcd57bd78d6c46943aef48402924854c950094f
+2023-304,118-hr-2670,11,Gaetz of Florida Amendment No. 22,439,0,5,1,0,118f766f54ead7d74f7b819442ac246338f603a9549823d3b098fed61c49cd83
+2023-305,118-hr-2670,12,Greene of Georgia Amendment No. 23,439,0,5,1,0,f27a886c5c69a364981aa6c5af4bde68cd84c5bde0677df89405641fca8a8153
+2023-306,118-hr-2670,13,Davidson of Ohio Amendment No. 24,439,0,5,1,0,1af4385e697b263f99b8e8f2dc48c9f911acffc58536326edec835c8c77f6a6e
+2023-307,118-hr-2670,14,Ogles of Tennessee Amendment No. 25,439,0,5,1,0,ee7fabe3ddec73f71ecc54e906ceedf3553280add9bbe60f9d1619942944e7c7
+2023-308,118-hr-2670,17,Roy of Texas Amendment No. 30,439,2,3,1,0,f1220dc4f8f9da38321369e87551b070a194a11937f661f0163bb1cb08c56a84
+2023-309,118-hr-2670,18,Roy of Texas Amendment No. 31,439,2,3,1,0,62e62fd43bc14115ea7217a7235fb6861b0865b4d1279dcfdfee43ed23e6b74f
+2023-310,118-hr-2670,19,Crane of Arizona Amendment No. 32,439,2,3,1,0,f4dde3b2625dbf8919cf14ab4e78c1679282b4a5f27dee7b423145b876410b40
+2023-311,118-hr-2670,20,Norman of South Carolina Amendment No. 33,439,2,3,1,1,5c1e0847058057e4a53acc88ea187f54b51ae680cee53ab6bb4cb0c07d1c0f2e
+2023-312,118-hr-2670,20,Norman of South Carolina Amendment No. 33,433,0,0,0,0,2f7716d881252636e70b5f2d9bc5338ed0b5d463e70b5d8c1af819c429adc8f3
+2023-313,118-hr-2670,21,Norman of South Carolina Amendment No. 34,439,2,3,1,0,74fc03505618898d14ee288c86890c258c1c5c044eb2c46ef7751911c5d5f69a
+2023-314,118-hr-2670,22,Boebert of Colorado Amendment No. 35,439,2,3,1,0,0c8881ec229fc8b7c2040ada61a4cd9ebbeeb408522bd02a8ba39fede4407a34
+2023-315,118-hr-2670,24,Waltz of Florida Amendment No. 41,439,2,3,1,0,f8a7e2d829562d9f0341e6a93f8b12ae91a5786de3ba310dbdb6734a3cc06565
+2023-316,118-hr-2670,27,Good of Virginia Amendment No. 47,439,1,4,1,0,d7b102019cea5bd655c1b79dfbfac18eef56977a104d1ccc06990a416afe493b
+2023-317,118-hr-2670,28,Greene of Georgia Amendment No. 48,439,1,4,1,0,e44914ab5be3909461922487b21603b3c8a3f02c975bb4dd4b955636beef51e0
+2023-318,118-hr-2670,29,Hageman of Wyoming Amendment No. 49,439,2,3,1,0,57b30617dcf8c64abeba7ed8c48d8ae1f7d4f8571792004cf1fc1a1cb4c7c082
+2023-319,118-hr-2670,30,Davidson of Ohio Amendment No. 50,439,0,5,1,0,9bb18a47b1471fca611b2aeaa4df79092ce26998d6e332608f5cd86a8f7e761f
+2023-320,118-hr-2670,31,Davidson of Ohio Amendment No. 51,439,2,3,1,0,4085cbe125bde5233248573b511ad958ba7761881aff035d752aa3e931cbc0c8
+2023-321,118-hr-2670,32,Gaetz of Florida Amendment No. 52,439,1,4,1,0,652b415f8b089a378c43578d73090ec465dd37faa8bcf6855689ad1f3a90edac
+2023-322,118-hr-2670,33,Biggs of Arizona Amendment No. 55,439,1,4,1,0,efe289d8fbabc750da084e34f8112e82e9b1d78901f70f76b996c9b47a83697d
+2023-323,118-hr-2670,34,Perry of Pennsylvania Amendment No. 56,439,2,3,1,0,f63f573536809f83bf868129f6bc59e5b23bc1ecf1872436f2794f496bc75559
+2023-324,118-hr-2670,38,Burlison of Missouri Amendment No. 62,439,2,3,1,0,7608a2b5310fcb831a850ee0cd8ad6d41a9da93875480ffaf107c406440c7dc6
+2023-325,118-hr-2670,39,Banks of Indiana Amendment No. 63,439,1,3,2,0,c12666d4862b1e9f777a485add66ddd72de3393d70a5e587c328ef2b3400de1a
+2023-326,118-hr-2670,40,Roy of Texas Amendment No. 64,440,1,3,2,0,09c98e6801af68c950141d4cc6b531d58efc785288bdf43788c63229d64f77e7
+2023-341,118-hr-3935,5,Langworthy of New York Part A Amendment No. 10,440,3,3,0,0,d43ef32aeeccd1aa1099cc355bad75e7aaf8b25c0c66355dcd60bb37aed85215
+2023-342,118-hr-3935,7,Feenstra of Iowa Part A Amendment No. 27,440,3,3,0,0,b9e6e9be9ca393cf71b619f38267abe0ce2a41849f8aae4692454f8929fdc44a
+2023-343,118-hr-3935,8,Fitzpatrick of Pennsylvania Part A Amendment No. 29,440,6,0,0,0,30563e8e60e42745daabce6e836a4cbfcd1e5812f14ad54df017ff71e6078cf0
+2023-344,118-hr-3935,9,Gosar of Arizona Part A Amendment No. 33,440,3,3,0,0,1ddd1ee35dd4604c81ffd887f30c5b23011249c6010ed7276f3a84bbdaf2ae67
+2023-345,118-hr-3935,10,Miller of Illinois Part A Amendment No. 35,440,2,4,0,0,cd30467051f40b5c1158353aa155c29412dcc07a673539d10740a29b842d754b
+2023-346,118-hr-3935,11,Miller of Illinois Part A Amendment No. 36,440,1,5,0,0,e118684ac1fdb8c6e4ef2e7e85d33d2742b6f444f8fd91ee0590d70ba0812dc5
+2023-347,118-hr-3935,12,Huizenga of Michigan Part A Amendment No. 44,440,3,3,0,0,70ecade335a2743211b5382730711f1f89d95d29dbad5880404392ed4fb658ec
+2023-348,118-hr-3935,13,Issa of California Part A Amendment No. 47,440,3,3,0,0,a357ed68e89c5a98cc94f32cf71e1f9f77ad27545c74ff1fcf63af97005befb2
+2023-349,118-hr-3935,14,Jackson of Texas Part A Amendment No. 48,440,3,3,0,0,a1c39b935d0d5079f651e9458860ea0371d2715be4f939fbf93bc4712a47d42b
+2023-350,118-hr-3935,15,Kean of New Jersey Part A Amendment No. 50,440,4,2,0,0,52b25bb49d935aa0004afa181d5d96700141d0b22de21bab81a683f911cc320e
+2023-351,118-hr-3935,17,McClintock of California Part A Amendment No. 62,440,0,6,0,0,4f40ab058a901c1c84474dde856e06f0225abe93e740e2714ce725dd6f891125
+2023-352,118-hr-3935,18,Miller of Illinois Part A Amendment No. 64,440,2,4,0,0,94193805884e7755c2b492db1636f239e67f2a59e10e1e83cdb4bf87b4094738
+2023-353,118-hr-3935,19,Miller of Illinois Part A Amendment No. 65,440,1,5,0,0,7b6aeb45accd0664c5a574b641399e2cc135049bf7e0cf65b3e032b362520086
+2023-354,118-hr-3935,21,Obernolte of California Part A Amendment No. 68,440,3,3,0,0,b6d6b43855c57a99d4038ab7e12c079fd1178d9afbc024aaffa9802b26e4cf1e
+2023-355,118-hr-3935,22,Ogles of Tennessee Part A Amendment No. 69,440,2,4,0,0,9f940d2dc58b69322db132665499cc2cf808631ee43039f592260a7008935b5d
+2023-356,118-hr-3935,23,Ogles of Tennessee Part A Amendment No. 70,440,1,5,0,0,fd20d44fd60e7ec6c302be9be9c7e70fe79572d5ac112f9d79fc77eaafbdcdf0
+2023-357,118-hr-3935,24,Owens of Utah Part A Amendment No. 71,440,3,3,0,0,5193ca2b0bc9703b4aa3db982c10d9f1a8e7e59186d3961455ea4614b37ba9ed
+2023-358,118-hr-3935,25,Perry of Pennsylvania Part A Amendment No. 73,440,0,6,0,0,134c28551814c406ab7973fad8f53d36a8695df1c80592d5111ad8d882d0bdcc
+2023-359,118-hr-3935,26,Perry of Pennsylvania Part A Amendment No. 74,440,0,6,0,0,889a67815679e77121aad71bab17c9513b817b9cf7b43f8cae24682031aa8e4b
+2023-360,118-hr-3935,27,Perry of Pennsylvania Part A Amendment No. 75,440,0,4,2,0,712ca614ff8f5f8e8abbb1335874bdcefea5d24ac5c9edf0155fc53ce7bd44e3
+2023-361,118-hr-3935,28,Graves of Missouri Part A Amendment En Bloc No. 4,439,2,0,4,0,884f3e87944ba8ba803a7fc8e7c03c352ce9a1f5b0c8ce6bc289986175796cf1
+2023-362,118-hr-3935,29,Perry of Pennsylvania Part A Amendment No. 76,439,0,2,4,0,11f8a81576765ec40fbb507c47cf45535a9a084a58806d146382b75313f2bc74
+2023-363,118-hr-3935,30,Perry of Pennsylvania Part A Amendment No. 77,439,0,3,3,0,0244b6a72200fbf4003c110de8cfa2ce9954de4fc477d55271dc17678cafadf2
+2023-369,118-hr-4366,1,Ryan of New York Amendment No. 1,440,5,0,1,0,f6800360753ec3b24a4347a20ce972689fc17e6deada9413cf293a2890bbcb29
+2023-370,118-hr-4366,2,Ogles of Tennessee Amendment No. 2,440,0,5,1,0,cf2d9f51373d33de7572bd7f7e8d52e261dd4f5d501bb11af91c706b1e97130a
+2023-371,118-hr-4366,3,Greene of Georgia Amendment No. 3,440,0,5,1,0,179d4db502c3bf11847f9262069c7efe6464f6d50002522d41a9070b5d6e11e6
+2023-372,118-hr-4366,6,Greene of Georgia Amendment No. 34,440,1,4,1,0,f5dd2bd1cc026e771ec80471f867365b24071589288f40709f920a5a107128e1
+2023-373,118-hr-4366,7,Bost of Illinois Amendment No. 35,440,2,3,1,0,e411fc43211d9af9607acd953ed32385a35e2c7fb80533866aba5bfa849bac2c
+2023-374,118-hr-4366,9,Rosendale of Montana Amendment No. 37,440,2,3,1,0,93aaf53051e2bc638bdc333ca56150f90f80599deb1c7c154134406cd43982df
+2023-375,118-hr-4366,10,Roy of Texas Amendment No. 38,440,2,3,1,0,22a550a7a97e8cb2becf3f088558a6556ccd2c096886a2f3843959fe652460d8
+2023-376,118-hr-4366,11,Roy of Texas Amendment No. 39,440,2,3,1,0,4b028746666d47cbf05912975dc0a1f8f4dc0193e6e0e6cbcd23022f7031029e
+2023-377,118-hr-4366,12,Roy of Texas Amendment No. 40,440,2,3,1,0,10eed6e9cfec9eb08ad8caef790adb05b749024587aa5ba09c8f61e79f42d2ec
+2023-378,118-hr-4366,13,Zinke of Montana Amendment No. 41,440,2,3,1,0,2bfd67e1ab990ffec4313220d0e970bcaedb27c432fac2002bb03c3f74aa041b
+2023-408,118-hr-4368,3,Good of Virginia Part F Amendment No. 24,439,1,3,2,0,274099c3db5f844b5f8d602816358d2e6af31b6c95c361b502f603daafdb2e32
+2023-409,118-hr-4368,4,Biggs of Arizona Part F Amendment No. 29,439,0,4,2,0,7c645c04d33b39fc5631574607df7d89d6c3a4a6bdf784bb7d8ea92f130bb6fd
+2023-410,118-hr-4368,5,Biggs of Arizona Part F Amendment No. 33,439,0,4,2,0,9baeecfbcaa62d86bcb1a961bde6d6cfd116969b9b13f2759096af9a15ef4a95
+2023-411,118-hr-4368,7,Brecheen of Oklahoma Part F Amendment No. 41,439,0,4,2,0,24454cc4748c60b05c62c31247eabafed447f64c4a18140a4fb52ef9e298104b
+2023-412,118-hr-4368,8,Brecheen of Oklahoma Part F Amendment No. 43,439,0,4,2,0,3b311c5052024b82176bbca571371a98b2ef8348d8411d5783e895f3aab41ce0
+2023-413,118-hr-4368,9,Perry of Pennsylvania Part F Amendment No. 45,439,0,4,2,0,3f831990ace0a7593a3f103c6bd0b9567cfbb90b74175ca202f50fe0a5c0ca06
+2023-414,118-hr-4368,12,Biggs of Arizona Part F Amendment No. 54,439,0,4,2,0,dbca451eabade474ada1c6392952ac4171fb642679b412aa633858832806d251
+2023-415,118-hr-4368,14,Biggs of Arizona Part F Amendment No. 57,439,0,4,2,0,3a27da1152df38932daf64249e4574ec4fa44d1c7bf759e0bb2d85dde0c497f8
+2023-416,118-hr-4368,15,Biggs of Arizona Part F Amendment No. 61,439,0,4,2,0,0fe693097cb83a060e65b9380a9f87c19272efbc6a467026f1c9cc7e2c01bbaf
+2023-417,118-hr-4368,27,Spartz of Indiana Part F Amendment No. 76,439,1,4,1,0,bedcd372e3349128f8cb5ec7f64004e91a740145e591163ad5c215e003e75d0e
+2023-418,118-hr-4368,30,Boebert of Colorado Part F Amendment No. 79,439,2,4,0,0,226c9f6b6e089235db84f611b188445a77ff6f7acfa3450a4e926bb945e2aa8a
+2023-419,118-hr-4368,34,Hageman of Wyoming Part F Amendment No. 83,439,2,4,0,0,21f559f753f97a71c79d4704e95d7502a05ffa4a25fe349945c969141b8c6810
+2023-420,118-hr-4368,35,Good of Virginia Part F Amendment No. 85,439,0,6,0,0,1445951b8db820628698fcd5f626772d833b460f740c43d6bcd17231911696f7
+2023-421,118-hr-4368,38,Boebert of Colorado Part F Amendment No. 89,439,3,3,0,0,41d5a50f6846e072addc63460a56ab26bc7f331d5ef9ae54b98ab2ec137f6fdd
+2023-422,118-hr-4368,39,Good of Virginia Part F Amendment No. 90,439,0,6,0,0,adb3654c929f6da7536d390a6236398a378073521e094d45d19fe19816f215c3
+2023-423,118-hr-4368,40,Good of Virginia Part F Amendment No. 91,439,0,6,0,0,049e49fafdc1bcb883d5e0e81eec0c89343f0409ce97019c8e473fc4b20f4cd8
+2023-424,118-hr-4368,41,Good of Virginia Part F Amendment No. 92,439,0,6,0,0,c8053dbadb3cfc3d4478cbff749c8fee13bc0f623a3f27b0fe276ada2135cbb0
+2023-425,118-hr-4368,42,Good of Virginia Part F Amendment No. 93,439,1,5,0,0,73744fd0a601e556813d43f32b4c1b99e838e525025fc163335322db6eb0bb8f
+2023-426,118-hr-4368,43,Good of Virginia Part F Amendment No. 94,439,1,5,0,0,05f155ce62ea87971fbc65cec6dc3e841b1935019003c18e49a4381ccd5dea9f
+2023-427,118-hr-4368,44,Good of Virginia Part F Amendment No. 95,439,0,5,1,0,ded47eb2f1987271c3deef7298fd48958bd904517664bd7266413a1d83cf9746
+2023-428,118-hr-4368,45,Stauber of Minnesota Part F Amendment No. 99,439,3,3,0,0,4e474fb17e65b0128fed9f9bf7e589a58447f50866d80b7662b30fcd9782bf8a
+2023-429,118-hr-4368,47,Miller of Illinois Part F Amendment No. 101,439,3,3,0,0,e82e5f48603a998144471099427b607939ec394464d3e3b97c0875bca9dee8a3
+2023-430,118-hr-4368,48,Rosendale of Montana Part F Amendment No. 102,439,1,5,0,0,ab45d4cfb0fd19cdc28d67c84d075d426506593e5116803b42d33927002debce
+2023-431,118-hr-4365,4,Houlahan of Pennsylvania Part A Amendment No. 34,439,2,4,0,0,551fdc1d798848a0418aec1433fe11b917e3632fc5ead99527d19d543137ade3
+2023-432,118-hr-4365,8,Biggs of Arizona Part A Amendment No. 149,439,0,6,0,0,4038eb8c091b108712fc5cdccd7c9dcb894c8b7e6e161265bc3b8bcc5e70c70e
+2023-433,118-hr-4365,10,Plaskett of Virgin Islands Part A Amendment No. 151,439,3,3,0,0,d2a475fc8f6254876ed6c67288c297ca4957a5c8f6c5ce72b2ab118f6e9cc894
+2023-434,118-hr-4365,11,Boebert of Colorado Part A Amendment No. 152,439,1,5,0,0,5811189e1c6a2885e0b7881d73eb07a0bcd8d96a6144efd6ac4ae713a42e7468
+2023-435,118-hr-4365,12,Boebert of Colorado Part A Amendment No. 153,439,2,4,0,0,aae595c32445ccb9876a8057635f499088b120ce8b8c6fefd3e3fb2a5857ad40
+2023-436,118-hr-4365,14,Clyde of Georgia Part A Amendment No. 155,439,1,5,0,0,a6b6ce974693789065b957010c646cec1442409631520c4754b9b8efc4f24622
+2023-437,118-hr-4365,15,Connolly of Virginia Part A Amendment No. 156,439,3,3,0,0,eaaaa0674ab1b60666658e38c128300cfd10d2c41f0d593a3463279fa7ff61b2
+2023-438,118-hr-4365,18,Gaetz of Florida Part A Amendment No. 160,439,0,6,0,0,b7b8552c483363a9f3ec72fe45d2104739d6fa7de97852ee96718c07a10a66f7
+2023-439,118-hr-4365,19,Gaetz of Florida Part A Amendment No. 161,439,0,6,0,0,5d00beec6a857c4179d4ade23a4a0bc2027b25e02a5ec0d18468dc654f47e254
+2023-440,118-hr-4365,22,Jayapal of Washington Part A Amendment No.166,439,2,4,0,0,929cb551911ff1082793c42f02fcb58e0d09221ef2c9a33be3c0d64d2f60de94
+2023-441,118-hr-4365,31,Roy of Texas Part A Amendment No. 175,439,3,3,0,0,3a987564a4a456721ae5f2c2fa94707bda72c4c47ecc24c4ae38c39ad2201670
+2023-442,118-hr-4367,5,Correa of California Part B Amendment No. 13,439,2,2,2,0,3d635246e2b892bfca5c43c361bc4f8db6f24da73963cedd3522b0dce725e3fa
+2023-443,118-hr-4367,7,Wasserman Schultz of Florida Part B Amendment No. 23,439,2,2,2,0,1c5f20c5555b662a4bd5ef06724fe9a6511f8b119f5a35a0758d799b0bece01b
+2023-444,118-hr-4367,9,Escobar of Texas Part B Amendment No. 25,439,2,2,2,0,0ef818de4bab5bb41ef3448a6f1e58f8b26f6066a85c80e6630d297a9595e878
+2023-445,118-hr-4367,11,Clyde of Georgia Part B Amendment No. 29,438,1,3,2,0,988440dea0f8628bfd37445ad8383e59d12bb99883e919cdeae4270a6c88cf3a
+2023-446,118-hr-4367,13,Biggs of Arizona Part B Amendment No. 39,438,0,4,2,0,6da24a0ce5015874fb7db4b6ab86023e68e0c79a5bb85b3e31a9294558080491
+2023-447,118-hr-4367,14,Biggs of Arizona Part B Amendment No. 40,438,1,3,2,0,941157ce7c1e38f78684e8dcc6aafa8042eead67efbfda33dea7a3671931a52f
+2023-448,118-hr-4367,15,Biggs of Arizona Part B Amendment No. 41,438,0,4,2,0,111974c217bb72b7893d710d6435eda56c20c9a6b8f7262d44ad7a505fb3873a
+2023-449,118-hr-4367,16,Biggs of Arizona Part B Amendment No. 42,438,0,4,2,0,7a9a4146ae74435bd78544327df3be327bb6cf1a878576950b50be2956a22e22
+2023-450,118-hr-4367,17,Biggs of Arizona Part B Amendment No. 43,438,0,4,2,0,d2c7f5154ce90f1eeda8cca8c15a05e5a232291430bbc15f998b88de3bc7c898
+2023-451,118-hr-4367,22,Boebert of Colorado Part B Amendment No. 48,438,0,4,2,0,de90ec353dd5d654ebc1317cd2f35ddd8ae7f59f44d6c9f37ec5aa34c80569c6
+2023-452,118-hr-4367,23,Boebert of Colorado Part B Amendment No. 49,438,0,4,2,0,e5449c0069c727a25e19a59eb941492a0ac967e7c177e073cd6159856e1e90bf
+2023-453,118-hr-4367,24,Boebert of Colorado Part B Amendment No. 50,438,0,4,2,0,dd7bc599a19ea3092fba0207400b9ab68fa1b8d355be997e26814dd9167c3454
+2023-454,118-hr-4367,25,Castro of Texas Part B Amendment No. 51,439,2,2,2,0,7d9eaabf1c7cb8feadf093f9af6b3c224494fa7a6ec81c1f105f2c4654bf2269
+2023-455,118-hr-4367,33,Nehls of Texas Part B Amendment No. 64,438,1,3,2,0,00e9c65bcb4d8afbb65627f1420e741afb3d9b93e5b9a26eeae4d790d981294e
+2023-458,118-hr-4367,35,Norman of South Carolina Part B Amendment No. 66,438,1,3,2,0,7b2bf583fdcf9ba955bf8a2fb60797bfc48cbfeadf27433e091df6261fb22335
+2023-459,118-hr-4367,36,Norman of South Carolina Part B Amendment No. 67,438,1,3,2,0,27f889bac625528dbd002d619fcd2a29b72a32f255491b670dea3b8c77cdd589
+2023-460,118-hr-4367,37,Norman of South Carolina Part B Amendment No. 69,438,1,3,2,0,e4574a4558d15c2d41b970c2b873b8991e64554d20123a98fbfeab99a96644ea
+2023-461,118-hr-4367,42,Rosendale of Montana Part B Amendment No. 74,438,0,4,2,0,f0a0e09dd22f4dc7a59fb4af6d56e479a59fbb701f9feda3fbf1e50734fc815f
+2023-462,118-hr-4665,2,Crane of Arizona Part D Amendment No. 8,438,0,5,1,0,f5aa6a0cac5ae6b170ff653080f2a60b3e17d51d0e62daa5a5f689a6c9914237
+2023-463,118-hr-4665,3,Crane of Arizona Part D Amendment No. 10,438,1,4,1,0,bd89de88ecdfd4d03f2825195b923d7fb7e5d9b14d655947dfd2fccf86d4efa1
+2023-464,118-hr-4665,4,Crane of Arizona Part D Amendment No. 13,438,0,4,2,0,96beaf83b2c798bff7d2331e48063c1b17aa968a8b80c8fc17ddbc03d2ec319c
+2023-465,118-hr-4665,5,Perry of Pennsylvania Part D Amendment No. 15,438,0,4,2,0,cbfe4aa334bb3381e7896ae77a45d4e5c9bb7b8c1f15ac7a0bc2d3a323128242
+2023-466,118-hr-4665,7,Gaetz of Florida Part D Amendment No. 17,438,0,5,1,0,901a91ced87af64230662dbbe460d821e50411d5c80343d15a9c20a334287bcb
+2023-467,118-hr-4665,8,Perry of Pennsylvania Part D Amendment No. 18,438,0,5,1,0,3aab339dbf6af31c27b20e70c93a78a8f9e2550fb4dda80743a3ed006122a4ab
+2023-468,118-hr-4665,9,Perry of Pennsylvania Part D Amendment No. 20,438,1,4,1,0,1852a73873fcf8c3cffd584247d3cfd8b9d062a86dde31e7efa491aa04e3eab0
+2023-469,118-hr-4665,10,Perry of Pennsylvania Part D Amendment No. 22,438,0,5,1,0,a448566fd1922d3eec9a4b3b53568497f11e73e61636a6313ccdaf21ee161fa0
+2023-470,118-hr-4665,11,Ogles of Tennessee Part D Amendment No. 23,438,2,3,1,0,aaace947b55bb3ee26929c892bae8bee3186e775722d96eb68c8dfbb82e29a34
+2023-471,118-hr-4665,12,Kelly of Mississippi Part D Amendment No. 27,438,2,3,1,0,a86a45d54734d63fc6f40e7c9c76e33ce8e80fa8fdec803398209fcdafe10b0c
+2023-472,118-hr-4665,13,Plaskett of Virgin Islands Part D Amendment No. 36,438,2,3,1,0,298f1146c66ce466d9c11aea91498dc048b5d8d5502f85a5164e558843db129c
+2023-473,118-hr-4665,18,Greene of Georgia Part D Amendment No. 42,438,0,5,1,0,d5aba8b5938bc6860457fd908bd8ed022f94f56c6e73945a97b0938e154d7a7e
+2023-474,118-hr-4665,19,Greene of Georgia Part D Amendment No. 43,438,1,4,1,0,d77e8a59fa8622d73a60f923485f80d1d1c28ba1a7a1d716d33a6577f50cb2bf
+2023-475,118-hr-4665,20,Steube of Florida Part D Amendment No. 44,438,1,3,2,0,3c6cfb0dedb2253327f161c21cf67edfb26508f5548e10bf64025639f06141bf
+2023-476,118-hr-4665,21,Steube of Florida Part D Amendment No. 45,438,1,4,1,0,bbfc4ea56aebee65b41a909e31f941975214de8dee469293138e07e09866650f
+2023-477,118-hr-4665,22,Gaetz of Florida Part D Amendment No. 46,439,3,2,1,0,c0d36020328fb8899d11e80ebe8246108696dc328f0c37387cbf92d2fd095411
+2023-478,118-hr-4665,23,Boebert of Colorado Part D Amendment No. 47,438,1,4,1,0,77a809295d0ca2d2e00286a08337723eeacce3faf7be6e1ccd92839d6d0bf811
+2023-479,118-hr-4665,24,Boebert of Colorado Part D Amendment No. 48,438,2,3,1,0,24a39198851ada9612ac104fc5953830aca531b461aed94a4c9c98c7a308f2fa
+2023-480,118-hr-4665,25,Boebert of Colorado Part D Amendment No. 49,438,2,3,1,0,8fb826d36f4c0453f8eee255ae1ba97f2449635ae5f17520e541acaf3b3da71d
+2023-481,118-hr-4665,26,Boebert of Colorado Part D Amendment No. 50,438,2,3,1,0,af60025af23b5bb0596ddd50f7d569822a5886ea84e15b03a080fc885d59a2cf
+2023-482,118-hr-4665,27,Ogles of Tennessee Part D Amendment No. 51,438,1,4,1,0,e7ce7761af810d87c84f1f173213e0d916a31770853e6193ba64cc51dff63bcc
+2023-483,118-hr-4665,29,Gooden of Texas Part D Amendment No. 54,438,3,2,1,0,39d0986398ba09c26caee29231115a48042d401c6873deec363c595411adc776
+2023-484,118-hr-4665,32,Spartz of Indiana Part D Amendment No. 57,438,3,2,1,0,b4578b3be5aa70034326de361d68d939f996cdb349d2fe648a7a0b708ffd8e23
+2023-485,118-hr-4665,33,Hageman of Wyoming Part D Amendment No. 58,439,3,2,1,0,915047542f1ea9784a43d7bd07a797778e316a865d07eb955981909510b113a4
+2023-486,118-hr-4665,35,Foxx of North Carolina Part D Amendment No. 61,439,3,2,1,0,9889fd5fe511bea1e7dcc67ae17745d5a5c21ef3c3b8861533b69db3e5fb3ff9
+2023-487,118-hr-4665,37,Burchett of Tennessee Part D Amendment No. 63,438,1,4,1,0,39582ba433905eb077ac02f04c9267f4c4e564eba05128258671caa7df145261
+2023-488,118-hr-4665,38,Burchett of Tennessee Part D Amendment No. 64,438,1,4,1,0,5f143f9b469d2c4df86c8f16dbb431c411b30da89e5d7f65c12a978bd3c413f2
+2023-489,118-hr-4665,39,Burchett of Tennessee Part D Amendment No. 65,438,1,3,2,0,19dc36937702585d288a01c600d87a6069c02c24d5d9bd6553897cd31941bc73
+2023-490,118-hr-4665,41,Burchett of Tennessee Part D Amendment No. 67,438,2,2,2,0,ec5336ec219aa93fb4f2cacdcbf0eb9a8bda2705a27a194a1130eb0c390a6c6e
+2023-491,118-hr-4665,43,Tenney of New York Part D Amendment No. 69,438,3,1,2,0,e08cf82cb0cd215610a5f2560b96ca57039cb919b70cebb19edf42a82663aeb9
+2023-492,118-hr-4665,44,Roy of Texas Part D Amendment No. 70,438,2,2,2,0,69eb74ef34f3e9f8fc16ffe99b6cfedeb6aa763d3974efaffe8f8b2d4230e45a
+2023-493,118-hr-4665,45,Davidson of Ohio Part D Amendment No. 71,438,0,4,2,0,1cbfe2b305e3a01560805cf8c3a437d5a1117bd4d71c39471d267c0e0f8c6f99
+2023-494,118-hr-4665,46,Steube of Florida Part D Amendment No. 73,438,1,3,2,0,49c77c25ec3079c48a841fc01ce5e8efed533275e7b6a1333c1f90f800b640ff
+2023-495,118-hr-4665,47,Perry of Pennsylvania Part D Amendment No. 74,439,2,2,2,0,7ae0eba196ff5d781da55d595ba3040f845cfd61edb903351f249f84d7a3011a
+2023-496,118-hr-4665,48,Ogles of Tennessee Part D Amendment No. 76,439,3,1,2,0,a7b642332cab4434a7f4b504754f96bf75f40f48cddfc29f93c6a8bc52ba3d84
+2023-497,118-hr-4665,49,Massie of Kentucky Part D Amendment No. 77,438,1,3,2,0,00a593b9d528f404991e0fd9d70d1efe96cf7190f5e89460c061b24eb2d69920
+2023-498,118-hr-4665,50,Burgess of Texas Part D Amendment No. 78,438,1,3,2,0,b88453a27761e191ef1b445671fb38a3877f648ce973442b41043aacfa901f16
+2023-529,118-hr-4394,2,Perry of Pennsylvania Part B Amendment No. 3,438,0,5,1,0,6e5b831c503941cfc94b2784044231a8023dcedba92b9aca1dd4efe202f758b3
+2023-530,118-hr-4394,3,Neguse of Colorado Part B Amendment No. 12,438,3,2,1,0,37ab08215286883711e009c58349edf73004da0b30d9902c2416a1aef8635d2e
+2023-531,118-hr-4394,5,Westerman of Arkansas Part B Amendment No. 14,438,2,3,1,0,958281b694cc9e6d7f9e01abd3801671d679f1961384310d2a89a0dd2813e4aa
+2023-532,118-hr-4394,6,Griffith of Virginia Part B Amendment No. 15,438,0,3,3,0,93ca259733c59183c294e04411dab34dd9781bfa48f5d361848b86d1712ba3db
+2023-533,118-hr-4394,7,Roy of Texas Part B Amendment No. 16,438,0,5,1,0,b5099bc8d4a04e7b9d1a100c7bdb5cb27532680256184ae85db8b9b0d032d5c6
+2023-534,118-hr-4394,8,Perry of Pennsylvania Part B Amendment No. 19,438,0,5,1,0,c74c383747dee02afa472f5bca88ae59d4085cecb3c61cfe634575c2f1234493
+2023-535,118-hr-4394,9,Norman of South Carolina Part B Amendment No. 20,438,0,5,1,0,c2a845ef024d33c6ada3ba8cdc2332c273714c83a768c8948671bbb8cdefdafc
+2023-536,118-hr-4394,10,Perry of Pennsylvania Part B Amendment No. 25,438,0,5,1,0,a26b7f3fe2df6f7db348567bdb90f0ca163e3bdf98c4fdea5b4b57f782671de3
+2023-537,118-hr-4394,11,Perry of Pennsylvania Part B Amendment No. 26,438,0,5,1,0,d719f87b3bbd8ee3c787d3434b7d42af673212e66487123feb4aa4bbd8fc9c99
+2023-538,118-hr-4394,12,Perry of Pennsylvania Part B Amendment No. 27,438,0,5,1,0,2a9c140d5de95d6b6f27722374bd39a7532ac093c2b198d8bfeaa8d2f9bfc228
+2023-539,118-hr-4394,13,Perry of Pennsylvania Part B Amendment No. 28,438,0,5,1,0,ef616bd30a7db9229bfbc850e4ffb36ca030a97e8704640b72113b62e57dc092
+2023-540,118-hr-4394,14,Perry of Pennsylvania Part B Amendment No. 29,438,0,5,1,0,276b69bcc81fde62873a009fadb7638c355b803edf3e0d0b6e7eb2da6551fc45
+2023-541,118-hr-4394,15,Perry of Pennsylvania Part B Amendment No. 30,438,0,5,1,0,217f43efe1b56bad4aa7ef69a33c5061a7b412af177d54b4a91dee42691e40d8
+2023-542,118-hr-4394,16,Perry of Pennsylvania Part B Amendment No. 31,438,0,5,1,0,f6967ef7c9cfe9247b8774923c4ebafb79f0f77e2184c1c4e8828e943fccdd54
+2023-543,118-hr-4394,17,Perry of Pennsylvania Part B Amendment No. 32,438,0,5,1,0,4e555faa803b8ea2d68ccfe77f8bbbe5fc6f2a69bbd3beaa8713cf67e7ff5366
+2023-544,118-hr-4394,20,Garamendi of California Part B Amendment No. 36,438,2,3,1,0,773434802137eed814241009296d70f8e7a8c30ef9a4814fe826291f2956867c
+2023-545,118-hr-4394,21,Garamendi of California Part B Amendment No. 37,438,1,4,1,0,a700cfba8b536f09100d312a85334d195e35e913f6050cd74831c94210a61fd6
+2023-546,118-hr-4394,23,Hageman of Wyoming Part B Amendment No. 39,438,2,3,1,0,e3728c60f8933d24ccd8dcf3e83be8b38a66d3c3f477ae348ddb75b530026c3e
+2023-547,118-hr-4394,27,Luna of Florida Part B Amendment No. 43,438,0,4,2,0,9f92d04c1921ee35e36c0f6304bfa21a8b900ab38d4689501bd93d66df837a20
+2023-548,118-hr-4394,31,Norman of South Carolina Part B Amendment No. 47,439,1,4,1,0,b93ce4c3eea2d5e25fe32a94492780d25f432d8e755d3bcc9b83e5446a7015dc
+2023-549,118-hr-4394,34,Norman of South Carolina Part B Amendment No. 50,439,1,4,1,1,d5f022c119ff7ae0801fd1358245113d2cf4ee18fa9b5c50591245876381b171
+2023-550,118-hr-4394,34,Norman of South Carolina Part B Amendment No. 50,433,0,0,0,0,1711f82db3e2fbc22b8d58deb8bd5956eb9ad5df1944b957d94f9ee9113e2b62
+2023-551,118-hr-4394,35,Norman of South Carolina Part B Amendment No. 51,439,1,4,1,0,18fa85d3e9a36a26686ba53093c5d48c5588df06f8fe4ab5b988819fbb93b1d7
+2023-552,118-hr-4394,39,Pfluger of Texas Part B Amendment No. 56,439,0,5,1,0,221a32df972e0e95167a34bdc97a1bb4bb37981ee76c1ff55a63e48739cf4df9
+2023-553,118-hr-4394,40,Pfluger of Texas Part B Amendment No. 57,439,0,5,1,0,d5c786fff61881253e9dd5b427de2db0cd61ad37061ad038d73c0521b0f42f12
+2023-554,118-hr-4394,41,Rosendale of Montana Part B Amendment No. 58,439,0,5,1,0,33f5126a02b14337fc419288b3a49618405d041f9c2b9238b1136dd68c98ab28
+2023-555,118-hr-4394,42,Rosendale of Montana Part B Amendment No. 59,438,0,5,1,0,7f3d64e97a2f2448ee622ae65e592f83b1ae0fa715b5a7afa5130d7a4df135a4
+2023-556,118-hr-4394,43,Rosendale of Montana Part B Amendment No. 60,439,1,4,1,0,b6e4d01ba95e0dcca0af459dbd292c62736a4658669918e380cea630f24526b8
+2023-567,118-hr-4821,3,Hageman of Wyoming Part A Amendment No. 2,438,1,2,3,0,4779f2873183c01c5cc5b7f8f30804ab0185d8863d919545bb8c56e707d466bf
+2023-568,118-hr-4821,4,Collins of Georgia Part A Amendment No. 15,438,1,3,2,0,ff61aafe90ae5d9f2241c9ae7cb3700f5fe2b753fc3b7cad1766d1d98c15e1c5
+2023-569,118-hr-4821,12,Perry of Pennsylvania Part A Amendment No. 59,438,1,3,2,0,0849ce5e92b9f076e3cdc032f3c29f00453914e1ce19e7380449be602a05c5e1
+2023-570,118-hr-4821,13,Perry of Pennsylvania Part A Amendment No. 60,438,1,3,2,0,ec81b42c2da757abdf2b024828773f09854a5dac757f3e5d068270b9099db880
+2023-571,118-hr-4821,14,Perry of Pennsylvania Part A Amendment No. 61,438,0,4,2,0,39b682955525fd257fe0345333b4eed208f4774fcf4f930395dfc7ea6cc48fbe
+2023-572,118-hr-4821,19,Harshbarger of Tennessee Part A Amendment No. 66,438,1,3,2,0,1222f5fc149b9b1bb7369edcca948b0d274599c7f78107e7aec03577c195bbe0
+2023-573,118-hr-4821,22,Perry of Pennsylvania Part A Amendment No. 70,438,1,3,2,0,fcfea95d4dd87fbece071d0042e3ba559f6486bec2a616381b0c6c1a6e857473
+2023-574,118-hr-4821,25,Boebert of Colorado Part A Amendment No. 73,438,0,4,2,0,1d414814bf39ef36ee211c4e1d3c3a5a4fb50056d6d380dbaf6cdc3a25484d90
+2023-575,118-hr-4821,26,Boebert of Colorado Part B Amendment No. 74,438,2,2,2,0,ad4fb36e69eb6e01da30fca676b400110c29eabfaec0dfc455f05721d3f83ca3
+2023-576,118-hr-4821,30,Burgess of Texas Part A Amendment No. 78,438,0,4,2,0,6dae5019b2c3d9c77de062aaba5e8d2758b28831efe550bf1d2500c2ec0f0e7b
+2023-579,118-hr-4821,37,Crane of Arizona Part A Amendment No. 85,438,0,3,3,0,26ae304915eb018bbb56a4c5244c374599a4884ade0be4ac11d9c9fe672e0810
+2023-580,118-hr-4821,38,Crane of Arizona Part A Amendment No. 86,438,2,1,3,0,d4e79592914737dd8e5368159eb17b5a8a1bd73af71b6957f032967bbed10f31
+2023-581,118-hr-4821,41,Fulcher of Idaho Part A Amendment No. 89,438,2,1,3,0,1a869c79869f81433bf2ba5820d0b7630408a191dea1e9b8f6a73668c1dfb884
+2023-582,118-hr-4821,43,Gosar of Arizona Part A Amendment No. 91,438,2,1,3,0,55fffd6b24ac034b1a0ab29f75d00e032e56cdecc7cc6dd29b036704f05a1e42
+2023-583,118-hr-4821,46,Greene of Georgia Part A Amendment No. 94,438,2,1,3,0,08133ad614d1235effd542e1e75390f9509a62704e04bc3d38a93f0f20273d8b
+2023-584,118-hr-4821,52,McCormick of Georgia Part A Amendment No. 101,438,0,3,3,0,85ad80b9ac3ef90ccb7b9c002410395ee9642560bc384fd11c2e483bff901f75
+2023-585,118-hr-4821,53,McCormick of Georgia Part A Amendment No. 102,438,2,1,3,0,bf9fd8270897360b1f246a5d7fca3ff786b94744e59ea4761fa863e5b73abc21
+2023-586,118-hr-4821,54,Miller of Illinois Part A Amendment No. 103,438,0,3,3,0,517a0e9083402920e8c0c3e2c586aee4d84ce19601ac98a46f39d9993124cafd
+2023-587,118-hr-4821,57,Nehls of Texas Part A Amendment No. 107,438,1,2,3,0,21f57e794332e65f5453eeafc1a3d7f1c3a268d69da07652adac5f45f6acc44f
+2023-588,118-hr-4821,60,Norman of South Carolina Part A Amendment No. 110,438,1,2,3,0,9a9bc01e273e5119bbc954e2007b8a6d0443a8728104de2a2d6df4815d7a3497
+2023-589,118-hr-4821,62,Norman of South Carolina Part A Amendment No. 112,438,0,3,3,0,023280927c7e6c3f705a5d8a7440e1ab1a526df3f703a463f8503c93ea89fe4a
+2023-590,118-hr-4821,63,Norman of South Carolina Part A Amendment No. 113,438,0,3,3,0,8a1e59cacbd4f346d72138f2e6cfacd105429f7995fd078093ddec2b30401eb8
+2023-591,118-hr-4821,65,Norman of South Carolina Part A Amendment No. 115,438,0,3,3,0,49991482668bbaf27b00f90b555f5e6d0469777318f1d76b39a1bcc26223a010
+2023-592,118-hr-4821,66,Ogles of Tennessee Part A Amendment No. 116,438,0,3,3,0,fcaa7486d417153e4b23bd56c14b43a7b9fa282f191f3e4f9af7df962ae81272
+2023-593,118-hr-4821,70,Ogles of Tennessee Part A Amendment No. 120,438,2,2,2,0,6510b1dce542cf4da421113fccd842a5240e54e0b6552eb038bec719df6a8434
+2023-594,118-hr-4821,76,Roy of Texas Part A Amendment No. 126,438,2,2,2,0,d5aa090d094afc0de970b81714a850a42758ef012619ad14fd54403ed1f182fc
+2023-595,118-hr-4821,77,Roy of Texas Part A Amendment No. 127,439,2,2,2,0,2fc47a6c9ad2390e466c015b5f816440549cc389e59da21f5471da1d8b15be17
+2023-603,118-hr-4820,3,Escobar of Texas Part B Amendment No. 5,438,4,1,1,0,7de2a4e955db727045d82c53e573920f21e94ea53c2d82d995eed623c5d72ce0
+2023-604,118-hr-4820,5,Perry of Pennsylvania Part B Amendment No. 20,438,0,5,1,0,6e5d24e98a8026b98dfb5c27d60d3d4dc92af41d2cc4c521930703b8e8ab4ce6
+2023-605,118-hr-4820,9,Perry of Pennsylvania Part B Amendment No. 25,438,0,5,1,0,83cea2ff2befa3ebab7e65605a435fe6e0a2fc33bffe67c1b78d95152991a6d5
+2023-606,118-hr-4820,10,Grothman of Wisconsin Part B Amendment No. 29,438,1,4,1,0,f8d68b3caf56fbcf8ddd1ed285510866156d82463f078596a794b5a614b048d5
+2023-607,118-hr-4820,11,Brecheen of Oklahoma Part B Amendment No. 30,438,1,4,1,0,5742d362a45500e1062ea2892fb16c0b0a37e7510c05bac867e0aab3fe7db254
+2023-609,118-hr-4820,14,Davidson of Ohio Part B Amendment No. 34,438,0,5,1,0,690c982269685e2731bc6260bf64fe9efc64496c5c7b00199bb66b684021d426
+2023-610,118-hr-4820,15,Blunt Rochester of Delaware Part B Amendment No. 36,438,3,2,1,0,d8149eaebb4506a32d8b36f17f80ed4b91ccaa5268a7bf0068cf77f8a6a2cafd
+2023-611,118-hr-4820,16,Grothman of Wisconsin Part B Amendment No. 37,438,0,5,1,0,273253d378687014f9f816dd8e08de30a6eb99c1346fc7aec13fd2bd7392e721
+2023-612,118-hr-4820,18,Schweikert of Arizona Part B Amendment No. 46,438,0,5,1,0,3ff0bb79b52348b71eeb95d9c82167c5df73273a95b18ec1060f845183b91e74
+2023-613,118-hr-4820,19,Schweikert of Arizona Part B Amendment No. 47,438,0,5,1,0,05614500285d678a18e817c20b8b9a37351942e7f12d1b4a98b13bc5c5311e07
+2023-614,118-hr-4820,27,Hageman of Wyoming Part B Amendment No. 57,438,1,4,1,0,c7f0ae75980f84d0924d932c5bc0033163a1c41627bee036e8bd8430ca8c263a
+2023-615,118-hr-4820,29,Massie of Kentucky Part B Amendment No. 59,439,2,3,1,0,faa24beb174102cea77d77d379e1f8f5622cb02424b0e42e02e313ff9d8512a0
+2023-616,118-hr-4820,30,Massie of Kentucky Part B Amendment No. 60,438,2,3,1,0,7e71478665ee156ce59ac24a2c280ac471d7441e823fc08527cc6c6bd67facb5
+2023-617,118-hr-4820,32,Norman of South Carolina Part B Amendment No. 62,438,1,4,1,0,718dfbc255382e95ce4d1cf84daad43dd01e3be96687cf617b2e1743d2efe346
+2023-618,118-hr-4820,34,Norman of South Carolina Part B Amendment No. 64,438,0,5,1,0,f7876ff12277518e48fd4d5dbfad05e0cd1375bb36be84a4f900a09c4692a851
+2023-619,118-hr-4820,36,Norman of South Carolina Part B Amendment No. 66,438,2,3,1,0,b4209b57b7a95d47d8b282a7b9fb000c639c597c2513b152ffdb2cebd66ef9a6
+2023-620,118-hr-4820,43,Santos of New York Part B Amendment No. 73,438,0,5,1,0,3ed995436377ef9a0d775d99ec516bc1e18bcbe05e85d0bcdbb23f24363b7773
+2023-621,118-hr-4820,44,Self of Texas Part B Amendment No. 74,438,1,4,1,0,9fda2e4259fbd6fa9ac04d485511a5198c7103d76776993a2dfdf5675f436076
+2023-623,118-hr-4664,2,Molinaro of New York Part B Amendment No. 2,438,4,2,0,0,fabeb107bb8fe34f426809aaccefd3c5a1ce1002995a1a8c4ee70d5d1b1984fe
+2023-624,118-hr-4664,3,Grothman of Wisconsin Part B Amendment No. 9,438,0,6,0,0,e0fefa639fb80a68e1ac448ee13f88b27e802b0a95ce764e355348d511fdbc8e
+2023-625,118-hr-4664,6,Harshbarger of Tennessee Part B Amendment No. 15,438,1,5,0,0,4b484cf746fd353016e6b41335d5fe7573b8df9033f6186f6aba6ebca52ecba9
+2023-626,118-hr-4664,8,Perry of Pennsylvania Part B Amendment No. 18,438,0,6,0,0,8489f52e184007f7832e62748323a14dd0a08c2283f743227b2a9291871b357e
+2023-627,118-hr-4664,10,Ogles of Tennessee Part B Amendment No. 21,438,1,5,0,0,29e71217593f5239f9f35e414dc727b8316077ca5e68e3dd99211f2e16046a93
+2023-628,118-hr-4664,11,Perry of Pennsylvania Part B Amendment No. 24,438,1,5,0,0,80ab41f5d7e52f2e27d92fba1308879cab3921d94544533d8f5bf65a80d5c432
+2023-629,118-hr-4664,15,Barr of Kentucky Part B Amendment No. 37,438,4,2,0,0,6b3b9df894086c3bbc9dbd1b600f777cc5269b1ae63e331d36d9c080bb1b2fa4
+2023-630,118-hr-4664,16,Barr of Kentucky Part B Amendment No. 38,438,3,3,0,0,85fbe919bdc5d96ac2b4f31faac7e318d2b83bd576f58b41e7837c8771da76fb
+2023-631,118-hr-4664,17,Bean of Florida Part B Amendment No. 39,438,3,3,0,0,534b94b030a2346ab3112da7f0330070acf62fdc5a320f20a3a1a1666ad09c5f
+2023-632,118-hr-4664,20,Burchett of Tennessee Part B Amendment No. 42,438,1,5,0,0,9687d14a7d45f95d2d213cdddd635223c6933b2108624579d7d7399632347e19
+2023-633,118-hr-4664,22,Collins of Georgia Part B Amendment No. 44,438,1,5,0,0,3c6b8065ed2ff6d839b0343838d4658a868ecb298749c6e3633379bee819263e
+2023-634,118-hr-4664,32,Gaetz of Florida Part B Amendment No. 54,438,0,5,1,0,69a99e7da5ef1f5c155b1b7d1215b1045b17dda467cedb3368840b00c5c52b6e
+2023-635,118-hr-4664,36,Harshbarger of Tennessee Part B Amendment No. 63,438,2,3,1,0,88dd8af11c8c45037d8c29ebbb2ae0f0dd682a63ce523eaa3b4c66df5ca673cf
+2023-636,118-hr-4664,52,Ogles of Tennessee Part B Amendment No. 84,438,1,4,1,0,1adf572a1c4b733e03273cc8a77ee60b66109f3552c9399e5e11faac569cad4c
+2023-637,118-hr-4664,54,Ogles of Tennessee Part B Amendment No. 87,438,2,3,1,0,c5fe8bd1f795b19f36e6d4d63307874af57031e12cf75726a3bed07817baae0b
+2023-638,118-hr-4664,57,Rosendale of Montana Part B Amendment No. 91,438,1,4,1,0,3d7ddc38ce7464fc97799c55f86a0f7d1c325eae2462d693b7d7078625e2074a
+2023-639,118-hr-4664,58,Rosendale of Montana Part B Amendment No. 92,438,2,3,1,0,1c1853e1c599504553ee7c36dc1f185ab0315724d78b74f3b166acf4cc7c6987
+2023-640,118-hr-4664,61,Salazar of Florida Part B Amendment No. 95,438,2,3,1,0,dcce1dccfb0d4ac43f6716184bf9cb66725fa636705be11c2075dcc53ba2c81c
+2023-641,118-hr-4664,66,Tenney of New York Part B Amendment No. 100,439,0,5,1,0,38f5639677bf41aa955ce26bec6358f721900e4061dc139a3544877b204f4881
+2023-642,118-hr-4664,67,Tenney of New York Part B Amendment No. 101,438,2,3,1,0,86cbd748b2744a1ebe4bf783d09cde9bc88b65bb087d64da18fa5c0bf2efa6c9
+2023-648,118-hr-5894,2,Miller of Illinois Part B Amendment No. 1,439,1,4,1,0,7cb7ab88d32e1f43f51abc952bceae004fec9df5484de788484e0ce2e28d0ff8
+2023-649,118-hr-5894,13,Good of Virginia Part B Amendment No. 28,439,1,4,1,0,3fa8680d5c09a8df7aca62fc847a342cec9f2f514ef0d0fefce8ecc50e23b2db
+2023-650,118-hr-5894,14,Good of Virginia Part B Amendment No. 32,439,0,5,1,0,6d763783f475666fee02ca6a4967962567532546c2bc3d94282f67be84899b42
+2023-651,118-hr-5894,15,Rosendale of Montana Part B Amendment No. 33,439,1,4,1,0,1113e9837b169f890d0f23c5b54bd4dd3cc650f7b0897df9ca0f7003394b10bd
+2023-652,118-hr-5894,17,Mills of Florida Part B Amendment No. 35,439,1,4,1,0,6e76c981ed018ecf3fb21b104efab1b240a6b4b489648e8d2e8934b98cf8851f
+2023-653,118-hr-5894,22,Good of Virginia Part B Amendment No. 55,439,1,4,1,0,86e01007700cc509c287b69f79d7831b9b65502224eb0f35c596ae5ea7080802
+2023-654,118-hr-5894,26,Biggs of Arizona Part B Amendment No. 69,439,0,5,1,0,f71753c4e211a72081049ab83c154aea7e22798c8c35ec4e1ad3ab283dd0789c
+2023-655,118-hr-5894,27,Biggs of Arizona Part B Amendment No. 70,439,0,5,1,0,f88c141844c31dbfceaa16149591b8837b3c83dad786d750d3be2d8938005bf4
+2023-656,118-hr-5894,28,Biggs of Arizona Part B Amendment No. 71,439,0,5,1,0,8a35979eeb61e22fc62ab38e6d49ea2ad30a052364c362f38366a435d1308211
+2023-657,118-hr-5894,29,Biggs of Arizona Part B Amendment No. 76,439,0,5,1,0,ff3f053180615801d3d6caeead4cfd3e6524b096c65e63f9e8f072282a190436
+2023-661,118-hr-5894,30,Perry of Pennsylvania Part B Amendment No. 78,439,1,4,1,0,d79734fcb8d52f503fe00e79e2ec0100679e18e8ead5083b48a5d4eb5bfdc404
+2023-662,118-hr-5894,37,Biggs of Arizona Part B Amendment No. 86,439,1,4,1,0,575b34b6a09e5acf660567d98b755c9eb2ac7a333b66279574e84a2f23eaa2cf
+2023-663,118-hr-5894,40,Crane of Arizona Part B Amendment No. 92,439,1,4,1,0,00b4cf237feb3dc0438044fde2e21389d3b0ce230e3fd85a8a262d5b2ae251c8
+2023-664,118-hr-5894,46,Greene of Georgia Part B Amendment No. 103,439,1,4,1,0,99820b887b10008c0f23d261faa0f76adccfdfb343b12101b0c6ea4eeeb4b7c3
+2023-665,118-hr-5894,47,Greene of Georgia Part B Amendment No. 104,439,0,5,1,0,e2f265e2fc0863b55903132573807043a679c8c61936b5dc7fbda78d2bae31d9
+2023-666,118-hr-5894,54,Hern of Oklahoma Part B Amendment No. 111,439,5,0,1,0,51a45d87848e6ec9a357dc00be44832c87b4321e0976e5cec131de027f87108c
+2023-667,118-hr-5894,55,Higgins of Louisiana Part B Amendment No. 112,439,1,4,1,0,bc0e44d0ada12143378346e9ea97a45e0bb503ee8265de65bc08742d8c0ea403
+2023-668,118-hr-5894,56,Higgins of Louisiana Part B Amendment No. 113,439,1,4,1,0,86a04ea001a31677663a3a22e464efb5fbc9a7ed6d3a503d8e31badf951563b0
+2023-669,118-hr-5894,57,Lawler of New York Part B Amendment No. 114,439,3,2,1,0,3fed3e2eaccc9a378a03faa71b8c7fbbe2dad5f2b97eb400fee645f0fae7cc82
+2023-670,118-hr-5894,60,McCormick of Georgia Part B Amendment No. 117,439,0,5,1,0,e70ebb1ecabcbd39dd9d75c4e189457995648610f922437a0fc09c32df27e880
+2023-671,118-hr-5894,61,Miller of Illinois Part B Amendment No. 118,439,1,4,1,0,b4a43e42a0a66ff7fc82a7d8e737843fd683d9a311e2640e7690c33764914708
+2023-672,118-hr-5894,62,Miller of Illinois Part B Amendment No. 119,439,1,4,1,0,5972f9428a674f13612dbbc1d736109c81b25e54f8d843ae2d62b171c40ed2ea
+2023-673,118-hr-5894,64,Miller of Illinois Part B Amendment No. 121,439,1,4,1,0,6f3a671b19c8da0b567b097db9c44cbf5f1abd7f38c959d474d302d065411f14
+2023-674,118-hr-5894,66,Miller-Meeks of Iowa Part B Amendment No. 123,439,2,3,1,0,23170355caa3e64ad8a455140c5837b78fbb5295d4a44722ab3b1b2ada603f6d
+2023-675,118-hr-5894,76,Rosendale of Montana Part B Amendment No. 134,439,1,4,1,0,8fc3175c963628dcccb7998a7e68f802b52b0716ab08155ca30586a80b29d667
+2023-680,118-hr-5961,1,Fitzpatrick of Pennsylvania Part C Amendment No. 1,440,3,0,3,0,de1e52c70e4034d751454d056ac3f6d42e77519d67c59e2a4c6e386f469084f9
+2023-681,118-hr-5961,5,Ogles of Tennessee Part C Amendment No. 5,440,3,0,3,0,013ecdd2515023207fdf51741f2cdefc812d3059d2ed222455f6cd9f9bb87791
+2023-682,118-hr-5961,6,Ogles of Tennessee Part C Amendment No. 6,440,1,1,4,0,2cbcdbd8a45c172dd845a8f27091dd57d2e8c277f78c91870b5f97c235a6bdd8
+2023-683,118-hr-5961,8,Ogles of Tennessee Part C Amendment No. 8,440,2,2,2,0,7e7142013e9bb824eb9ad37ef4b679e63f0207523ca82b1e42cbcf93ffd18f74
+2023-684,118-hr-5961,9,Pfluger of Texas Part C Amendment No. 9,441,2,2,2,0,4618a9ff9c433c13c1c0dcdd6dc746cc079fd9580e283723ab24437e9ac0467c
+2023-685,118-hr-5961,10,Porter of California Part C Amendment No. 10,440,4,0,2,0,2835d140f996aa1841d277518ab2bcb2748559cb7954e84314dfb950e8b3cda0
+2023-686,118-hr-5961,12,Jackson of Illinois Part C Amendment No. 12,440,2,2,2,0,432f0d4accf47b7da05916d92c48c7b81e0a25dc6c193356b5f40786cd29695e
+2023-688,118-hr-5283,2,Velazquez of New York Part A Amendment No. 2,440,2,2,2,0,530649bc1b5d668017169a5db7b88b93e7c6ac5e9d102eb8a09cd39b4f0f7512
+2023-698,118-hr-5933,5,Molinaro of New York Part B Amendment No. 5,439,5,0,1,0,b73506e8f18008d42b1ccf7a4ba564a69678d342ba142f249f796b2dc78cb4ab
+2023-699,118-hr-5933,6,Ogles of Tennessee Part B Amendment No. 6,439,0,5,1,0,ebe40f6204be8abdb79a081a7e1e744a8bfeb6201896ba5066797baef8c1d2d0
+2023-700,118-hr-5933,8,Scott of Virginia Part B Amendment No. 8,439,3,2,1,0,c53ffef161351875dfa2e8ba69c17b718fb35f0fd2d8606168b8e9ba1589eea9
+2024-024,118-hr-5585,1,Crockett of Texas Part A Amendment No. 1,437,2,1,3,0,f3128a94992d58158beb7daae9a35a023d0fef6fa4d830bb8ad7c838f4d1e346
+2024-026,118-hr-6678,1,D’Esposito of New York Part B Amendment No. 1,431,0,0,0,0,587aa5c8ca2758ab76445e1191e9c3e873112fbf48c4ceffd1325df7300078f7
+2024-068,118-hr-2799,1,Lawler of New York Part B Amendment No. 1,437,1,3,2,0,ee69f47246124188db765154ad142a10f1a0698051e73c3e9892fc63110738b3
+2024-069,118-hr-2799,2,Huizenga of Michigan Part B Amendment No. 2,437,1,3,2,0,f41fea6b2facb83a4104bbfbd8b26aafad4bd6ebd3f2999109af52c06d2af390
+2024-070,118-hr-2799,3,Lucas of Oklahoma Part B Amendment No. 3,437,1,3,2,0,f0cd7bd3c1ecbdba4c80af72698430190dbc339bc1b0c8d2c6127cd5db0e09bc
+2024-071,118-hr-2799,4,Wagner of Missouri Part B Amendment No. 4,437,1,3,2,0,dbd3427371eda19b47e66069b9782b4d29bf0aa3dce0a4c4614cd499c35cf655
+2024-072,118-hr-2799,5,Sherman of California Part B Amendment No. 5,437,3,1,2,0,37778c793441a49b3d2809d6ab84971b424eee81bb47209b1656d754ef14a04f
+2024-073,118-hr-2799,6,Houlahan of Pennsylvania Part B Amendment No. 6,437,3,1,2,0,af5710823fb263549138c08e0f492cfff53e9366a10c3a09b074d045342c1290
+2024-074,118-hr-2799,7,Tlaib of Michigan Part B Amendment No. 7,437,3,1,2,0,8478bddb94ec4f89ee8a4ef79f0a63db58c835f568e6fe3cdabeb4de21601ae6
+2024-075,118-hr-2799,8,Lynch of Massachusetts Part B Amendment No. 8,437,3,1,2,0,9501a69ea1b0c1a44b85ca5b91c1f8ab61014ff0085eae5a0655359c7463f9e9
+2024-076,118-hr-2799,9,Waters of California Part B Amendment No. 9,438,3,1,2,0,1b32b40e080c7401ae444841094ad7ffa2a9bed44b342d49f1e3f6cf9d11dcf6
+2024-099,118-hr-7023,7,Graves of Louisiana Amendment No. 8,437,2,3,1,0,e533648c0346dcab18f0e8e8bd4e458f01015f6476860bc277f6aa4245d04bd5
+2024-114,118-hr-7888,1,Biggs of Arizona Amendment No. 1,437,2,1,3,0,059cc3bc91fb2d6169fc99b61d37986358fc54429b9fa1cb3816fd326994670b
+2024-115,118-hr-7888,2,Roy of Texas Amendment No. 2,437,3,0,3,0,268ceaeec6de94694f1cc18386f3b5a13d864b076c32128ac3ebc0f2ad90f6fb
+2024-116,118-hr-7888,4,Crenshaw of Texas Amendment No. 4,436,2,1,3,0,60cbc52c91bc4e28a0c09700f1c287a13a32f47117ffcca88cadf5047ea1a083
+2024-117,118-hr-7888,5,Waltz of Florida Amendment No. 5,436,1,2,3,0,b55d0ca6b4d5816ff30a36d20a456a214aa045994f9fc6e05016a3394c466b92
+2024-118,118-hr-7888,6,Turner of Ohio Amendment No. 6,436,1,2,3,0,802569ca70e271501c9e232d820f8030f0072710ce7f2af1cc84245886b920a5
+2024-135,118-hr-4639,3,LaLota of New York Amendment No. 3,436,2,2,2,0,ec7425f85211cf923c97e0cba75224a8a4573cbc50cc64efbfa8581262e41656
+2024-144,118-hr-8038,2,Nunn of Iowa Part E Amendment No. 2,436,1,2,3,0,cba6227359be8e03c6fc814a99bc4e5f08b3dee7100014066238c427296fb6b2
+2024-147,118-hr-8035,1,Spartz of Indiana Part B Amendment No. 1,436,0,4,2,0,460d7a7ad22ce178e24c19c1ddd86d44dd29f4f055173c5dc7a5f2081363465d
+2024-148,118-hr-8035,2,Greene of Georgia Part B Amendment No. 2,436,0,4,2,0,12322a0c8ed7404baf778cbad3c5299e382fa7d32b0352f2273b7cfce038d1f5
+2024-149,118-hr-8035,3,Cammack of Florida Part B Amendment No. 4,436,0,4,2,0,3dcd98e92f76f8b2c9cfbad945fa101590e6f0ee0ce8d13e77e249c929b7f400
+2024-182,118-hr-6192,3,Kelly of Pennsylvania Amendment No. 3,435,1,3,2,0,63706d3a8a03f1eabea9e4980a45e9588d1e76e84700f9e8116e76dfe8ef69d3
+2024-214,118-hr-8146,4,Houlahan of Pennsylvania Part B Amendment No. 6,436,2,0,4,0,1b809909fe77e4e096e43bf3e927363b33b4cbc8a188e3614ff0b740492244fb
+2024-223,118-hr-4763,1,Casar of Texas Part B Amendment No. 1,436,2,1,3,0,faf95085dfbcb55858c63751a87cbe3cff49b337eb1d69533dcdc3d9c644e969
+2024-224,118-hr-4763,3,Norman of South Carolina Part B Amendment No. 3,436,3,0,3,0,e4572b38a063b6b59c16e1781854b3d38c1daa06cecc853bc683fbb49cdfd0a0
+2024-225,118-hr-4763,4,Perry of Pennsylvania Part B Amendment No. 4,436,1,2,3,0,dd26fc8cbb35f7ed006b89c5f2f96ebce104da59852d80d7b59b3d051a85f290
+2024-227,118-hr-5403,1,Ogles of Tennessee Part C Amendment No. 1,435,1,2,3,0,4edd9fc1c4eb7045acb072146616be0997cbcdbd62f3bb8b512897272b442c96
+2024-228,118-hr-5403,2,Mooney of West Virginia Part C Amendment No. 2,435,1,2,3,0,8968bdbbe05027ec30f25c81f19a782812e16b2b0502b2a65b1fa1f32a2ffda7
+2024-229,118-hr-5403,3,Davidson of Ohio Part C Amendment No. 3,435,1,2,3,0,3ac872d6e279533d9619581480a04dec1088e3a2d94ada6757031af809693266
+2024-237,118-hr-8580,4,Bost of Illinois Part B Amendment No. 8,436,0,3,3,0,508dab603e2028274b160eae041b718b3a44d93d39e9b973aa752a6813e5cbe6
+2024-238,118-hr-8580,6,Crane of Arizona Part B Amendment No. 10,436,0,3,3,0,57379693cf02fe976e11c644346df7ee1153792583d7bdecf7391230ab8c6074
+2024-239,118-hr-8580,7,Greene of Georgia Part B Amendment No. 16,436,0,2,4,0,2dd52ae30232041c51e9be82db45c573c30eae73c85aa8477d60e51e149db929
+2024-240,118-hr-8580,14,Mast of Florida Part B Amendment No. 28,436,3,0,3,0,e95299a1096c1a1255dc17e99aee3624b24406d55f40bacd39277257f107202a
+2024-241,118-hr-8580,27,Self of Texas Part B Amendment No. 42,437,0,3,3,0,8b2387b5cb57eaafda163d48935a618ebfc1a6118d5e23173128c6ca33fd63ce
+2024-243,118-hr-8580,28,Schweikert of Arizona Part B Amendment No. 43,436,2,1,3,0,429e7fc054cc2d7e1e5d0ba04bdca08c939e67c610ccd7343dac7fd7c6f93437
+2024-244,118-hr-8580,29,Schweikert of Arizona Part B Amendment No. 44,436,3,0,3,0,8add84087c8b5acdc51773ce257e294b334fd24d5a1b6050c6a2d7100b2b44ee
+2024-245,118-hr-8580,30,Steube of Florida Part B Amendment No. 45,436,0,3,3,0,5635d6bb9e8dd3dd097a09dc5d1c56069c298ba2809976829495541e934e8e0e
+2024-253,118-hr-8070,5,Mast of Florida Part B Amendment No. 8,437,1,3,2,0,249f9945f0310bb369ddcbe1f1d96ea21b16ffefffca7a773f794901773d1eb0
+2024-254,118-hr-8070,8,Greene of Georgia Part B Amendment No. 22,437,2,3,1,0,41341b65709bd82bc57473448c6ee41e41d387bfcacb9afd3d10e798b3497aae
+2024-255,118-hr-8070,9,Biggs of Arizona Part B Amendment No. 23,437,1,4,1,0,1ec6f5fa5156b0c6f703e4396ec74a7cfa9377949202820c67abfea68a012526
+2024-256,118-hr-8070,10,Roy of Texas Part B Amendment No. 24,437,2,3,1,0,1be2440c9bec9fa906c013a3947785800461917ba256a878598fa6bc9d8cfbf5
+2024-257,118-hr-8070,11,Mace of South Carolina Part B Amendment No. 28,437,2,2,2,0,db0c98bd09dfe9531bb0a9fb1547b91de6c25ed1af0e077873986215087574ad
+2024-258,118-hr-8070,13,Waltz of Florida Part B Amendment No. 35,436,2,3,1,0,917b86b7ec332b9e0b1ca60071d935b8d9f6d5ac346736f1d27894047cb72f9e
+2024-259,118-hr-8070,14,Biggs of Arizona Part B Amendment No. 36,437,0,5,1,0,0211fb97b156c57f29504cfcac37fdecfd9a3f16a813bec53ce9c3b8dc5c21a8
+2024-261,118-hr-8070,15,Greene of Georgia Part B Amendment No. 37,436,0,4,2,0,ae7b0a75f5fc224410531e35148fe2a5567d78ac25d9c424dace64635dd99bc4
+2024-262,118-hr-8070,28,Rosendale of Montana Part B Amendment No. 52,437,2,3,1,0,dab2e87a30bbebfb7526554ac24eee576c8d5e0ccb3110b11b08304f0964b8c0
+2024-263,118-hr-8070,31,Van Duyne of Texas Part B Amendment No. 55,437,2,3,1,0,840108cab38dc006f0155565887a3f6725d5caca2b94e397b1c1e7d277ca2c06
+2024-264,118-hr-8070,16,Gaetz of Florida Part B Amendment No. 40,436,1,4,1,0,c65e6f5f5b50cab0f05877e70bdf0551b0dd43dee8e74806caeb8d8289b5ae3e
+2024-265,118-hr-8070,17,Grothman of Wisconsin Part B Amendment No. 41,437,2,3,1,0,043b622dd9904d58956be9378922bbb97b4a899ec25d7d31dc8bb363fddca345
+2024-266,118-hr-8070,18,Norman of South Carolina Part B Amendment No. 42,437,1,4,1,1,2f6fd213fa04f185e1df0a7311ac6eb112d8533b83b2bb4e1f3f640d4c45c8b1
+2024-267,118-hr-8070,18,Norman of South Carolina Part B Amendment No. 42,431,0,0,0,0,4500aa69893d63f2247970e89bec8c37f19c781a4e44bc947b5f05c35c2c1c54
+2024-268,118-hr-8070,19,Higgins of Louisiana Part B Amendment No. 43,437,2,3,1,0,4d770a3257c78b95702b00ad833c7b035057891a281615e12b77b5a2f2eafc33
+2024-269,118-hr-8070,20,Clyde of Georgia Part B Amendment No. 44,437,2,3,1,0,144f095a09a93595be2131fa0d41dec21fed5c6dc724f191bca9ddd2afe9baac
+2024-270,118-hr-8070,21,Williams of Texas Part B Amendment No. 45,437,2,3,1,0,09ecf394241d8c9796ddf8c90a1454fe07f00c21539ecfcb39eebefb963c4620
+2024-271,118-hr-8070,22,Steube of Florida Part B Amendment No. 46,437,2,2,2,0,d2cc2cd653829f40fc455419d646d470b614ad24eb528d1501707458052e611b
+2024-272,118-hr-8070,24,Boebert of Colorado Part B Amendment No. 48,437,2,2,2,0,3c6d81844b03d5250180dca99f543f199b337408fb4b64931b8675a60d3e315a
+2024-273,118-hr-8070,25,Mills of Florida Part B Amendment No. 49,437,2,2,2,0,d1aff5012085e2ef820f32976670403266a0f8e98810f4a1449d0f5ab4ed72a9
+2024-274,118-hr-8070,26,Waltz of Florida Part B Amendment No. 50,437,2,2,2,0,8608b21e4851ab1afded4b4e796dbf1e390449463bb79ab47354e3d993527075
+2024-275,118-hr-8070,29,Norman of South Carolina Part B Amendment No. 53,437,2,2,2,0,25e097b6e2ec0c54ce1617703ffc9c46a3cdccb38fd90ff15bb20efbe57ea467
+2024-276,118-hr-8070,36,Perry of Pennsylvania Part B Amendment No. 56,437,1,3,2,0,73fd32277b2dfb94de6c637427503113e94719db316125aa2aae21d25a6af7ce
+2024-277,118-hr-8070,38,James of Michigan Part B Amendment No. 228,436,1,3,2,0,9d059cbc6c187523ce193d4c734d2eb16dc691052902ae50304ede5d0b7a6824
+2024-285,118-hr-8752,3,Biggs of Arizona Part C Amendment No. 4,438,1,4,1,0,2e5b9c4651558ccfe5488ca0d1a1a294bdb6bcc6a565181a52454806c2043035
+2024-286,118-hr-8752,6,Clyde of Georgia Part C Amendment No. 11,437,0,4,2,0,0d40b4d13e6c764f879f804cc5e57e31d04ea1b97ef3011c1349437311dddeb0
+2024-287,118-hr-8752,9,Greene of Georgia Part C Amendment No. 18,438,0,5,1,0,0ead6c4bd20831c6bf848de8f03eba726ed4019ca492cdd7840cc4721d5878a1
+2024-288,118-hr-8752,11,Grothman of Wisconsin Part C Amendment No. 20,438,1,4,1,0,9b3aa8d0c75227c3d4f9117d7d2d7ff9b1432d5862091068990ca244aa70025d
+2024-289,118-hr-8752,19,Ogles of Tennessee Part C Amendment No. 43,438,2,3,1,0,7c9266065c263ab4c5247ec0b1bbfdbf270b5e44ab2f6d02fc10b2052cf045bc
+2024-290,118-hr-8752,21,Ogles of Tennessee Part C Amendment No. 45,438,1,4,1,1,96a3f88e945e9bb5bbe6132d989e898c4c6cafdd95a37ac27fd07f25a35f3d0b
+2024-291,118-hr-8752,21,Ogles of Tennessee Part C Amendment No. 45,432,0,0,0,0,b8923cb4be9e896546d36c9ba881997ceedbc9f00c709bdb8274ed8b5acbf9b7
+2024-292,118-hr-8752,25,Rosendale of Montana Part C Amendment No. 53,438,1,4,1,0,b635922f5e74dfa460baec5380bd3d0ccd646acc6593802fa20a919c2767ac5e
+2024-293,118-hr-8752,26,Roy of Texas Part C Amendment No. 54,438,0,5,1,0,aa44d502cedbfba727106929cf74ba25ed1dcde0d58f664833b256cd82ef6a1f
+2024-294,118-hr-8752,29,Steube of Florida Part C Amendment No. 57,438,2,3,1,0,38c972f3983577d6d7c0d3264ba3f5fe4e06879331d5c54bb23898a7716f87b1
+2024-295,118-hr-8752,30,Tiffany of Wisconsin Part C Amendment No. 58,438,1,4,1,0,d4ca0c86da95040e482e02c723be37213644fad3a06a67fc64a58982e12ad928
+2024-296,118-hr-8752,31,Tiffany of Wisconsin Part C Amendment No. 59,438,1,4,1,0,ec3cd8d1c7c2057f656276f190c3b4ba780c5dac490269062118cb1b887e02a2
+2024-297,118-hr-8771,2,Brecheen of Oklahoma Part B Amendment No. 1,437,0,4,2,0,71f8c5d577c91fbfec5f32bf50f696f81e6a0a9fbf047af2baff85d1d11c8e3a
+2024-298,118-hr-8771,3,Brecheen of Oklahoma Part B Amendment No. 2,437,0,4,2,0,3d060122628d08a516ca5e3ab880bb0d2e709943015bada83f282e261736c64d
+2024-299,118-hr-8771,4,Brecheen of Oklahoma Part B Amendment No. 3,437,0,4,2,0,7d34580b106dd8745789d0c5cd5d76f3d2e8f262c7085cc2ecec861a462dcac4
+2024-300,118-hr-8771,5,Burchett of Tennessee Part B Amendment No. 4,437,0,3,3,0,7df842492414a42c33d30a8a004dae70bbe0e6c7672be3dab4b9abaf847d4a62
+2024-301,118-hr-8771,9,Burchett of Tennessee Part B Amendment No. 9,437,0,4,2,0,3fd32722a0f351d1e8442d09dd803ea7e6dce34d5a851c75bbc7dba6c85c0b39
+2024-302,118-hr-8771,10,Gosar of Arizona Part B Amendment No. 13,437,0,4,2,0,122f43386ad8d5b3c546798bd85da947f0056097a94ce24aaad19dba62abdee4
+2024-303,118-hr-8771,11,Gosar of Arizona Part B Amendment No. 14,437,0,4,2,0,91bd227e1ad9cc42dc71efc349a10fae41aa0eb8127a96a15b368c06d287fefa
+2024-304,118-hr-8771,12,Gosar of Arizona Part B Amendment No. 15,437,0,4,2,0,9f9deb00d7586b720ac882fc0fae03decf49ac5922dd54a91cfd47bc971de977
+2024-305,118-hr-8771,13,Gosar of Arizona Part B Amendment No. 16,437,0,4,2,0,dcfc17399ea1e6f7cbf865f34a6e70780ef090fcddf89fac5a18988cee6d573e
+2024-306,118-hr-8771,14,Greene of Georgia Part B Amendment No. 18,437,1,3,2,0,1c76e668bcb165e9474bf0e7d8f9a28c1af4201ca28e026379be2627b8a3077c
+2024-307,118-hr-8771,15,Greene of Georgia Part B Amendment No. 19,437,0,4,2,0,1eac137ebb12a5542d6cdf5fc1973305158ae3f1aa83e7177f760234e5467a10
+2024-308,118-hr-8771,16,Greene of Georgia Part B Amendment No. 20,437,0,4,2,0,b33062a10bd61a49917d7f634f59eaeac17abac30ad2cceb0ac40a7f11838aed
+2024-309,118-hr-8771,17,Hageman of Wyoming Part B Amendment No. 21,437,0,4,2,0,84946542ffc04ab2b978cd5e7ee17e560e52490f5bf6baefad4cd9db156b4873
+2024-310,118-hr-8771,18,Hageman of Wyoming Part B Amendment No. 22,437,1,3,2,0,1a4ec7ba229d4c8316628c28d8b0dcb4ba2bf47c19ee0dffc972e750fd5c420d
+2024-311,118-hr-8771,22,Mace of South Carolina Part B Amendment No. 35,437,0,4,2,0,c4c4ab20ded82120f0b2079137caecf2885235c5c9f80613c8c1d1f94a2dc0a1
+2024-312,118-hr-8771,23,Mace of South Carolina Part B Amendment No. 36,437,1,3,2,0,3453cdf1cbfc6d725f918d3aba455883c547cebd994296d4f4d962ade85e34f2
+2024-313,118-hr-8771,24,Moskowitz of Florida Part B Amendment No. 45,437,1,3,2,0,5444e840fccc515b48032aafa505c65df459abdd1b021a39baed49be07ad3b61
+2024-314,118-hr-8771,27,Ogles of Tennessee Part B Amendment No. 50,437,1,3,2,0,28a0f6dfaed0a4a6fc7ed7cc53af96b94d3e3c438658e82168c4fa4f07ecd00c
+2024-315,118-hr-8771,28,Perry of Pennsylvania Part B Amendment No. 54,437,1,3,2,0,96ec615c194636e76185d2cb7e983ec83c8d6b09def97bd615e46da9e5a53641
+2024-316,118-hr-8771,30,Spartz of Indiana Part B Amendment No. 59,437,1,3,2,0,f54abce441ee1aa86e48ba8c25b57d73d8e19fa94227392236313991fe333d71
+2024-317,118-hr-8771,31,Steube of Florida Part B Amendment No. 61,437,1,3,2,0,1cb9f44f70e6ad08850c32d33ecaa92c64e28a9396117d2ce1fba800a920849a
+2024-318,118-hr-8771,33,Tenney of New York Part B Amendment No. 63,437,2,3,1,0,2bb5c289df8dc24db2199ac9802119a493bfb72a3411db9749671d6fa1bda95a
+2024-319,118-hr-8771,34,Tenney of New York Part B Amendment No. 64,437,2,3,1,0,09deab6ff6976d2caa3fcd339c55d9df4799cd6173bb81598de95ec47270f516
+2024-320,118-hr-8771,36,Tiffany of Wisconsin Part B Amendment No. 68,437,2,3,1,0,c22a72bea6cf76c1555605790eeee807dd83c63b90835a9d2abe8bb70b7bc1ed
+2024-321,118-hr-8771,37,Waltz of Florida Part B Amendment No. 72,437,2,3,1,0,ba1cdf67349d141f19dc18e906e81b6b98498f3b4d92c18ef6b9b0e09c00920b
+2024-322,118-hr-8771,38,Wilson of South Carolina Part B Amendment No. 75,437,3,2,1,0,100df38b2e633eea0a15e06198e27d8117149cb90c74fc7df2209f7703980002
+2024-323,118-hr-8774,6,Greene of Georgia Part A Amendment No. 56,437,0,5,1,0,57bf37dfedbdca936e25735f2c359b46d055f664e8ecbf76ad399ef393f486ed
+2024-324,118-hr-8774,7,Greene of Georgia Part A Amendment No. 57,437,0,5,1,0,ab54563d297828709ee1dd3859c04de4013512854f79da956acc5513e7e96133
+2024-325,118-hr-8774,9,Jayapal of Washington Part A Amendment No. 72,437,2,3,1,0,01668e2d3c292c32fa23d4eea5633c94ad83373e75b7b5ac46427f754ba79964
+2024-326,118-hr-8774,10,Moore of Alabama Part A Amendment No. 129,437,2,3,1,0,d938ee65d767690a51b2c158eed79796c5a51c21661ccdbad1345934860f2282
+2024-327,118-hr-8774,13,Tenney of New York Part A Amendment No. 163,438,0,3,3,0,2b4cd0f447e3984186b75cdbe5fc66c6468b3199015e0e57a701704794cf0f1c
+2024-328,118-hr-8774,14,Tenney of New York Part A Amendment No. 164,438,0,3,3,0,9cdc1c53f2c2f2bde097d6394e70be3d80ae35a6de1710df7ccb830f57a5da88
+2024-329,118-hr-8774,15,Titus of Nevada Part A Amendment No. 171,437,1,2,3,0,c39f458bd0f5ad8a9cf01eec0ede7cbc9c466c7047d68f3a26e429d4d19e22d8
+2024-348,118-hr-8772,1,Huizenga of Michigan Amendment No. 1,438,1,3,2,0,4704659e979c1ec52f44132dbe8a8bfdd59eab283948797a0a93af10f74f461f
+2024-349,118-hr-8772,3,Self of Texas Amendment No. 3,438,1,3,2,0,36f8a8aec0708005505339cf0e128d1c84afcdda58cdb4f991df5610b1edaf48
+2024-350,118-hr-8772,4,Jackson of Texas Amendment No. 4,438,0,4,2,0,da90d52ebc929fa4cdbf130b7d81a2dfde7c92c6fa60fa6244d3dcd49fbce728
+2024-363,118-hr-8997,13,Ogles of Tennessee Part A Amendment No. 36,438,0,2,4,0,3b17053ae4d3e1c62cea47faac6c2bf68fa6059f021c83bb23b9ab14c1a6d7f6
+2024-364,118-hr-8997,18,Perry of Pennsylvania Part A Amendment No. 42,438,1,3,2,0,5f5ac8554728fe802ed54dfd2b96f702f983680d5fc8b270fd4ad009ca44a98e
+2024-365,118-hr-8997,19,Perry of Pennsylvania Part A Amendment No. 43,437,0,4,2,0,2a13d0e7537f068e1c628c5a9b2c55a2a1a2cb5e48ec4532b8ee7a1e94a9e461
+2024-366,118-hr-8997,20,Perry of Pennsylvania Part A Amendment No. 44,437,0,4,2,0,fde7320532436027010a05fbe48924d625d7b89caa593b0f331edbf763e50a34
+2024-367,118-hr-8997,21,Perry of Pennsylvania Part A Amendment No. 45,437,0,4,2,0,c72c01ebc5c15323304603b4b12d9d9c115b465512ba0c4b7c91cba6d42a3147
+2024-368,118-hr-8997,22,Perry of Pennsylvania Part A Amendment No. 46,437,0,4,2,0,d9d2485598a3356e9692426f843e5bed89fd20988f8c63b2b3a2d2e143449963
+2024-369,118-hr-8997,23,Perry of Pennsylvania Part A Amendment No. 47,437,0,4,2,0,06ac5c6a804977218e3a603dab8fe110a0bd4154de74c7115958de05f3874bf7
+2024-370,118-hr-8997,24,Perry of Pennsylvania Part A Amendment No. 48,437,0,4,2,0,54cb5bff53fcca3f2a7bdfb67c9eef63478719dce88b305ef9aced0bf09695e6
+2024-371,118-hr-8997,25,Perry of Pennsylvania Part A Amendment No. 49,437,0,4,2,0,50c8769283bd670fa13a8584821e71f409050ef8ba196be7e95175f6958c5fc3
+2024-372,118-hr-8997,26,Perry of Pennsylvania Part A Amendment No. 50,437,0,4,2,0,d4ac6c5a66c5dffc804b1a8dc98dfd127dd949db78d713746628a418329da680
+2024-373,118-hr-8997,27,Perry of Pennsylvania Part A Amendment No. 51,437,0,4,2,0,aa40fcc853db41fccc41ae927f63dc0f617779581a99cd72111972bb5921c364
+2024-374,118-hr-8997,28,Rosendale of Montana Part A Amendment No. 53,438,1,3,2,0,a39c58ac1773ec3cb9f7a4182e1e706aaffb2de9db02ea3707bb2c1b82f5e215
+2024-375,118-hr-8997,29,Roy of Texas Part A Amendment No. 54,438,1,3,2,0,08c7298666931e41f89078b95cb27a4e887050f19882d9e1e517ac95ba6e8455
+2024-376,118-hr-8997,31,Roy of Texas Part A Amendment No. 56,437,0,4,2,0,e9ed6f53b0fa1e40af22eff4446eb4f1bd5bab4fa7893dfd35466dad292504f7
+2024-377,118-hr-8997,34,Van Drew of New Jersey Part A Amendment No. 62,437,0,4,2,0,5afc61427eee67a55af435934940239e9fed56a29f3d2dd56e91ccfa221864cb
+2024-378,118-hr-8997,35,Van Drew of New Jersey Part A Amendment No. 63,437,0,4,2,0,d286a811bf18e00b5ade27d2ac3674484d93d99bcd6f8eda948a3de33cea61a3
+2024-379,118-hr-8997,36,Van Drew of New Jersey Part A Amendment No. 64,437,1,3,2,0,b6a272fe8cf838c162af73a7be87d361996bd88ee118a09801bf4d14ce25f437
+2024-381,118-hr-8998,6,Boebert of Colorado Part B Amendment No. 7,437,0,3,3,0,b3fc295328d795c0e2336f5c5e8cff898392148b39afe4b748029fd970a20aa7
+2024-382,118-hr-8998,7,Boebert of Colorado Part B Amendment No. 8,437,0,3,3,0,bd5565553214bf5e84fc9b101ed816b528d1042a1341031d18ec3c934ee7b186
+2024-383,118-hr-8998,8,Boebert of Colorado Part B Amendment No. 9,437,0,3,3,0,a82f18e7cddd3367a15451d8a0d2d6596756d13b57175753dbc17f3a83357741
+2024-384,118-hr-8998,16,Boebert of Colorado Part B Amendment No. 18,438,0,3,3,0,88f109247069741da424f4a42cc2ba8293e78769bbcb133f07180a35fcf316b7
+2024-385,118-hr-8998,18,Boebert of Colorado Part B Amendment No. 20,437,0,3,3,0,d64d159f19eec2ea38683acb2adcff5213f9dbabaf364844026c40f9904c7937
+2024-386,118-hr-8998,21,Brecheen of Oklahoma Part B Amendment No. 23,437,0,3,3,0,a36ed741c3652d311f9533ec4cf7b4b97d7b3a6f5b51be1324594c4aa2aa69f0
+2024-387,118-hr-8998,22,Brecheen of Oklahoma Part B Amendment No. 24,438,0,3,3,0,b7626358723f1441293b909226e9d1588f83e072ec8f0baf7dc30817523dd4b3
+2024-388,118-hr-8998,23,Brecheen of Oklahoma Part B Amendment No. 25,438,0,3,3,0,c3f3c9866bb4875556955a91b6d4405a7ddda626e275da0b1318893f003a6a6e
+2024-389,118-hr-8998,30,Harshbarger of Tennessee Part B Amendment No. 45,437,0,3,3,0,3646f9d91c5ecf38719075e45c8be56bdee148e870f0a06aea5d070ddda882c9
+2024-390,118-hr-8998,35,Miller of Illinois Part B Amendment No. 57,437,0,3,3,0,2787e68e79e3a519c1da38fec36c90ea1c0f7cae05583cf6f764f1bb63dc3ba1
+2024-394,118-hr-8998,44,Perry of Pennsylvania Part B Amendment No. 81,438,0,3,3,0,4c879c0a504dcd01c7a5b6587d2d548505c704ca29dd2f55f4c9bc22b4915bc9
+2024-395,118-hr-8998,45,Perry of Pennsylvania Part B Amendment No. 82,437,0,3,3,0,767747620336af7eeac91a3045c34544ce0b5379477ee6749741e8d41accb6cc
+2024-396,118-hr-8998,46,Perry of Pennsylvania Part B Amendment No. 83,437,0,3,3,0,e4f4c50daf86a1c67b615b27ea72146ce8e023d4a2b446d4cc30346d7b44031e
+2024-397,118-hr-8998,48,Perry of Pennsylvania Part B Amendment No. 85,438,1,2,3,0,28e21ca4c4fb87cd15673b617785e3a1f384c8ac04afc7b9073f37745866d721
+2024-398,118-hr-8998,52,Tenney of New York Part B Amendment No. 91,437,0,3,3,0,01468b937fe03b9b692eea1d88a60d176cbf6b071a02baa0270aead8e26580e1
+2024-406,118-hr-1516,4,Cline of Virginia Part C Amendment No. 4,437,1,2,3,0,4c08ae6f1beadcda84ff180434bba62a844e00e24fc6a35c30154d1882ef9393
+2024-409,118-hr-1425,1,Ogles of Tennessee Part B Amendment No. 1,437,3,0,3,0,c96a9a1378367a5d14d1171cc49f6dfa3d986545994cbb46f540e2205a12938d
+2024-451,118-hr-3334,1,Nunn of Iowa Part B Amendment No. 1,438,3,0,3,0,b98f98a260341dde4730e17848d6036849f16044f2fdb20bf636f5b13e325b9f
+2024-470,118-hr-1449,1,Grijalva of Arizona Amendment No. 1,438,2,1,3,0,029f447a3d92b3797d5d32ac89343ecd442ec4b9865ab5838b07d7b06908d681
+2024-471,118-hr-1449,2,Grijalva of Arizona Amendment No. 2,438,1,1,4,0,be2d275309d6fa2de0671585c2882eb41fe1add85d9e377d49eb5503d40b09de
+2024-487,118-hr-7198,1,Velazquez of New York Part B Amendment No. 1,432,0,0,0,0,2901aa21c41ad9363d34488758fd6783c41dc51613da2316b705e4f6ee3ba0d3

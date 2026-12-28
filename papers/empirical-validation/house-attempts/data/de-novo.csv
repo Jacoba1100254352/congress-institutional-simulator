@@ -1,0 +1,5 @@
+bill_id,day,first,second,number,author,removed_yea,removed_nay,removed_other,other_yea_leaving,other_nay_leaving,printed,source,sha256
+118-hr-2670,2023-07-13,2023-311,2023-312,20,Norman of South Carolina Amendment No. 33,2,3,1,0,0,H3563,https://www.govinfo.gov/content/pkg/CREC-2023-07-13/pdf/CREC-2023-07-13-house.pdf#page=83,1989a15610d06d490ac9757882a13da93b0ee7ef2d1c4b22173786015b876d44
+118-hr-4394,2023-10-26,2023-549,2023-550,34,Norman of South Carolina Part B Amendment No. 50,1,4,1,0,1,H5146,https://www.govinfo.gov/content/pkg/CREC-2023-10-26/pdf/CREC-2023-10-26-house.pdf#page=38,408d14934d77761eef3f49c25819e54d807545d0a6c63f994c8b2cc8cf014b79
+118-hr-8070,2024-06-13,2024-266,2024-267,18,Norman of South Carolina Part B Amendment No. 42,1,4,1,0,0,H4041,https://www.govinfo.gov/content/pkg/CREC-2024-06-13/pdf/CREC-2024-06-13-house.pdf#page=65,2a4d7b36d2057d8c48051dd44b5dced953b21b55d485fdc90ccf960c8c6e78e9
+118-hr-8752,2024-06-26,2024-290,2024-291,21,Ogles of Tennessee Part C Amendment No. 45,1,4,1,1,1,H4212,https://www.govinfo.gov/content/pkg/CREC-2024-06-26/pdf/CREC-2024-06-26-house.pdf#page=58,6da1bf3b57abea950dff8741538842923e1323decac2f6a35dad193fbab2ac4d
