@@ -4,7 +4,10 @@ This repository contains the Congress Institutional Simulator, a Java 21
 comparative institutional-design simulator, plus the ACM Collective
 Intelligence framework manuscript and ODD+D appendix generated from it.
 
-The submitted paper is a framework and stress-test artifact. It compares
+The [framework manuscript](paper/acm-ci-framework/acm-ci-framework.pdf) is
+an anonymous revision for author review. The [publication record](papers/publication-sequence/framework-revision-record.md)
+preserves the earlier artifact and identifies the outstanding status checks.
+The framework compares
 selected legislative mechanism bundles under shared synthetic worlds and reports
 diagnostics for productivity, revision moderation, generated public support,
 risk, administrative cost, and generated public benefit. The results are
