@@ -1,11 +1,13 @@
 """Reconcile the rendered article, including linked roll totals, with the replication data."""
 from collections import Counter
+from datetime import date
 from html.parser import HTMLParser
+from itertools import groupby
 import re
 from urllib.parse import urlsplit
 
-from manuscript import ARTICLE, FIG, PAPER, figure
-from sources import DATA, STUDY, load, require, rows
+from manuscript import ARTICLE, FIG, PAPER, SUPP, effects, figure, label, percent
+from sources import DATA, ROOT, STUDY, frame, load, require, rows
 
 C = STUDY/"corrected"
 R = STUDY/"results"
@@ -149,5 +151,92 @@ def article():
     print("Matched seven article tables, eight Clerk roll pairs, three CRS editions and plotted effects")
 
 
+def subtotals(table):
+    return [sum(int(x.replace(",","")) for x in col) for col in list(zip(*table, strict=True))[1:]]
+
+
+def supplement():
+    html = (PAPER/(SUPP+".html")).read_text()
+    doc = Tables(html)
+    require(doc.titles==["h1"] and set(doc.tables)=={"S"+str(i) for i in range(1,12)}, "Supplement structure")
+    x1,x2,x3,x4,x5,x6,x7,x8,x9,x10,x11 = [[] for _ in range(11)]
+    for r in rows(DATA/"coverage/volumes.csv"):
+        x1.append(numbers(r["volume"],[int(r[k]) for k in
+                  ("issues","main","continuation","insert","no_house","distinct_H")]))
+    x1.append(numbers("All",subtotals(x1)))
+    for r in rows(R/"index-comparison.csv"):
+        v = [int(r[k]) for k in ("direct","collective","authority","recommit")]
+        x2.append(numbers(r["congress"]+"th",v+[sum(v)]))
+    x2.append(numbers("All",subtotals(x2)))
+    tr = rows(C/"transitions.csv")
+    for field,n in (("passage_individual_decisions","Individual passage decision"),
+                    ("passage_collective_members","Passage in collective motion"),
+                    ("passage_vacated","Proceeding vacated"),("passage_withdrawn","Motion withdrawn"),
+                    ("passage_recommitted","Recommitted before passage"),("passage_open","Still open"),
+                    ("direct_post_rows","Direct subsequent question"),
+                    ("completion_rows","Completion of divided question"),("deemed_rows","Deemed effect"),
+                    ("all_rows","Total")):
+        v = [int(r[field]) for r in tr]
+        x3.append(numbers(n,v+[sum(v)]))
+    for r in rows(C/"chronology.csv"):
+        if r["cohort"].isnumeric() and r["original_order"]=="all":
+            x4.append(numbers(r["cohort"]+"th",[int(r[k]) for k in
+                      ("cooccurring_bills","later_date","unknown_order","no_subsequent_visit")]))
+            require(r["same_day_later_time"]=="0","Revisit time ordering")
+    x4.append(numbers("All",subtotals(x4)))
+    pairs = {r["comparison"]:r for r in rows(C/"text-counts.csv") if r["cohort"]=="all"}
+    for k,name in (("passed_engrossed","Individual passage to engrossment"),
+                   ("collective_engrossed","Collective passage to engrossment"),
+                   ("individual_collective","Vacated to collective printing"),
+                   ("withdrawal_renewal","Withdrawal to renewal"),("failed_special","Defeat to closed-rule return")):
+        r = pairs[k]
+        x5.append(numbers(name,[int(r[f]) for f in ("bills","matches","secondary_only")]+
+                          [int(r["residual"])+int(r["changed_on_return"])]))
+    ledger = rows(C/"reading.csv")
+    for r in rows(C/"return-ballots.csv"):
+        k = r["bill_id"]
+        a,b = [x for x in ledger if x["bill_id"]==k and x["phase"]=="passage"]
+        sec = b["rule_ids"].split("-")[-1]+" § "+b["rule_clauses"]
+        days = (date.fromisoformat(b["end_day"])-date.fromisoformat(a["end_day"])).days
+        x6.append([k.split("-")[-1],k[:3],a["text_page"],b["text_page"],sec,str(days)])
+        for x in (a,b):
+            u = x["print_url"].split("#")[0]
+            require(re.search(r'<a href="'+re.escape(u)+r'#page=\d+">'+x["text_page"]+r'</a>',html),u)
+        require(f'<a href="{b["authority_url"]}">{sec}</a>' in html,sec)
+    amendments = {r["roll"]:r for r in rows(C/"amendment-rolls.csv")}
+    for r in rows(DATA/"de-novo.csv"):
+        a,b = r["first"],r["second"]
+        z = [amendments[k] for k in (a,b)]
+        require(z[0]["hamdt_id"] == z[1]["hamdt_id"] and z[0]["bill_id"]==r["bill_id"],r["bill_id"])
+        x7.append([r["bill_id"].split("-")[-1],a[:4],a[5:]+", "+b[5:]]+
+                  [v["yes"]+"–"+v["no"] for v in z]+[r["printed"]])
+    panel = [r for r in frame().values() if r["congress"]=="118" and int(r["adopted_rule_count"])]
+    require(Counter((r["floor_considered"],int(r["restrictive_adopted_rule_count"])>0) for r in panel)
+            == {("1",True):130,("0",True):4,("1",False):1},"Check original restrictive denominator")
+    metrics = {r["metric"]:r for r in rows(ROOT/"reports/house-agenda-control-calibration-metrics.csv")
+               if r["cohortRole"]=="primary_temporal_test"}
+    for code,name in (("committeeAdvanceRate","Committee advancement"),
+                      ("floorConsiderationRate","Floor access"),("restrictiveSpecialRuleShare","Restrictive share"),
+                      ("routeTotalVariation","Four-route TV")):
+        r = metrics[code]
+        x8.append([name]+[f"{abs(float(r[k])):.5f}" for k in ("targetValue","simulatorValue","error")]+
+                  [f"{float(r['tolerance']):.3f}",r["status"].capitalize()])
+    for code,name in (("first","First route"),("any_direct","Any direct route"),("return","Return")):
+        by = {r["comparator"]:r for r in rows(C/"aggregate-errors.csv")
+              if r["target"]=="118" and r["outcome"]==code and r["weighting"]!="predicted_access"}
+        x9.append([name]+["–".join(f"{float(by[m][k]):.5f}" for k in ("one_recode_min","one_recode_max"))
+                          for m in ("previous","pooled","sequential")])
+    for r in effects():
+        x10.append([" × ".join(r["contrast"])]+[label(r[k]) for k in
+                    ("effect","simultaneous_low","simultaneous_high")]+[str(percent(r["seed_sd"]))])
+    for (profile,shock),g in groupby(rows(R/"trial-effects.csv"),lambda t:(t["profile"],t["return_draws"])):
+        x11.append([profile.replace("_"," ").capitalize(),"Fresh" if shock=="fresh" else "Reused"]+
+                   [label(x["effect"]) for x in g if x["contrast"] in {"T","A","R","TR"}])
+    for k,t in enumerate((x1,x2,x3,x4,x5,x6,x7,x8,x9,x10,x11),1):
+        doc.compare("S"+str(k),t)
+    print("Matched 11 supplement tables, eight paired text and rule links, and distinct-bill denominator")
+
+
 if __name__=="__main__":
     article()
+    supplement()

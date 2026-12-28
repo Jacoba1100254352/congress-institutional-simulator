@@ -1,0 +1,909 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Evidence and replication</title>
+<style>
+/* Print layout and a self-contained reading version. */
+@page {
+  size: letter;
+  margin: .89in .98in .83in;
+  @top-left {
+    width: 64%;
+    content: string(short);
+    color: #23474b; font: bold 10pt Carlito, sans-serif;
+    vertical-align: bottom; padding-bottom: 6pt; border-bottom: 1pt solid #277170;
+    margin-bottom: 12pt;
+  }
+  @top-right {
+    width: 36%;
+    content: string(part);
+    color: #38565b; font: 10pt Carlito, sans-serif;
+    vertical-align: bottom; padding-bottom: 6pt; border-bottom: 1pt solid #277170;
+    margin-bottom: 12pt;
+  }
+  @bottom-left {
+    width: 85%;
+    content: "U.S. House of Representatives   /   116th–118th Congresses";
+    color: #405960; font: 9.5pt Carlito, sans-serif; vertical-align: top;
+    border-top: .6pt solid #acbfbe; margin-top: 14pt; padding-top: 6pt;
+  }
+  @bottom-right {
+    width: 15%;
+    content: counter(page) "   /   " counter(pages);
+    color: #23474b; font: bold 10pt Carlito, sans-serif; vertical-align: top;
+    border-top: .6pt solid #acbfbe; margin-top: 14pt; padding-top: 6pt;
+  }
+}
+:root {
+  color: #17292c; background: white; font: 12.2pt/1.38 "STIX Two Text", Georgia, serif;
+  font-variant-numeric: lining-nums tabular-nums;
+  string-set: short "When House bills return to the floor";
+}
+body { margin: 0; string-set: part "Research article"; }
+body.supplement { string-set: part "Evidence supplement"; }
+h1, h2, h3, strong { color: #12383e; }
+h1, h2, h3 { break-after: avoid; margin: 0 0 9pt; }
+h1 { font-size: 26pt; line-height: 1.12; letter-spacing: -.35pt; }
+h2 { font-size: 21pt; line-height: 1.12; letter-spacing: -.2pt; margin-bottom: 13pt; }
+h3 { font: bold 13.3pt/1.18 Carlito, sans-serif; margin: 12pt 0 6pt; color: #145457; }
+p, ul, ol { margin: 0 0 8.5pt; }
+li { margin-bottom: 4pt; }
+.page { break-before: page; }
+.subtitle { color: #175b5d; font: 15pt/1.25 Carlito, sans-serif; margin-bottom: 17pt; }
+.abstract { padding: 9pt 0 2pt; border-top: 1.5pt solid #1d6261; border-bottom: .75pt solid #7a9c9c;
+  margin: 0 0 18pt; font-size: 12pt; }
+.note { font: 10.25pt/1.24 Carlito, sans-serif; color: #344f53; margin: 4pt 0 11pt; }
+.bibliography { font-size: 10.75pt; line-height: 1.22; }
+.bibliography p { padding-left: 13pt; text-indent: -13pt; margin: 0 0 6pt; }
+a { color: #085a69; text-decoration: underline; text-decoration-thickness: .45pt; text-underline-offset: .13em; }
+a:focus { outline: 2px solid #97421c; outline-offset: 2px; }
+code { font: .92em Carlito, sans-serif; color: #144e50; overflow-wrap: anywhere; }
+table { width: 100%; font: 10.55pt/1.18 Carlito, sans-serif;
+  font-variant-numeric: lining-nums tabular-nums;
+  border-spacing: 0; border-collapse: collapse; margin: 11pt 0 6pt; break-inside: avoid; }
+caption { font: bold 11.65pt/1.23 Carlito, sans-serif; color: #154d50;
+  text-align: left; padding-bottom: 5pt; }
+th, td { border-bottom: .5pt solid #b7c8c6; padding: 3.65pt 5pt; }
+thead th { background: #e6f1ef; color: #133b3e; vertical-align: bottom;
+  border-top: 1pt solid #287272; border-bottom: .8pt solid #327677; }
+tbody th { font-weight: normal; text-align: left; }
+td, tbody th { vertical-align: top; }
+tr:last-child > * { border-bottom: .9pt solid #317471; }
+td[style*="right"] { white-space: nowrap; }
+img { display: block; width: 100%; height: auto; margin: 6pt auto 3pt; }
+@media print {
+  .skip { display: none; }
+  p { orphans: 2; widows: 2; }
+}
+@media screen {
+  body { font-size: 1.14rem; line-height: 1.55; max-width: 43rem; margin: auto; padding: 2rem 1.3rem; }
+  .page { border-top: .09rem solid #65938f; margin-top: 2rem; padding-top: 1.5rem; }
+  .subtitle, .abstract, .bibliography { font-size: 1.1rem; }
+  .note { font-size: 1rem; }
+  .table-wrap { overflow-x: auto; }
+  .table-wrap:focus { outline: 2px solid #97421c; }
+  h1 { font-size: 2.45rem; text-wrap: balance; }
+  h2 { font-size: 1.7rem; }
+  h3 { font-size: 1.3rem; }
+  table, caption { font-size: 1rem; }
+  p, td, th { overflow-wrap: break-word; }
+  table { min-width: 32rem; }
+  nav ol { padding-left: 1.5rem; }
+  summary { font: bold 1rem Carlito, sans-serif; cursor: pointer; color: #134646; }
+  nav { margin-bottom: 1.2rem; }
+}
+</style>
+</head>
+<body class="supplement">
+<nav class="skip" aria-label="Contents"><details><summary>Contents</summary><ol><li><a href="#which-observations-were-known">Which observations were known?</a></li>
+<li><a href="#searching-for-missing-actions">Searching for missing actions</a></li>
+<li><a href="#what-the-house-actually-decided">What the House actually decided</a></li>
+<li><a href="#separating-attempts-and-effects">Separating attempts and effects</a></li>
+<li><a href="#chronology-and-uncertainty">Chronology and uncertainty</a></li>
+<li><a href="#which-version-of-the-bill">Which version of the bill?</a></li>
+<li><a href="#reconstructing-the-eight-second-chances">Reconstructing the eight second chances</a></li>
+<li><a href="#amendment-rights-amendments-and-votes">Amendment rights, amendments and votes</a></li>
+<li><a href="#the-fixed-benchmark-and-the-new-model">The fixed benchmark and the new model</a></li>
+<li><a href="#sensitivity-of-the-retrospective-comparison">Sensitivity of the retrospective comparison</a></li>
+<li><a href="#paired-interventions-and-uncertainty">Paired interventions and uncertainty</a></li>
+<li><a href="#what-the-synthetic-comparisons-hold-fixed">What the synthetic comparisons hold fixed</a></li>
+<li><a href="#rebuilding-and-interpreting-the-files">Rebuilding and interpreting the files</a></li></ol></details></nav>
+<main>
+<h1 id="evidence-and-replication">Evidence and replication</h1>
+<div class="subtitle">
+<p>When House bills return to the floor</p>
+</div>
+<h2 id="which-observations-were-known">Which observations were known?</h2>
+<p>The December 3, 2026 protocol asks about measurement, prediction and a controlled floor experiment. The original House agenda-control panel and its failed procedure test were already visible. In particular, H.R. 9495 and H.R. 4366 in the 118th served as known examples. They enter the full population but neither development sample.</p>
+<h3 id="sampling-and-sequence">Sampling and sequence</h3>
+<ol type="1">
+<li><strong>Original pilot.</strong> Within each of the 116th and 117th Congresses, sort each stratum by SHA-256 of the UTF-8 string <code>house-floor-pilot-v1:&lt;bill_id&gt;</code>. Select six mixed, one special only, one suspension only and one no-floor bill from each committee-advancement stratum. An independent implementation recovered all 20 identifiers, ranks, source hashes and stratum sizes. Sixteen bills supplied 17 passage questions plus four on Senate changes.</li>
+<li><strong>Expansion.</strong> Add the remaining 26 bills originally marked mixed. Among all 38 development cases, 27 lacked direct overlap, five had subsequent concurrence and six returned after defeat. The sample identifies coding problems. Its selection precludes estimating population shares.</li>
+<li><strong>Lock and census.</strong> Fix the attempt definitions and review keys. The census identified another return on H.R. 6531. Fix the stage model, scoring and paired design before computing the new errors or generating the synthetic outcomes. Preserve the earlier calibration in full.</li>
+<li><strong>Subsequent work.</strong> Retain the scored census. Add a Record-first search after discovering the omitted motion on H.R. 978. Recompute the same outcomes on the amended histories. Studies of membership, text conflicts, amendment links, CRS agreement and member switches are descriptive follow-ups. They did not select the model.</li>
+</ol>
+<p>The study directory contains the coding and trial locks, the dated deviation notes and the initial <code>results/</code> beside <code>corrected/</code>. Within both panels, the variable <code>corrected</code> changes only the Senate attribution. The directory name denotes the broader Record review.</p>
+<section id="searching-for-missing-actions" class="page">
+<h2>Searching for missing actions</h2>
+<p><a href="https://www.govinfo.gov/bulkdata/BILLSTATUS">GovInfo BillStatus</a> provides 29,335 H.R. histories with 166,060 actions. We retained 25,101 candidate actions on 2,250 bills and checked titles, references and actions in 4,432 H.Res. histories. A separate search went from the daily Congressional Record back to the measures.</p>
+<div class="table-wrap" role="region" aria-labelledby="table-S1" tabindex="0">
+<table><caption id="table-S1">Table S1. Coverage of the daily editions</caption>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;">Volume</th>
+<th scope="col" style="text-align: right;">Issues</th>
+<th scope="col" style="text-align: right;">House sections</th>
+<th scope="col" style="text-align: right;">Continued</th>
+<th scope="col" style="text-align: right;">Inserts</th>
+<th scope="col" style="text-align: right;">Digest only</th>
+<th scope="col" style="text-align: right;">Distinct H pages</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="text-align: left;">165</th>
+<td style="text-align: right;">211</td>
+<td style="text-align: right;">193</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">11,573</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">166</th>
+<td style="text-align: right;">225</td>
+<td style="text-align: right;">163</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">62</td>
+<td style="text-align: right;">8,789</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">167</th>
+<td style="text-align: right;">223</td>
+<td style="text-align: right;">167</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">56</td>
+<td style="text-align: right;">7,773</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">168</th>
+<td style="text-align: right;">204</td>
+<td style="text-align: right;">164</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">9,977</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">169</th>
+<td style="text-align: right;">215</td>
+<td style="text-align: right;">184</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">6,943</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">170</th>
+<td style="text-align: right;">198</td>
+<td style="text-align: right;">167</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">7,351</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;"><strong>All</strong></th>
+<td style="text-align: right;"><strong>1,276</strong></td>
+<td style="text-align: right;"><strong>1,038</strong></td>
+<td style="text-align: right;"><strong>10</strong></td>
+<td style="text-align: right;"><strong>16</strong></td>
+<td style="text-align: right;"><strong>238</strong></td>
+<td style="text-align: right;"><strong>52,406</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="note">
+<p>The 1,302 retrieved sections and digests have source and file hashes. Issue numbers run from 1 to the final number within each volume. The page audit accounts for 538 isolated even-number gaps and three printed ranges covering 1,418 additional numbers.</p>
+</div>
+<p>The <a href="https://www.govinfo.gov/sitemaps">collection inventories</a> yielded 1,275 packages in 2019–24. We removed two belonging to the previous Congress, restored the missing <a href="https://www.govinfo.gov/content/pkg/CREC-2023-05-31-i93/pdf/CREC-2023-05-31-i93-house.pdf">May 31, 2023 issue 93</a> and included the last two editions of volume 170 in January 2025. We kept the volume and book identifiers when dates alone could not distinguish editions.</p>
+<p>The reverse search produced 7,320 signals. Of 576 outside the initial windows, 315 were requests the chair did not entertain. Other signals include sponsorship, authority and references to adjacent business. Six printed identifier conflicts required the actual motion, other records and the outcome. Searching text can miss an irregular phrase or a damaged page. Complete issue numbering cannot establish complete detection.</p>
+</section>
+<section id="what-the-house-actually-decided" class="page">
+<h2>What the House actually decided</h2>
+<p>Among 685 candidate resolutions we reviewed 618 adopted orders. The <a href="https://rules.house.gov/resources/surveys-and-journals-activities">Rules Committee surveys</a> provided 354 H.R. grant entries. Of those, 327 agree with an operative link, 18 lack adoption, eight do not establish direct use and one lists H.R. 3775 where <a href="https://www.govinfo.gov/content/pkg/BILLS-117hres667eh/html/BILLS-117hres667eh.htm">H. Res. 667</a> governs H.R. 3755. Six operative links are additional to the table, including the corrected bill in that pair. The audit has 360 rows. Other authority links, including those for later stages, are separate.</p>
+<div class="table-wrap" role="region" aria-labelledby="table-S2" tabindex="0">
+<table><caption id="table-S2">Table S2. Recorded questions by the subject of the roll</caption>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;">Congress</th>
+<th scope="col" style="text-align: right;">Direct</th>
+<th scope="col" style="text-align: right;">Collective</th>
+<th scope="col" style="text-align: right;">Authority</th>
+<th scope="col" style="text-align: right;">Recommit</th>
+<th scope="col" style="text-align: right;">Mapped rolls</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="text-align: left;">116th</th>
+<td style="text-align: right;">245</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">65</td>
+<td style="text-align: right;">72</td>
+<td style="text-align: right;">382</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">117th</th>
+<td style="text-align: right;">399</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">538</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">118th</th>
+<td style="text-align: right;">309</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">78</td>
+<td style="text-align: right;">447</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;"><strong>All</strong></th>
+<td style="text-align: right;"><strong>953</strong></td>
+<td style="text-align: right;"><strong>17</strong></td>
+<td style="text-align: right;"><strong>189</strong></td>
+<td style="text-align: right;"><strong>208</strong></td>
+<td style="text-align: right;"><strong>1,367</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="note">
+<p>Seat-level records from 3,193 Clerk files were recounted. A separate Voteview index contained 3,183 rows. Both crosswalks agreed on these 1,367 tallies. The smaller total is sufficient for this check alone. Other recorded questions include the amendment votes in Table S7.</p>
+</div>
+<h3 id="evidence-without-an-individual-roll">Evidence without an individual roll</h3>
+<p>We checked printed subjects and outcomes for 1,126 unrecorded direct decisions. They include 1,051 suspension decisions, a separate voice vote with a quorum check and 74 consent dispositions. The suspension decisions include 30 resumed proceedings and <a href="https://www.govinfo.gov/content/pkg/CREC-2020-10-01/pdf/CREC-2020-10-01-house.pdf#page=94">one fresh decision</a> after the House vacated the order for yeas and nays. The checks assign no member counts.</p>
+<p>A second search used the four pilot negatives plus the next two hash ranks in each negative stratum, eight cases held back from coding development. We checked raw action wording, rule titles and related bills, surveys, Clerk and Voteview records. None produced a direct question. Neither the negative check nor the documentary comparison measures agreement between independent human coders.</p>
+</section>
+<section id="separating-attempts-and-effects" class="page">
+<h2>Separating attempts and effects</h2>
+<p>A question can have several procedural steps. For H.R. 6538, debate and postponement on June 21, 2022 and the adverse vote the next day form one attempted passage. A new order authorized the July 13 vote. A reconsideration motion laid on the table does not begin a new attempt.</p>
+<div class="table-wrap" role="region" aria-labelledby="table-S3" tabindex="0">
+<table><caption id="table-S3">Table S3. Components of the reading file</caption>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;">Unit</th>
+<th scope="col" style="text-align: right;">116th</th>
+<th scope="col" style="text-align: right;">117th</th>
+<th scope="col" style="text-align: right;">118th</th>
+<th scope="col" style="text-align: right;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="text-align: left;">Individual passage decision</th>
+<td style="text-align: right;">779</td>
+<td style="text-align: right;">555</td>
+<td style="text-align: right;">673</td>
+<td style="text-align: right;">2,007</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Passage in collective motion</th>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">172</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">172</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Proceeding vacated</th>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">172</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">172</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Motion withdrawn</th>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Recommitted before passage</th>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Still open</th>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Direct subsequent question</th>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">76</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Completion of divided question</th>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Deemed effect</th>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;"><strong>Total</strong></th>
+<td style="text-align: right;"><strong>819</strong></td>
+<td style="text-align: right;"><strong>938</strong></td>
+<td style="text-align: right;"><strong>691</strong></td>
+<td style="text-align: right;"><strong>2,448</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="note">
+<p>The first six rows sum to 2,361 passage entries. Eight divided portions are among the 76 subsequent rows. The two summaries and nine deemed effects add no separate direct bill vote.</p>
+</div>
+<p><strong>Renewals.</strong> Three of the four withdrawals were followed by amended motions on the same day. The first and second texts differ for H.R. 6092 and 6589 (116th) and H.R. 4259 (118th). The 2020 Journal records only the amended passages. For H.R. 978 the 2021 Journal, § 96.22 and 124.25, records postponement and withdrawal. No renewed motion follows. Journal coverage for the later years was unavailable for this check.</p>
+<p><strong>Recommitment.</strong> Seven of eight successful motions to recommit provided for immediate reporting with instructions in the 116th. The eighth sent <a href="https://clerk.house.gov/evs/2024/roll175.xml">H.R. 2925</a> back on May 1, 2024. A new rule led to <a href="https://clerk.house.gov/evs/2024/roll191.xml">passage on May 8</a>. The initial question was never a failed passage vote.</p>
+</section>
+<section id="chronology-and-uncertainty" class="page">
+<h2>Chronology and uncertainty</h2>
+<p>The original committee-to-floor ratio counted bills with both events. Of the 1,176 development bills it counted, 97 reached the floor first, 36 had both events on the same date and 1,043 had advancement on an earlier day. We rechecked later direct proceedings, including resumed business. Of the 97, nine had a subsequent floor visit. Of the 36, four had a later visit on another date. Adding the visit for H.R. 978 brings the revised co-occurrence count to 1,177.</p>
+<div class="table-wrap" role="region" aria-labelledby="table-S4" tabindex="0">
+<table><caption id="table-S4">Table S4. Direct proceedings after a committee event</caption>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;">Congress</th>
+<th scope="col" style="text-align: right;">Both events</th>
+<th scope="col" style="text-align: right;">Definitely later</th>
+<th scope="col" style="text-align: right;">Unresolved order</th>
+<th scope="col" style="text-align: right;">No later visit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="text-align: left;">116th</th>
+<td style="text-align: right;">614</td>
+<td style="text-align: right;">526</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">59</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">117th</th>
+<td style="text-align: right;">563</td>
+<td style="text-align: right;">531</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">29</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">118th</th>
+<td style="text-align: right;">600</td>
+<td style="text-align: right;">585</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;"><strong>All</strong></th>
+<td style="text-align: right;"><strong>1,777</strong></td>
+<td style="text-align: right;"><strong>1,642</strong></td>
+<td style="text-align: right;"><strong>33</strong></td>
+<td style="text-align: right;"><strong>102</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="note">
+<p>The bounds on definitely or possibly ordered visits are 1,057–1,089 of 1,912 advanced bills in development and 585–586 of 1,202 in the 118th. The table conditions on having both events. A later visit establishes order alone.</p>
+</div>
+<p>A reported clock can identify a second without ordering actions within it. For 185 rows the disposition or effect supplies the only opening reference. Seven other openings come from printed motions or renewals at day precision. The remaining 2,256 have opening timestamps. Three decisions cross midnight relative to the printed date. The ledger retains both dates. A display tie never settles chronological order.</p>
+<h3 id="would-another-classification-change-the-counts">Would another classification change the counts?</h3>
+<p>One <a href="https://www.govinfo.gov/content/pkg/CREC-2021-07-21/pdf/CREC-2021-07-21-house.pdf#page=7">request on H.R. 18</a> lacks a reply before the next speech. Counting it would move access in the 117th from 723 to 724 of 9,709. Objections on H.R. 4791 and the four requests on H.R. 2157 remain objections. Treating all five open cases as wins moves eventual passage from 2,156 to 2,161 of 29,335. If all five instead became at-risk failures, the possible return share would be 8/28 to 13/28. These are separate extremes conditional on the observed records.</p>
+</section>
+<section id="which-version-of-the-bill" class="page">
+<h2>Which version of the bill?</h2>
+<p>Of 2,361 passage entries, 2,135 have an earlier publication listing, 205 a same-day listing and 21 no applicable listing. A listing alone cannot establish the text of a motion. The reading file links 1,801 individual suspension printings, 172 group printings and eight returning texts. For 366 rows the evidence identifies an output package only. Four are components under H. Res. 1160 § 6. Ten lack a verified motion body, comprising four failures, five open proceedings and a recommittal.</p>
+<div class="table-wrap" role="region" aria-labelledby="table-S5" tabindex="0">
+<table><caption id="table-S5">Table S5. Comparisons of the printed and engrossed texts</caption>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;">Pair</th>
+<th scope="col" style="text-align: right;">N</th>
+<th scope="col" style="text-align: right;">Primary</th>
+<th scope="col" style="text-align: right;">Secondary only</th>
+<th scope="col" style="text-align: right;">Residual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="text-align: left;">Individual passage to engrossment</th>
+<td style="text-align: right;">1,606</td>
+<td style="text-align: right;">1,332</td>
+<td style="text-align: right;">173</td>
+<td style="text-align: right;">101</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Collective passage to engrossment</th>
+<td style="text-align: right;">172</td>
+<td style="text-align: right;">144</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Vacated to collective printing</th>
+<td style="text-align: right;">172</td>
+<td style="text-align: right;">170</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Withdrawal to renewal</th>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Defeat to closed-rule return</th>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="note">
+<p>Rows overlap. The first two cover 1,778 successful suspension bills. The last two residuals on return are confirmed wording changes. A primary match retains the sequence of ASCII letters and digits after Unicode NFKC normalization and lowercasing. A secondary match further folds accents, some number words, headings and print artifacts.</p>
+</div>
+<h3 id="conflicts-worth-preserving">Conflicts worth preserving</h3>
+<p>In the 117th, the <a href="https://www.govinfo.gov/content/pkg/CREC-2021-07-20/pdf/CREC-2021-07-20-house.pdf#page=14">individual printing of H.R. 1877</a> made consultation discretionary. The <a href="https://www.govinfo.gov/content/pkg/CREC-2021-07-20/pdf/CREC-2021-07-20-house.pdf#page=47">group printing</a> made it mandatory. The introduced text matches the latter. <a href="https://www.govinfo.gov/content/pkg/BILLS-117hres535eh/html/BILLS-117hres535eh.htm">H. Res. 535 § 7(b)</a> refers to the form originally offered. The <a href="https://www.govinfo.gov/content/pkg/BILLS-117hr1877eh/html/BILLS-117hr1877eh.htm">engrossed text</a> also makes consultation discretionary. Inferring the governing version from the last printing would obscure this conflict.</p>
+<p>H.R. 4764 in the 116th and H.R. 935 in the 117th each have an earlier posting matching the engrossment and a later posting matching the printed motion. The differences involve reporting requirements in one case and 2020 versus 2021 and a cross-reference in the other. Neither the time of a posting nor the tally establishes what each member read.</p>
+</section>
+<section id="reconstructing-the-eight-second-chances" class="page">
+<h2>Reconstructing the eight second chances</h2>
+<div class="table-wrap" role="region" aria-labelledby="table-S6" tabindex="0">
+<table><caption id="table-S6">Table S6. The two floor texts and the order governing the second vote</caption>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;">H.R.</th>
+<th scope="col" style="text-align: right;">Congress</th>
+<th scope="col" style="text-align: right;">First printing</th>
+<th scope="col" style="text-align: right;">Return printing</th>
+<th scope="col" style="text-align: left;">H. Res. and section</th>
+<th scope="col" style="text-align: right;">Days between votes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="text-align: left;">549</th>
+<td style="text-align: right;">116</td>
+<td style="text-align: right;"><a href="https://www.govinfo.gov/content/pkg/CREC-2019-07-23/pdf/CREC-2019-07-23-house.pdf#page=49">H7211</a></td>
+<td style="text-align: right;"><a href="https://www.govinfo.gov/content/pkg/CREC-2019-07-25/pdf/CREC-2019-07-25-house.pdf#page=29">H7409</a></td>
+<td style="text-align: left;"><a href="https://www.govinfo.gov/content/pkg/BILLS-116hres519eh/html/BILLS-116hres519eh.htm">519 § 2</a></td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">239</th>
+<td style="text-align: right;">117</td>
+<td style="text-align: right;"><a href="https://www.govinfo.gov/content/pkg/CREC-2021-06-15/pdf/CREC-2021-06-15-house.pdf#page=26">H2774</a></td>
+<td style="text-align: right;"><a href="https://www.govinfo.gov/content/pkg/CREC-2021-06-24/pdf/CREC-2021-06-24-house.pdf#page=10">H3094</a></td>
+<td style="text-align: left;"><a href="https://www.govinfo.gov/content/pkg/BILLS-117hres486eh/html/BILLS-117hres486eh.htm">486 § 5</a></td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">1443</th>
+<td style="text-align: right;">117</td>
+<td style="text-align: right;"><a href="https://www.govinfo.gov/content/pkg/CREC-2021-06-15/pdf/CREC-2021-06-15-house.pdf#page=39">H2787</a></td>
+<td style="text-align: right;"><a href="https://www.govinfo.gov/content/pkg/CREC-2021-06-24/pdf/CREC-2021-06-24-house.pdf#page=14">H3098</a></td>
+<td style="text-align: left;"><a href="https://www.govinfo.gov/content/pkg/BILLS-117hres486eh/html/BILLS-117hres486eh.htm">486 § 6</a></td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">1629</th>
+<td style="text-align: right;">117</td>
+<td style="text-align: right;"><a href="https://www.govinfo.gov/content/pkg/CREC-2021-05-11/pdf/CREC-2021-05-11-house.pdf#page=25">H2181</a></td>
+<td style="text-align: right;"><a href="https://www.govinfo.gov/content/pkg/CREC-2021-05-19/pdf/CREC-2021-05-19-house.pdf#page=17">H2561</a></td>
+<td style="text-align: left;"><a href="https://www.govinfo.gov/content/pkg/BILLS-117hres403eh/html/BILLS-117hres403eh.htm">403 § 1</a></td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">2116</th>
+<td style="text-align: right;">117</td>
+<td style="text-align: right;"><a href="https://www.govinfo.gov/content/pkg/CREC-2022-02-28/pdf/CREC-2022-02-28-house.pdf#page=10">H1160</a></td>
+<td style="text-align: right;"><a href="https://www.govinfo.gov/content/pkg/CREC-2022-03-18/pdf/CREC-2022-03-18-house.pdf#page=3">H3833</a></td>
+<td style="text-align: left;"><a href="https://www.govinfo.gov/content/pkg/BILLS-117hres979eh/html/BILLS-117hres979eh.htm">979 § 2</a></td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">6531</th>
+<td style="text-align: right;">117</td>
+<td style="text-align: right;"><a href="https://www.govinfo.gov/content/pkg/CREC-2022-05-10/pdf/CREC-2022-05-10-house.pdf#page=37">H4761</a></td>
+<td style="text-align: right;"><a href="https://www.govinfo.gov/content/pkg/CREC-2022-05-17/pdf/CREC-2022-05-17-house.pdf#page=77">H5087</a></td>
+<td style="text-align: left;"><a href="https://www.govinfo.gov/content/pkg/BILLS-117hres1119eh/html/BILLS-117hres1119eh.htm">1119 § 1</a></td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">6538</th>
+<td style="text-align: right;">117</td>
+<td style="text-align: right;"><a href="https://www.govinfo.gov/content/pkg/CREC-2022-06-21/pdf/CREC-2022-06-21-house.pdf#page=15">H5701</a></td>
+<td style="text-align: right;"><a href="https://www.govinfo.gov/content/pkg/CREC-2022-07-13/pdf/CREC-2022-07-13-house.pdf#page=15">H5993</a></td>
+<td style="text-align: left;"><a href="https://www.govinfo.gov/content/pkg/BILLS-117hres1224eh/html/BILLS-117hres1224eh.htm">1224 § 8</a></td>
+<td style="text-align: right;">21</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">9495</th>
+<td style="text-align: right;">118</td>
+<td style="text-align: right;"><a href="https://www.govinfo.gov/content/pkg/CREC-2024-11-12/pdf/CREC-2024-11-12-house.pdf#page=15">H5931</a></td>
+<td style="text-align: right;"><a href="https://www.govinfo.gov/content/pkg/CREC-2024-11-21/pdf/CREC-2024-11-21-house.pdf#page=3">H6159</a></td>
+<td style="text-align: left;"><a href="https://www.govinfo.gov/content/pkg/BILLS-118hres1576eh/html/BILLS-118hres1576eh.htm">1576 § 2</a></td>
+<td style="text-align: right;">9</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="note">
+<p>Page links open the daily Record at the printing. The interval uses Clerk decision dates. The renewed text of H.R. 6531, for example, was printed May 17, 2022 and decided May 18. H.R. 9495 was an exposed fixture. H.R. 6531 came from the full census. Six others came from the review of mixed labels, including H.R. 6538 from the initial pilot.</p>
+</div>
+<p>The eight second votes occurred 2 to 21 days after the initial defeats. Each of the returning bills had an initial majority. On the first question, a two-thirds requirement is satisfied when yeas are at least twice nays. On the second question, majority requires more yeas than nays. Present votes are outside the two counts. This comparison holds tallies fixed and assumes a quorum.</p>
+<h3 id="matching-the-people-who-voted">Matching the people who voted</h3>
+<p>Within each pair we join on the Clerk's member identifier. We reject duplicates and use the union of both rosters. Five states appear on each axis of the transition matrix. They distinguish yes, no, present, not voting and absent from the listed roster. Row and column sums reproduce the yes, no and present totals on both rolls. The number casting yes or no twice ranges from 380 to 424.</p>
+<p>For H.R. 2116 the tally of 235 yeas was unchanged. One member switched from yes to no. Three entered the yes column from outside binary voting and two left it that way. A constant count thus need not imply a constant coalition. The public table retains all 25 cells in each pair, including zeros, without publishing a member profile.</p>
+</section>
+<section id="amendment-rights-amendments-and-votes" class="page">
+<h2>Amendment rights, amendments and votes</h2>
+<p>The bill records contain 2,433 distinct H.Amdt. entries on 290 bills. We classify 2,067 as individual floor entries, 176 as en bloc, 168 as rule effects, 12 as consent, seven as instructions and three as title amendments. Group descriptions can be incomplete. Among 103 entries on closed considerations, 98 reflect rule effects, two instructions and three title amendments. Counting entries as opportunities for a separate floor amendment would misclassify all 103.</p>
+<div class="table-wrap" role="region" aria-labelledby="table-S7" tabindex="0">
+<table><caption id="table-S7">Table S7. Four initial defeats followed by fresh votes in the 118th</caption>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;">H.R.</th>
+<th scope="col" style="text-align: right;">Year</th>
+<th scope="col" style="text-align: left;">Rolls</th>
+<th scope="col" style="text-align: right;">Committee of the Whole</th>
+<th scope="col" style="text-align: right;">House</th>
+<th scope="col" style="text-align: left;">Record</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="text-align: left;">2670</th>
+<td style="text-align: right;">2023</td>
+<td style="text-align: left;">311, 312</td>
+<td style="text-align: right;">216–216</td>
+<td style="text-align: right;">214–213</td>
+<td style="text-align: left;">H3563</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">4394</th>
+<td style="text-align: right;">2023</td>
+<td style="text-align: left;">549, 550</td>
+<td style="text-align: right;">208–209</td>
+<td style="text-align: right;">207–204</td>
+<td style="text-align: left;">H5146</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">8070</th>
+<td style="text-align: right;">2024</td>
+<td style="text-align: left;">266, 267</td>
+<td style="text-align: right;">212–212</td>
+<td style="text-align: right;">211–208</td>
+<td style="text-align: left;">H4041</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">8752</th>
+<td style="text-align: right;">2024</td>
+<td style="text-align: left;">290, 291</td>
+<td style="text-align: right;">206–208</td>
+<td style="text-align: right;">204–203</td>
+<td style="text-align: left;">H4212</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="note">
+<p>These are amendment questions. Under <a href="https://rules.house.gov/sites/evo-subsites/republicans-rules.house.gov/files/documents/118/Additional%20Items/118-House-Rules-Clerk-v2.pdf#page=37">Rule XVIII, clause 6(h)</a>, decisive votes by Delegates or the Resident Commissioner led to a new House vote. Participation by other members changed in two pairs.</p>
+</div>
+<h3 id="the-cost-of-joining-on-the-wrong-number">The cost of joining on the wrong number</h3>
+<p>We matched 1,082 final amendment rolls by year and roll, verifying the date, subject, counts and outcome. Adding the four earlier questions in Table S7 yields 1,086. An exploratory match on Congress, bill and local amendment number recovered 825 final rolls. It selected 156 wrong rolls, including 79 with the opposite result, left five ambiguous and 88 unmatched, and lacked eight usable inputs. Adding date reduced wrong links to 147 without improving the count of correct links.</p>
+<p>Of 2,433 last-action clocks, 2,428 fall in the original windows. Two missing dates correspond to substitutes and three later entries concern titles. They can be linked by the proceedings with the clock discrepancies intact. The measured timing coverage is therefore 99.79%, even though all five exceptional entries now have substantive links.</p>
+</section>
+<section id="the-fixed-benchmark-and-the-new-model" class="page">
+<h2>The fixed benchmark and the new model</h2>
+<p>The original H.R. calibration pools 18,771 introductions in the first two Congresses. It minimizes the sum of squared errors for floor access and special-only, suspension-only, mixed and other shares, each divided before squaring by 0.015, 0.040, 0.050, 0.020 and 0.030 respectively. The selected calendar, special and suspension parameters are 0.680, 0.475 and 0.750. The last is at the upper grid boundary. The same triple won 16 of 20 leave-one-seed-out fits. The ordered grid shares worlds but its random stream depends on candidate position. Moving a candidate to its own development run need not reproduce its grid score.</p>
+<div class="table-wrap" role="region" aria-labelledby="table-S8" tabindex="0">
+<table><caption id="table-S8">Table S8. Original 118th checks at full selection, rounded for display</caption>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;">Target</th>
+<th scope="col" style="text-align: right;">Observed</th>
+<th scope="col" style="text-align: right;">Model</th>
+<th scope="col" style="text-align: right;">Error magnitude</th>
+<th scope="col" style="text-align: right;">Limit</th>
+<th scope="col" style="text-align: left;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="text-align: left;">Committee advancement</th>
+<td style="text-align: right;">0.11378</td>
+<td style="text-align: right;">0.10753</td>
+<td style="text-align: right;">0.00625</td>
+<td style="text-align: right;">0.020</td>
+<td style="text-align: left;">Pass</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Floor access</th>
+<td style="text-align: right;">0.06399</td>
+<td style="text-align: right;">0.06281</td>
+<td style="text-align: right;">0.00119</td>
+<td style="text-align: right;">0.020</td>
+<td style="text-align: left;">Pass</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Restrictive share</th>
+<td style="text-align: right;">0.99259</td>
+<td style="text-align: right;">1.00000</td>
+<td style="text-align: right;">0.00741</td>
+<td style="text-align: right;">0.020</td>
+<td style="text-align: left;">Pass</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Four-route TV</th>
+<td style="text-align: right;">0.00000</td>
+<td style="text-align: right;">0.11047</td>
+<td style="text-align: right;">0.11047</td>
+<td style="text-align: right;">0.100</td>
+<td style="text-align: left;">Fail</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="note">
+<p>The first two rates use all introductions. The restrictive target counts 134 of 135 distinct bills with adopted grants, including four with no observed visit. Among the 131 with visits the count is 130. The model applies a fixed closure test to its special-route bills. The route distribution covers 676 bills. Mean seed-specific TV is 0.12360 (SD 0.02763). The historical check instead scores the pooled simulated distribution. Restrictiveness and routing are properties of the scheduling labels in this benchmark.</p>
+</div>
+<h3 id="stage-rates-in-the-new-comparison">Stage rates in the new comparison</h3>
+<p>For each outcome use (cell events + m × pooled rate) / (cell size + m). The prior mass m is 40 for access, 20 for first procedure, 10 for first disposition and subsequent route combinations, and 5 for returns and completion. Condition on first route after that route has been assigned. An empty route falls back to the pooled stage. An unsupported required stage cannot yield a score.</p>
+<p>Conditional on access and first route, add the probabilities of immediate passage, recovery through a return after defeat, and later passage after a nonfinal disposition. Average across first routes and multiply by access for eventual passage per introduction.</p>
+</section>
+<section id="sensitivity-of-the-retrospective-comparison" class="page">
+<h2>Sensitivity of the retrospective comparison</h2>
+<p>For a fixed prediction, reallocate a single observed case from each nonempty category to every other category, retaining the original as an option. This describes the granularity of the score. The exercise neither refits the model nor treats coding differences as independent random errors.</p>
+<div class="table-wrap" role="region" aria-labelledby="table-S9" tabindex="0">
+<table><caption id="table-S9">Table S9. Ranges after one reassignment in the 118th</caption>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;">Target</th>
+<th scope="col" style="text-align: right;">Previous</th>
+<th scope="col" style="text-align: right;">Pooled</th>
+<th scope="col" style="text-align: right;">Sequential</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="text-align: left;">First route</th>
+<td style="text-align: right;">0.04560–0.04856</td>
+<td style="text-align: right;">0.06358–0.06654</td>
+<td style="text-align: right;">0.05948–0.06244</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Any direct route</th>
+<td style="text-align: right;">0.04679–0.04975</td>
+<td style="text-align: right;">0.06395–0.06691</td>
+<td style="text-align: right;">0.05998–0.06294</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Return</th>
+<td style="text-align: right;">0.59615–0.75000</td>
+<td style="text-align: right;">0.54615–0.70000</td>
+<td style="text-align: right;">0.54519–0.69904</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="note">
+<p>Conditional route distributions use 676 bills. Return uses 13 failed passage votes. There were no terminal exclusions. Changing the risk set is a separate sensitivity. If all four open 118th proceedings became failures with remaining risk time, the observed return rate would range from 1/17 to 5/17.</p>
+</div>
+<p><strong>Changed input.</strong> Before adding H.R. 978, the first-route errors on the 118th were 0.04688, 0.06497 and 0.06085 in column order. The revised scores are 0.04708, 0.06506 and 0.06096. The added 117th observation changes the training counts. It never enters the 118th denominator. It also leaves the original simulator comparison intact.</p>
+<p><strong>Changed target.</strong> Counting procedure on carrier resolutions gives 0.04679, 0.06395 and 0.05998. Limiting any use to passage gives the same errors as first procedure at the displayed precision, even though the categories differ. The observed bill counts for the four direct cells are 128 special only, 543 suspension only, four mixed and one other.</p>
+<h3 id="a-separate-future-endpoint">A separate future endpoint</h3>
+<p>The 119th is potentially exposed and excluded. A conditional protocol reserves the 120th subject to a fresh exposure audit. It uses the first complete snapshot on or after April 3, 2029 and the sealed first-edition training panel. For conditional first-route TV it requires at most 0.05 and an improvement of at least 0.01 over 118th shares. Unresolved access or first route makes the test inconclusive. The margins were chosen after observing the 118th. No prospective score is available.</p>
+</section>
+<section id="paired-interventions-and-uncertainty" class="page">
+<h2>Paired interventions and uncertainty</h2>
+<p>The Java 21 trial generates two parties with polarization 0.76, loyalty 0.74, lobbying susceptibility 0.48, constituency sensitivity 0.62 and compromise culture 0.46. Individual and party positions contribute changes in negative squared distance to the voting score. Other terms capture support, lobbying, compromise and reputation. The standard weights are 1.45, 0.85, 0.95, 0.55, 0.75 and 0.55 in that order. The model adds Gaussian noise with scale 0.25, bounds the score to ±12 and draws a binary vote from its logistic probability.</p>
+<p>The amendment ballot compares the alternative to the original. The passage ballots compare each potential text to the initial policy. Every potential tally uses a draw block indexed by seed, proposal, stage and member. The same block applies to both texts at a given stage. Adoption ends the sequence. A failed return cannot trigger another vote.</p>
+<div class="table-wrap" role="region" aria-labelledby="table-S10" tabindex="0">
+<table><caption id="table-S10">Table S10. Paired factorial effects on passage, percentage points</caption>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;">Contrast</th>
+<th scope="col" style="text-align: right;">Effect</th>
+<th scope="col" style="text-align: right;">Lower</th>
+<th scope="col" style="text-align: right;">Upper</th>
+<th scope="col" style="text-align: right;">Seed SD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="text-align: left;">T</th>
+<td style="text-align: right;">−16.58</td>
+<td style="text-align: right;">−18.41</td>
+<td style="text-align: right;">−14.76</td>
+<td style="text-align: right;">4.67</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">A</th>
+<td style="text-align: right;">+17.59</td>
+<td style="text-align: right;">+15.77</td>
+<td style="text-align: right;">+19.42</td>
+<td style="text-align: right;">4.56</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">R</th>
+<td style="text-align: right;">+16.68</td>
+<td style="text-align: right;">+14.85</td>
+<td style="text-align: right;">+18.50</td>
+<td style="text-align: right;">4.83</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">T × A</th>
+<td style="text-align: right;">−10.58</td>
+<td style="text-align: right;">−12.41</td>
+<td style="text-align: right;">−8.76</td>
+<td style="text-align: right;">4.13</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">T × R</th>
+<td style="text-align: right;">+22.13</td>
+<td style="text-align: right;">+20.30</td>
+<td style="text-align: right;">+23.95</td>
+<td style="text-align: right;">8.07</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">A × R</th>
+<td style="text-align: right;">+10.90</td>
+<td style="text-align: right;">+9.07</td>
+<td style="text-align: right;">+12.72</td>
+<td style="text-align: right;">3.69</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">T × A × R</th>
+<td style="text-align: right;">+15.75</td>
+<td style="text-align: right;">+13.93</td>
+<td style="text-align: right;">+17.57</td>
+<td style="text-align: right;">5.81</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="note">
+<p>T raises the threshold, A permits the amendment and R supplies a return. Contrasts take differences across the stated switches and average over the others. The SD measures dispersion across 80 worlds. Limits are simultaneous across the seven contrasts under the reference generator and fresh draws.</p>
+</div>
+<p>For each of 4,999 resamples of 80 whole worlds with replacement, recompute all seven means and take the largest absolute departure from the original means. Add and subtract the empirical 95th percentile of those maxima, 1.823 percentage points. The Python random seed is 280117. Every paired world contributes all eight assignments. Independent units for this calculation are worlds, not proposals or votes.</p>
+</section>
+<section id="what-the-synthetic-comparisons-hold-fixed" class="page">
+<h2>What the synthetic comparisons hold fixed</h2>
+<p>The experiment uses seeds 2026122801 through 2026122880 in each profile. Reusing the seeds facilitates matched comparisons. The four profiles do not supply 320 independent draws of the reference process.</p>
+<div class="table-wrap" role="region" aria-labelledby="table-S11" tabindex="0">
+<table><caption id="table-S11">Table S11. Generator and shock sensitivity, percentage points</caption>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;">Profile</th>
+<th scope="col" style="text-align: left;">Return draw</th>
+<th scope="col" style="text-align: right;">T</th>
+<th scope="col" style="text-align: right;">A</th>
+<th scope="col" style="text-align: right;">R</th>
+<th scope="col" style="text-align: right;">T × R</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="text-align: left;">Reference</th>
+<td style="text-align: left;">Fresh</td>
+<td style="text-align: right;">−16.58</td>
+<td style="text-align: right;">+17.59</td>
+<td style="text-align: right;">+16.68</td>
+<td style="text-align: right;">+22.13</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Reference</th>
+<td style="text-align: left;">Reused</td>
+<td style="text-align: right;">−13.82</td>
+<td style="text-align: right;">+16.76</td>
+<td style="text-align: right;">+13.82</td>
+<td style="text-align: right;">+27.65</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Polarized</th>
+<td style="text-align: left;">Fresh</td>
+<td style="text-align: right;">−15.31</td>
+<td style="text-align: right;">+16.08</td>
+<td style="text-align: right;">+15.36</td>
+<td style="text-align: right;">+19.66</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Polarized</th>
+<td style="text-align: left;">Reused</td>
+<td style="text-align: right;">−12.57</td>
+<td style="text-align: right;">+15.42</td>
+<td style="text-align: right;">+12.57</td>
+<td style="text-align: right;">+25.14</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Concentrated harm</th>
+<td style="text-align: left;">Fresh</td>
+<td style="text-align: right;">−32.14</td>
+<td style="text-align: right;">+28.56</td>
+<td style="text-align: right;">+31.46</td>
+<td style="text-align: right;">+44.99</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Concentrated harm</th>
+<td style="text-align: left;">Reused</td>
+<td style="text-align: right;">−27.32</td>
+<td style="text-align: right;">+28.21</td>
+<td style="text-align: right;">+27.32</td>
+<td style="text-align: right;">+54.64</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Compromise dilution</th>
+<td style="text-align: left;">Fresh</td>
+<td style="text-align: right;">−11.48</td>
+<td style="text-align: right;">+19.99</td>
+<td style="text-align: right;">+11.05</td>
+<td style="text-align: right;">+9.80</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left;">Compromise dilution</th>
+<td style="text-align: left;">Reused</td>
+<td style="text-align: right;">−8.19</td>
+<td style="text-align: right;">+18.13</td>
+<td style="text-align: right;">+8.19</td>
+<td style="text-align: right;">+16.39</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="note">
+<p>Each profile has 4,800 proposals. The polarized version raises polarization and party loyalty to 0.94 and 0.90. The last two versions change proposal generation one at a time. The full seven contrasts, all switch pairs and proposal tallies are in the replication files.</p>
+</div>
+<h3 id="mechanical-constraints">Mechanical constraints</h3>
+<p>With fixed text, fixed ballots and no return, a higher threshold can only remove winners. A second opportunity cannot turn a first success into failure. These directional restrictions hold proposal by proposal. With shocks reused and a majority return, all threshold assignments yield identical final winners conditional on the amendment switch. The equal magnitudes of T and R in those rows follow algebraically.</p>
+<p>Amendment changes location while holding generated valuation fields constant. A preference for moderation enters the voting score. The increase in passage thus depends on both the menu of amendments and the voting rule. A median-directed option available on every proposal and an automatic retry for every defeat differ from the selective procedures documented in the House.</p>
+</section>
+<section id="rebuilding-and-interpreting-the-files" class="page">
+<h2>Rebuilding and interpreting the files</h2>
+<p>From the extracted replication root, run <code>python3 verify.py</code>, then <code>make check</code> and <code>make rebuild</code> with Java 21, Python 3.11 or newer and Make. The offline path replays the temporal test, the documented linkage decisions, both scoring editions, the Java trial and an independent Python reconstruction of the eight assignments. It compares the analytical outputs with the archived versions. Run the verifier again after rebuilding.</p>
+<h3 id="historical-selection">Historical selection</h3>
+<p>The optional <code>ordered-grid</code> target in the study directory recomputes the development choice. Use 1,161,170,001 + 104,729 × i for i from 0 to 19 and 12 runs per seed. Preserve the candidate order, including zero-based index 968 for the selected triple. The historical temporal test uses that triple alone, 1,180,000,001 + 130,363 × i for i from 0 to 29 and 20 runs per seed. Each run draws 60 proposals.</p>
+<h3 id="reading-the-archive">Reading the archive</h3>
+<ul>
+<li><strong>Denominators.</strong> Start in <code>corrected/bill-outcomes.jsonl.gz</code> for all introductions. Use <code>corrected/reading.csv</code> for the questions, authorities, evidence and next attempts. Join to the ledger by the full key. Blank means unavailable or inapplicable.</li>
+<li><strong>Evidence.</strong> The source inventories include URLs and SHA-256 values. The separate official-input archive supplies the BillStatus archives, Clerk XML and surveys. Full Record PDFs and third-party roll indexes remain with their providers. The analytical rebuild uses preserved extractions. Recollection is a separate check.</li>
+<li><strong>Manuscript.</strong> The study's <code>paper-check</code> target recompiles the documents, compares the figure, HTML and PDF text, and checks the tables against their inputs. Rendering dependencies and versions are in <code>reproduction.md</code>. The HTML editions include navigation, explicit table headers and an embedded figure in the article.</li>
+</ul>
+<p>The analysis uses public proceedings and synthetic decisions. OpenAI Codex assisted with extraction, coding, comparisons, writing and checks. The file manifests verify retained bytes. They cannot certify author approval, the interpretation of ambiguous text or unrestricted rights to redistribute underlying material.</p>
+</section>
+</main>
+</body>
+</html>

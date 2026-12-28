@@ -10,6 +10,7 @@ import re
 import subprocess
 from tempfile import TemporaryDirectory
 import unicodedata as ud
+from xml.etree import ElementTree as ET
 
 from sources import STUDY, require, rows
 
@@ -120,6 +121,28 @@ def pdf_text(file):
     return ud.normalize("NFKC",run("pdftotext", str(file), "-").decode())
 
 
+def pdf_checks(pdf, html, article):
+    run("qpdf", "--check", str(pdf))
+    data = run("pdfinfo",str(pdf)).decode()
+    require(re.search(r"Tagged:\s+yes",data) and not re.search(r"^(Author|Subject|Keywords):",data,re.M)
+            and re.search(r"JavaScript:\s+no",data), "Expected tagged, anonymous PDF without scripts")
+    tags = run("pdfinfo","-struct",str(pdf)).decode()
+    for tag, expected in [("H1",1), ("H2",12 if article else 13), ("Figure",int(article)),
+                          ("Table",7 if article else 11), ("Caption",7 if article else 11)]:
+        require(len(re.findall(r"^ *"+tag+r"\b",tags,re.M))==expected, f"{tag} in {pdf.name}")
+    if article:
+        require('Figure ["Figure 1.' in tags, "Missing figure alternative")
+    urls = {t.split()[-1] for t in run("pdfinfo","-url",str(pdf)).decode().splitlines()[1:]}
+    require(urls==set(re.findall(r'href="(https://[^"]+)"',html.read_text())), "PDF link set")
+    fonts = run("pdffonts",str(pdf)).decode().splitlines()[2:]
+    require(fonts and all(row.split()[-5:-2]==["yes"]*3 for row in fonts), "Font embedding and Unicode")
+    boxes = ET.fromstring(run("pdftotext","-bbox",str(pdf),"-"))
+    for p in boxes.findall(".//{*}page"):
+        for w in p.findall(".//{*}word"):
+            a,b,c,d = [float(w.get(k)) for k in ("xMin","yMin","xMax","yMax")]
+            require(68<=a<c<=544 and 20<=b<d<=774,(a,b,c,d))
+
+
 def render(doc, out, verify):
     svg = figure()
     if doc == ARTICLE:
@@ -129,14 +152,14 @@ def render(doc, out, verify):
     pdf = out/(doc+".pdf")
     html.write_text(compose(doc, (PAPER/"print.css").read_text(), svg))
     run("weasyprint", "--pdf-tags", str(html), str(pdf))
-    run("qpdf","--check",str(pdf))
-    data = run("pdfinfo",str(pdf)).decode()
-    require(re.search(r"Tagged:\s+yes",data) and not re.search(r"^(Author|Subject|Keywords):",data,re.M),
-            "Expected tagged, anonymous PDF")
+    pdf_checks(pdf, html, doc==ARTICLE)
     text = pdf_text(pdf)
     pages = text.rstrip().split("\f")
+    require(len(pages)==(12 if doc==ARTICLE else 13) and all(len(p.split())>200 for p in pages),
+            "Check pagination or fonts")
     print(doc,len(pages),"pages, words by page", *(len(p.split()) for p in pages))
     if verify:
+        pdf_checks(PAPER/pdf.name, PAPER/html.name, doc==ARTICLE)
         for f in [html]+([out/FIG] if doc==ARTICLE else []):
             require(f.read_bytes()==(PAPER/f.relative_to(out)).read_bytes(),"Different "+f.name)
         require(text==pdf_text(PAPER/pdf.name), "Different PDF text or pagination in "+doc)

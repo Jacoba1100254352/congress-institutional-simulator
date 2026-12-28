@@ -21,7 +21,8 @@ Python libraries or credentials are required.
 1. `make check` verifies the original chamber audit and deterministic
    sample against committed inputs. It runs the tests, checks issue
    coverage, matches all reviewed questions, reconciles the sampled
-   negatives, and independently recomputes both score tables.
+   negatives, independently recomputes both score tables, and checks
+   the article and evidence tables against the underlying results.
 2. `make rebuild` compiles the simulator and separate trial. It reruns
    the frozen 118th test, replays all 618 orders, the adjudication, the
    29,335 bill outcomes, committee chronology, both forecast editions,
@@ -50,6 +51,26 @@ singleton originally. The new paired experiment assigns shocks by world,
 proposal, stage and voter instead. Its settings, hashes, seeds, bootstrap
 and comparisons are in [the trial lock](trial-lock.md). The [future test](prospective-v1.md)
 still uses the sealed first edition, even after the retrospective correction.
+
+## Manuscript production
+
+The editable [article](paper/when-bills-return.md) and [supplement](paper/evidence.md)
+have standalone HTML and tagged PDF editions. Document production is
+separate from the standard-library analysis. From this directory run
+`make paper-check` to rebuild into temporary storage. The reference
+run used Pandoc 3.15, WeasyPrint 70.0, Poppler 26.12.0 (`pdfinfo`,
+`pdffonts`, `pdftotext`), qpdf 12.4.4 and installed
+[STIX Two Text](https://github.com/stipub/stixfonts) and
+[Carlito](https://github.com/googlefonts/carlito) fonts. Both fonts
+use the SIL Open Font License. The PDF embeds subsets.
+
+The check compares HTML and the plotted SVG byte for byte. It compares
+normalized PDF text with page breaks, then checks URLs, headings, table
+and figure tags, margins, font embedding and metadata. Engine and font
+versions can affect layout. The checks are not certification of PDF/UA
+compliance. Use the HTML for reflow and the exact numerical tables for
+the intervals. To regenerate the editions in place after editing source,
+use `make paper`. Doing so changes the archival inputs.
 
 ## Optional archival inputs
 

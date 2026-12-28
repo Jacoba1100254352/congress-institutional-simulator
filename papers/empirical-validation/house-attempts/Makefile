@@ -7,7 +7,7 @@ LATER := $(WORK)/corrected
 JAR := $(ROOT)/out/congresssim.jar
 TRIAL := java -cp "$(WORK)/classes:$(JAR)" HouseProcedureTrial
 
-.PHONY: check rebuild trial-build ordered-grid
+.PHONY: check rebuild trial-build ordered-grid paper paper-check
 
 check:
 	$(PYTHON) $(ROOT)/scripts/validation/write_house_procedure_source_audit.py --check
@@ -17,6 +17,15 @@ check:
 	$(PYTHON) code/receipts.py
 	$(PYTHON) code/check_errors.py
 	$(PYTHON) code/check_errors.py --results corrected
+	$(PYTHON) code/paper_checks.py
+
+paper:
+	$(PYTHON) code/manuscript.py
+	$(PYTHON) code/paper_checks.py
+
+paper-check:
+	$(PYTHON) code/paper_checks.py
+	$(PYTHON) code/manuscript.py --check
 
 trial-build:
 	$(MAKE) -C $(ROOT) build
