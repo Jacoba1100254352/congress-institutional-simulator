@@ -98,3 +98,33 @@ These discrepancies measure disagreement between operational definitions
 and sources. Grant coverage, any direct use, first use and passage
 reconsideration answer different questions. The comparisons do not
 estimate a universal annotation error rate.
+
+## Morning-hour debate
+
+A post-score check on December 28, 2026 separates an unanswered
+request from an open proceeding. Representative Smucker asked to
+discharge three committees from H.R. 18 on [July 21, 2021, H3765](https://www.govinfo.gov/content/pkg/CREC-2021-07-21/pdf/CREC-2021-07-21-house.pdf#page=7).
+His speech continues before the chair recognizes Representative Cline
+on H3766. The absence of a printed response is real. Two additional
+records resolve the floor-access decision.
+
+1. [H3759](https://www.govinfo.gov/content/pkg/CREC-2021-07-21/pdf/CREC-2021-07-21-house.pdf#page=1)
+   opens morning-hour debate under the January 4 order. The [House
+   Journal, sections 94.1–94.2, pp. 1178–1179](https://www.govinfo.gov/content/pkg/GPO-HJOURNAL-2021/pdf/GPO-HJOURNAL-2021.pdf#page=1181)
+   records morning-hour debate before the 11:04 a.m. recess.
+2. The House agreed to the [January 4 order, paragraph 5(e), H37](https://www.govinfo.gov/content/pkg/CREC-2021-01-04/pdf/CREC-2021-01-04-house.pdf#page=25)
+   by unanimous consent for the first session. It limited legislative
+   business during this period to filing privileged reports. A discharge
+   request was outside that scope. Neither recognition for consideration
+   nor a question on passage appears in the record.
+
+The [reverse search](data/coverage/outside-windows.csv) retains
+`no_reply_before_next_speech` as a transcription finding. The bill
+remains outside the direct-access count and the return risk set.
+The [preexisting sensitivity rows](corrected/bounds.csv) that
+admit this request or assign it a route quantify the effect of one false
+positive. The procedure supports 723, not 724, of 9,709 introductions.
+No ledger row, forecast or prospective specification changed.
+The [issue inventory](data/coverage/issue-inventory.csv) pins both
+Record files. The [Journal check](data/coverage/journal-checks.csv)
+for H.R. 978 pins the same 2021 annual volume.

@@ -159,6 +159,24 @@ def supplement():
     html = (PAPER/(SUPP+".html")).read_text()
     doc = Tables(html)
     require(doc.titles==["h1"] and set(doc.tables)=={"S"+str(i) for i in range(1,12)}, "Supplement structure")
+    # The order and the Journal settle eligibility independently of whether
+    # the printed debate records a reply. Keep the prior false-positive stress.
+    coverage = DATA/"coverage"
+    replies = [r for r in rows(coverage/"outside-windows.csv")
+               if r["classification"] == "no_reply_before_next_speech"]
+    require([(r["bill_id"],r["printed"]) for r in replies] == [("117-hr-18","H3765")],
+            "Unanswered request")
+    order = next(r["source"] for r in rows(coverage/"issue-inventory.csv")
+                 if r["package"] == "CREC-2021-01-04" and r["book"] == "house")
+    journal = next(r["source"].split("#")[0] for r in rows(coverage/"journal-checks.csv")
+                   if r["bill_id"] == "117-hr-978")
+    require({replies[0]["source"], order+"#page=25", journal+"#page=1181"} <= set(doc.urls),
+            "Missing House order, request or Journal citation")
+    access = next(r for r in rows(C/"bounds.csv") if r["target"] == "access" and r["cohort"] == "117")
+    require((access["numerator"], access["denominator"]) == ("723", "9709")
+            and abs(float(access["maximum"])*9709-724)<1e-8
+            and all(r["bill_id"] != "117-hr-18" for r in rows(C/"reading.csv")),
+            "Morning-hour exclusion and stress test")
     x1,x2,x3,x4,x5,x6,x7,x8,x9,x10,x11 = [[] for _ in range(11)]
     for r in rows(DATA/"coverage/volumes.csv"):
         x1.append(numbers(r["volume"],[int(r[k]) for k in

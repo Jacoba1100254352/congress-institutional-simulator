@@ -209,14 +209,17 @@ retains both dates. A display tie never settles chronological order.
 
 ### Would another classification change the counts?
 
-One [request on H.R. 18](https://www.govinfo.gov/content/pkg/CREC-2021-07-21/pdf/CREC-2021-07-21-house.pdf#page=7)
-lacks a reply before the next speech. Counting it would move access
-in the 117th from 723 to 724 of 9,709. Objections on H.R. 4791 and
-the four requests on H.R. 2157 remain objections. Treating all five
-open cases as wins moves eventual passage from 2,156 to 2,161 of
-29,335. If all five instead became at-risk failures, the possible return
-share would be 8/28 to 13/28. These are separate extremes conditional
-on the observed records.
+The unanswered [H.R. 18 discharge request](https://www.govinfo.gov/content/pkg/CREC-2021-07-21/pdf/CREC-2021-07-21-house.pdf#page=7)
+came during [morning-hour debate](https://www.govinfo.gov/content/pkg/GPO-HJOURNAL-2021/pdf/GPO-HJOURNAL-2021.pdf#page=1181).
+[Paragraph 5(e) of the January 4 order](https://www.govinfo.gov/content/pkg/CREC-2021-01-04/pdf/CREC-2021-01-04-house.pdf#page=25)
+limited legislative business to filing privileged reports. Counting
+the request would inflate access from 723 to 724 of 9,709.
+Objections blocked one request to consider H.R. 4791 and four to
+concur on H.R. 2157. None was a failed vote.
+
+If the five open cases all passed, passage would rise from 2,156 to
+2,161 of 29,335. Treating them as at-risk failures instead puts
+returns between 8/28 and 13/28.
 :::
 
 ::: page
