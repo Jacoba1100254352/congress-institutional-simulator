@@ -1,30 +1,19 @@
-\documentclass[manuscript]{acmart}
+\documentclass[manuscript,review,anonymous,nonacm]{acmart}
 
 \setcopyright{none}
 \citestyle{acmauthoryear}
 \raggedbottom
-\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
-\setlength{\floatsep}{8pt plus 2pt minus 2pt}
-\setlength{\intextsep}{8pt plus 2pt minus 2pt}
 \usepackage{tikz}
-
-\acmConference[CI 2026]{ACM Collective Intelligence 2026}{September 27--30, 2026}{Virginia Tech Institute for Advanced Computing, near Washington, DC, USA}
-\acmYear{2026}
-\acmBooktitle{Proceedings of ACM Collective Intelligence 2026 (CI 2026)}
 
 \begin{document}
 
 \title[Legislative Mechanism Bundles]{A Reproducible Simulation Framework for Comparing Legislative Mechanism Bundles}
-\subtitle{Stress Tests for Productivity, Revision Moderation, Public Support, and Risk}
+\subtitle{What Changes When a Chamber Can Choose the Text?}
 
 \author{Anonymous Author(s)}
-\renewcommand{\shortauthors}{Anonymous Author(s)}
-\authorsaddresses{}
 
 \begin{abstract}
-Legislatures need enough productivity to act, but productivity alone can also mean volatility, agenda capture, or weakly supported lawmaking. This paper presents a reproducible computational framework for comparing selected legislative mechanism bundles under shared synthetic assumptions. The simulator routes the same generated legislatures and bill streams through legislative-style processes that vary agenda access, proposal revision, voting thresholds, alternative selection, public review, lobbying safeguards, affected-group protection, package bargaining, and reversibility.
-
-The contribution is methodological: a reusable experimental architecture for diagnosing how legislative collective decision mechanisms shift the relationship among throughput, moderating revision, support, risk, and procedural cost under controlled synthetic worlds. The framework is designed to make tradeoffs inspectable rather than to rank real institutions. It reports a diagnostic dashboard separating productivity, revision moderation, public support, low-public-support enactment, risk control, administrative feasibility, and generated public benefit per submitted proposal. A main comparison campaign demonstrates how these metrics separate across representative mechanism families, while scripted diagnostics generate seed, ablation, manipulation-stress, chamber-structure, and empirical boundary checks. The reported results are synthetic, generator-dependent design hypotheses.
+What happens to the burden of legislation when a chamber chooses among alternative texts? We replay common proposals and preferences under different procedures, allowing each decision to change the status quo. In a campaign of 46 procedures and 37 generated environments, we compare simple majority voting with pairwise text selection followed by the same majority vote. Across 27 equally weighted broad and adversarial cases, selection raises the average share enacted by 23.1 percentage points and increases a procedural cost index. Generated harm per enactment falls in every case. Harm per submission rises in 13 because more proposals pass. The average change in this second measure is close to zero in the broad cases and negative in the adversarial cases. We identify the rewards built into text generation and check the results across seeds and voting assumptions. A separate historical test misses the distribution of House procedures. These results describe the mechanisms and their sensitivity to assumptions, with no empirical estimate of the benefits or harms of legislation.
 \end{abstract}
 
 \begin{CCSXML}
@@ -55,207 +44,133 @@ The contribution is methodological: a reusable experimental architecture for dia
 
 \maketitle
 
-\section{Introduction}
+\section{Which proposals should count?}
 
-The motivating question is whether systematic comparison can distinguish legislative structures that merely pass bills from those that combine productivity, revision, and representative responsiveness. A legislature can be unified without being democratic; authoritarian systems can appear cohesive because disagreement is suppressed. In this framework, representative responsiveness is operationalized through generated public support, generated public benefit, revision behavior, and burden diagnostics for affected groups.
+Suppose a chamber begins choosing among versions of a bill before it votes on passage. The average harm attributed to each new law falls. Has the legislature reduced the burden borne by affected groups? The answer also depends on how many proposals become law. A chamber can select gentler texts and enact enough additional measures to increase the total burden. Final votes alone omit the alternatives, the proposals rejected upstream and the changes in policy inherited by the next vote.
 
-The central modeling choice is to treat final passage thresholds as only one part of a larger institutional process that includes proposal access, agenda control, revision, review, and correction. Burden-shifting passage rules are included only as stress tests because they expose how proposal access, objection rights, information, and correction interact with final voting thresholds.
+We develop a simulation framework to study this problem under controlled conditions. A procedure receives a sequence of proposals and a legislature. It can determine access, transform the available texts, elicit decisions, review the result and change the policy against which later proposals compete. We replay the same starting world under competing procedures. We ask which differences arise under these assumptions, how those differences depend on the population of proposals and which conclusions depend on the denominator an analyst chooses.
 
-This paper treats legislative institutions as collective intelligence architectures: procedural rules determine who can contribute proposals, which signals are amplified, how expertise and public support enter decisions, how disagreement is resolved, and how errors are corrected. The simulator is therefore not a forecast of Congress but a tool for comparing institutional aggregation mechanisms under shared synthetic conditions.
+The worked comparison holds the final passage rule fixed. A simple majority deciding whether to accept the introduced text supplies a benchmark that requires no version generator or preliminary ballot. A second procedure creates four additional texts, compares them with one another and the status quo and submits the surviving text to the same majority rule. A change in the average quality of enacted texts could reflect either different decisions on the same texts or different texts reaching a decision. The framework records text movement, rejections and realized outcomes on a common proposal base. It also makes explicit which apparent improvements the procedure itself rewards.
 
-The paper contributes four linked artifacts: a modular simulator for legislative mechanism bundles; a diagnostic dashboard separating productivity, support, risk, revision, and cost; a reproducible comparison campaign over selected mechanism families; and stress tests showing how generator assumptions, vote-kernel assumptions, and bounded manipulation probes affect the displayed tradeoffs.
+\section{What a controlled replay adds}
 
-The paper asks three questions. First, can a modular simulator distinguish throughput-producing rules from rules that produce moderated, broadly supported revisions under shared synthetic assumptions? Second, which mechanism families remain relevant when productivity, revision moderation, public support, risk, and administrative burden are evaluated separately? Third, which findings survive sensitivity checks on assumptions, mechanism ablations, and manipulation stressors?
+In a controlled-agenda model, an agenda setter can exploit the policy that prevails after rejection \citep{RomerRosenthal1978}. In legislative bargaining, recognition and amendment rules determine what coalitions can propose and accept \citep{BaronFerejohn1989}. Those mechanisms can work in opposing directions. In a laboratory comparison of rules for dividing a fixed benefit, open amendment produced longer delays and more equal divisions. The observed divisions also differed quantitatively from equilibrium predictions \citep{Frechette2003}. The framework takes seriously the possibility that changing procedure affects several outcomes at once. Its version generator does not estimate bargaining behavior from these experiments.
 
-This paper should be read as a framework and stress-test study, not as a validated model of Congress or a recommendation for constitutional reform. The reported results compare institutional mechanisms under shared synthetic assumptions. Empirical held-out and flow smoke tests screen for gross implausibility, but bill-topic opinion, affected-group evidence, bill-specific finance/lobbying influence, implementation outcomes, direct court/statute review, emergency court review, full statutory lineage, and cross-national institutional validation remain future work.
+A closer computational comparison is the two-bloc parliament of \citet{Pluchino2011}. They combine the fraction of proposals accepted with their mean social gain. That multiplication already gives the essential arithmetic of gain per submission. \citet{Millar2026} extend the comparison to different voting thresholds. The efficiency advantage of adding independent members depends on the coalition structure and can disappear under demanding thresholds. Here we keep the members fixed and change the texts they can select. Our contribution is the controlled comparison of procedural stages, including their effects on later policy, with separate accounts of output, burden and benefit. We apply the denominator calculation to harm as well as benefit and examine its sign within each generated environment.
 
-\section{Related Work}
+Following the ODD model-description protocol and its extension for human decisions \citep{Grimm2010,Muller2013,Grimm2020}, the supplement describes entities, scheduling, behavioral assumptions, initialization and observations. It distinguishes the pattern a rule is intended to produce from a pattern against which an explanation could be tested.
 
-The model draws on individual-level simulation, spatial voting, and institutional theory. Agent-based and computational political models are useful when heterogeneous actors interact under rules that create aggregate outcomes \citep{Epstein2006,GilbertTroitzsch2005,deMarchiPage2014}. Spatial voting motivates one-dimensional ideal points and status-quo-relative utility \citep{Downs1957}. Legislative bargaining and agenda-setter models motivate explicit proposer identity and proposer gain \citep{BaronFerejohn1989,RomerRosenthal1978}. Pivotal-politics and veto-player theories motivate comparing simple majority, supermajority, bicameral, and executive-veto systems \citep{Krehbiel1998,Tsebelis2002}. Committee and agenda-control theory motivates treating floor denial, referral, information, and amendment control as outcomes rather than missing observations \citep{CoxMcCubbins2005,GilliganKrehbiel1987,Krehbiel1991,Shepsle1979,ShepsleWeingast1987,WeingastMarshall1988}.
+\section{Model and comparison}
 
-Several tested mechanisms come from adjacent literatures. Lobbying is modeled as access, effort, information, public pressure, and participation bias rather than only direct vote buying \citep{AustenSmith1993,AustenSmith1995,HallDeardorff2006,HallWayman1990,deFigueiredoRichter2014,GilensPage2014}. Citizen-panel variants draw on deliberative polling and mini-public practice \citep{Fishkin2009,OECD2020}. Agenda-credit variants echo quadratic-voting and storable-vote work on expressing intensity under scarcity \citep{Casella2005,LalleyWeyl2018}. Reversibility variants draw on temporary legislation and sunset review \citep{Gersen2007,Ranchordas2014}. Policy tournaments draw on Condorcet and agenda-manipulation problems \citep{McKelvey1976,Tideman1987}. Model documentation follows ODD and ODD+D conventions \citep{Grimm2010,Muller2013}. In collective intelligence terms, legislatures combine proposal generation, information filtering, preference aggregation, deliberative revision, and error correction. Existing legislative models often isolate one stage; this framework treats the stages as an interacting architecture. This paper contributes an executable comparison environment that treats institutional design as a modular collective intelligence architecture: the same synthetic actors and proposal streams are passed through different agenda, revision, voting, review, and correction mechanisms so diagnostic tradeoffs become inspectable.
+\subsection{Generated worlds and inherited policy}
 
-\section{Simulator}
+A world contains 101 legislators, their party positions and preferences, a starting policy and an ordered stream of proposals. A legislator has an ideal point \(z_i\), a party, a district preference and individual sensitivities to party, constituency, lobbying, moderation and reputation. A proposal has an author, a position \(x\), signals of public support \(p\) and public benefit \(g\), lobbying pressure, salience, private gain, uncertainty and an affected group. Its proposed policy and the current policy \(q\) lie in \([-1,1]\). Each procedure starts at the same \(q_0\). In the focal comparison, passage replaces \(q\) with the chosen position and rejection leaves it in place. Different issues therefore share one policy dimension. A distant proposal can become attractive because a prior decision moved the status quo.
 
-Each run creates a synthetic legislature, bill stream, scalar status quo, and institutional process. Legislators have ideal points \(z_i\in[-1,1]\), party labels, district preferences, and heterogeneous sensitivity to party pressure, constituency pressure, lobbying, reputation, and moderating revision. Bills have a proposer, policy position \(x_b\), public support \(p_b\), generated public benefit \(g_b\), lobby pressure \(\ell_b\), salience, private gain, issue domain, public-benefit uncertainty, affected-group support, and concentrated harm. Enacted bills update one abstract status quo \(q_t\), so votes evaluate policy movement rather than isolated proposals. Issue domains affect lobbying, harm, committees, and diagnostics, but the baseline model intentionally collapses policy movement into one dimension.
+For ordinary proposals in the baseline generator, benefit before clipping is \(0.34+0.34(1-|x|)-0.08v+\epsilon_g\), where \(v\) is private gain and the Gaussian noise has standard deviation \(0.18\). Support starts from the clipped benefit and adds \(0.08\) times lobby pressure, subtracts \(0.05v\) and adds Gaussian noise with standard deviation \(0.22\). Both signals are bounded between zero and one. Anti-lobbying proposals have a separate generator. Stress cases change these relationships. In particular, distance from the center can indicate valuable reform, a moderate position can conceal capture and popular proposals can concentrate harm. These are designed variations in inputs. The baseline favors moderation before any member votes.
 
-The voting kernel is status-quo-relative. A legislator's spatial utility is \(u_i(x)=-(x-z_i)^2\). For bill \(b\), the vote score is a weighted sum of ideology, party, public support, lobbying, revision moderation, and reputation terms:
-\[
-s_i(b)=\sum_k w_k f_k(i,b,q_t)+\epsilon_i,\qquad
-\Pr(Y_i=1)=\sigma(\max(-12,\min(12,s_i(b)))).
-\]
-The ideology term uses \(u_i(x_b)-u_i(q_t)\), party pressure uses the same comparison at the party position, constituency pressure is proportional to \(2(p_b-0.5)\), lobbying is proportional to \(\ell_b\), and the revision-moderation term rewards moderation, public legitimacy, and incremental policy movement. The outcome is stochastic but seed-reproducible.
-
-Institutional modules then transform the bill lifecycle:
-\[
-(W_t,b,q_t)\rightarrow\text{access}\rightarrow\text{revision or selection}\rightarrow\text{vote}\rightarrow\text{review}\rightarrow(q_{t+1},m_t).
-\]
-Modules can deny access, route to committees, force discharge or open-calendar consideration, spend attention, apply lobbying safeguards, mediate text, select among alternatives, impose harm-weighted thresholds, run citizen or objection review, apply vetoes or judicial review, and register enacted laws for later correction. Post-enactment review tracks implementation delay, capacity, underfunding, nonenforcement, and renewal pressure as separate diagnostics.
-
-The executable loop is: generate a world; replay its bill stream through each mechanism bundle; apply the access, revision/selection, vote, review, and status-quo-update modules for each bill; then aggregate diagnostics across worlds, cases, and seeds. This paired replay is what lets the framework compare procedural changes while holding generated actors and proposals fixed.
-
-The stylized U.S.-like conventional benchmark uses House majority passage, a Senate 60 percent threshold, presidential veto, two-thirds override, and an agenda-access gate. The gate prevents the benchmark from treating every introduced bill as a floor bill; it schedules bills using observable proxies: public support, salience, policy stability, sponsor-party fit, partisan queue conflict, capture risk, concentrated harm, and uncertainty. It does not observe generated public benefit directly.
-
-The baseline generator is moderation-friendly by construction: generated public benefit increases as \(|x_b|\) decreases, before noise, private-gain penalties, and adversarial-case modifications. That assumption makes content-selection and moderating-revision mechanisms easier to reward. The results section therefore treats the ordering as a demonstration of framework behavior under the implemented generator, and the appendix reports alternative worlds where extreme proposals can be beneficial, moderation can dilute value, lobbying can supply information, public support can be biased, and majority support can coincide with concentrated harm.
-
-\begin{table*}
-  \caption{Key generator and vote-kernel assumptions visible in the main paper. Exact formulas, bounds, scenario constants, and weights are reported in the appendix and code. These are modeling choices, not empirical estimates.}
-  \label{tab:model-assumptions}
-  \Description{A compact table summarizing the main generator and vote-kernel assumptions and why each matters for interpretation.}
-  \small
-  \begin{tabular}{p{0.22\textwidth}p{0.42\textwidth}p{0.27\textwidth}}
-    \toprule
-    Component & Core modeling assumption & Why it matters \\
-    \midrule
-    Legislator ideal points & One-dimensional, faction-centered distribution with heterogeneous party, constituency, lobbying, reputation, and revision-moderation sensitivities. & Determines ideological conflict and makes moderation mostly movement along one policy line. \\
-    Status quo and bills & Bills are proposer-centered policy movements evaluated against a scalar status quo; enacted bills update that status quo. & Makes voting status-quo-relative, but collapses multidimensional politics into one abstract dimension. \\
-    Public benefit & Baseline \(g_b\) is moderation-linked: \(E[g_b]\approx0.34+0.34(1-|x_b|)-0.08\,private_b\), before noise and adversarial-world changes. & This is the most important generator vulnerability because it can advantage content-selection and moderating-revision mechanisms. \\
-    Public support & Support is synthetic and correlated with generated benefit, lobbying pressure, private gain, and noise. & Public-support diagnostics are not observed public opinion and inherit generator assumptions. \\
-    Lobby/private gain & Lobby pressure is partly tied to private gain, with alternative worlds where lobbying can provide useful information. & Drives capture diagnostics and makes anti-lobbying assumptions visible. \\
-    Harm/uncertainty & Concentrated harm and uncertainty rise with distance, salience, private gain, signal mismatch, lobbying, and noise. & Drives risk screens, harm-weighted thresholds, and low-support/risk-control metrics. \\
-    Vote kernel & Legislators combine status-quo-relative spatial utility, party pressure, public support, lobbying, a revision-moderation term, reputation, and seeded noise. & The revision-moderation score is a model proxy, not a neutral moral measure of good bargaining. \\
-    \bottomrule
-  \end{tabular}
-\end{table*}
-
-\begin{figure}[t]
+\begin{figure}[htbp]
   \centering
   \input{figures/simulation_pipeline}
-  \caption{Modular simulation pipeline. Each institutional bundle intervenes at one or more stages while generated legislatures, bill streams, and status-quo-relative voting remain shared across comparisons.}
+  \caption{One generated world supplies every procedure. Within a procedure the outcome of one proposal sets the reference policy for the next. Review and correction are optional stages.}
   \label{fig:simulation-pipeline}
-  \Description{Pipeline diagram showing synthetic world generation, institutional routing, content transformation, collective decision, correction, and diagnostic dashboard output.}
+  \Description{The same people, proposals and starting policy enter parallel runs. Each run routes proposals, selects or revises texts, takes a collective decision, applies any correction and records outcomes.}
 \end{figure}
 
-\section{Metrics and Campaign}
+\subsection{Final vote}
 
-The simulator reports a dashboard rather than a single welfare score. Table~\ref{tab:metric-groups} defines the metrics used in the main paper; secondary diagnostics remain in generated reports and appendix tables.
+Let \(u_i(x)=-(x-z_i)^2\). The spatial component of a member's score is \(1.45(0.75+s)[u_i(x)-u_i(q)]\), where \(s\) denotes salience. The party component applies the same utility difference at the party position, scaled by loyalty and \(0.85\). Other terms weight the public signal, lobbying, a preference for moderation and incrementalism, and a reputational penalty for unpopular bills. Independent Gaussian noise of standard deviation \(0.25\) enters the score. Each member votes yes with probability
+\[
+  \Pr(Y_i=1\mid S_i)=\{1+\exp[-\max(-12,\min(12,S_i))]\}^{-1}.
+\]
+Here \(S_i\) includes that noise. A majority requires at least 51 yes votes. An identical final voting rule therefore need not produce the same acceptance rate when agenda processes expose it to different texts.
 
-\begin{table}
-  \caption{Main metrics and interpretation.}
-  \label{tab:metric-groups}
-  \Description{A compact glossary table defining the main metrics, direction of interpretation, and caveats.}
-  \scriptsize
-  \setlength{\tabcolsep}{2.4pt}
-  \resizebox{\linewidth}{!}{%
-  \begin{tabular}{llll}
-    \toprule
-    Metric & Direction & Definition & Caveat \\
-    \midrule
-    Productivity & \(\uparrow\) & Share of submitted bills enacted. & Can reward bad throughput. \\
-    Yield & \(\uparrow\) & Generated public benefit per submitted proposal. & Synthetic and generator-dependent. \\
-    Revision moderation & \(\uparrow\) & Score combining moderation, legitimacy, and incrementalism. & Not a neutral welfare measure. \\
-    Public support & \(\uparrow\) & Enacted-bill support composite from generated support signals. & Not observed public opinion. \\
-    Low-support enactment & \(\downarrow\) & Enacted bills below 50\% generated support. & Depends on synthetic support threshold. \\
-    Risk control & \(\uparrow\) & Inverse composite of harm, capture, low support, proposer gain, and policy shock. & Composite score. \\
-    Admin feasibility & \(\uparrow\) & \(1-\) procedural-load index from attention, review, challenge, amendment, and selection costs. & Indirect cost proxy. \\
-    \bottomrule
-  \end{tabular}
-  }
-\end{table}
+\subsection{Version choice before ratification}
 
-Yield prevents a system that blocks nearly all proposals from looking equivalent to one that produces generated public value. Risk control averages inverse low-support passage, minority harm, lobbying capture, public-preference distortion, concentrated-harm passage, proposer gain, and policy shock terms; administrative feasibility is \(1-\) the procedural-load index.
+In the second procedure, a proposal competes against a version at the chamber median, a blend of the median, current policy and proposer position, a reflection of the original position about the median, and a version that moves toward current policy. For each candidate, each member compares the score
+\[
+ U_i(x)=u_i(x)-0.12|x-q|+0.16(p-0.5)-0.18h
+\]
+with the score of each competitor. The harm proxy \(h\) weights concentrated harm by the affected group's lack of support, with a discount if compensation is added. A majority comparison against the unmodified policy uses \(u_i(q)\). A candidate earns credit for pairwise wins and loses a point for a loss to the status quo. Ties in the resulting score favor the earlier text in the list. If the top candidate loses against the status quo the bill stops. Otherwise that candidate goes to the stochastic final vote. The preliminary procedure and the ratification vote use different evaluations.
 
-As one sensitivity check, the paper reports a revision-moderation-weighted value profile combining revision moderation, productivity, risk control, administrative feasibility, and public support. The main interpretation relies on metric-level tradeoffs rather than this scalar score.
+Three features matter for interpretation. First, constructing revised texts adds support, ordinarily reduces the harm proxy and adjusts benefit by a version-specific increment less a movement penalty. Second, both support and harm enter preliminary selection. Third, holding a contest and revising a text add to the administrative cost index. Better support and higher costs are therefore partly consequences of how the model is written. The incidence of passage and the direction of total realized harm depend also on the distribution of inputs and subsequent votes.
 
-All main results come from one reported comparison campaign. It combines broad assumptions, adversarial generator cases, weighted party-system cases, and a stylized rising-contention timeline in one CSV. The canonical run uses 120 generated worlds per case, 101 legislators, 60 bills per run, and seed 20260428. Cases vary polarization, party loyalty, revision-moderation culture, lobbying, constituency pressure, party count, proposal pressure, capture pressure, and anti-lobbying reform demand. The adversarial bill-stream cases stress extremity, capture, delayed benefits, concentrated harm, and backlash dynamics.
+\subsection{Outcomes and denominators}
 
-Scenario selection follows a fixed coverage rule: include the stylized U.S.-like benchmark, simple majority, committee regular order, discharge petition, open floor calendar, a combined content-selection family, anti-capture access, harm-weighted majority, one burden-shifting stress case, one burden-shifting mediation case, and a portfolio hybrid. The appendix reports the broader scenario catalog and fixed-rule family champions.
+For \(N\) submissions let \(D_b\) indicate passage and let \(E=\sum_b D_b\). Write \(h_b\) and \(g_b\) for the final text's harm and benefit. We report
+\[
+ r=E/N,\qquad H_E=\frac{\sum_b D_b h_b}{E},\qquad
+ H_N=rH_E,\qquad G_N=\frac{\sum_b D_b g_b}{N}.
+\]
+A rejection contributes zero realized enactment harm and benefit. If no bill passes, conditional quantities are undefined. All focal cells have enactments. The harm proxy is a dimensionless attribute of a bill, not a count of people harmed. Adding these scores ignores the size of each affected group, repeated exposure, the value of inaction and the duration of a law.
 
-\input{figures/design_space_coverage}
+The weak-support rate is the fraction of enactments for which \(p<0.5\). Public support is generated separately from observed chamber support. The moderation score averages the product of position centrality, the chamber yes share and the fraction of the proposer's initial policy distance remaining after enactment, capped at one. An unamended bill can score highly. We therefore also report absolute amendment movement per submission. Administrative cost combines rates of actions including floor votes, amendment, alternative consideration and review with attention use. It is measured on a bounded index, not in hours or currency. The supplement gives the exact weights. No aggregate valuation of these outcomes enters the comparison.
 
-The chamber-structure supplement tests representation architecture, committee power, eligibility filters, and ex ante review. It is separate because it asks how those structures shift the same productivity/revision-moderation tradeoff.
+\subsection{Campaign and sensitivity design}
 
-Empirical boundary checks are artifact screens, not model validation in the statistical or causal sense. \texttt{make calibrate} compares conventional baselines with broad benchmark ranges derived from Voteview, Congress.gov, govinfo, Comparative Agendas Project, lobbying-disclosure and OpenFEC records, Center for Effective Lawmaking measures, SCDB merits cases, Federal Register final-rule records, Congress.gov public-law text flags, and institutional indicators \citep{Voteview2021,CongressGovData,GovinfoBillStatus2020,ComparativeAgendasProject,SenateLDA,OpenFECData,VoldenWiseman2014,VDemDataset}. The legislative-flow layer applies one reviewed classifier to every direct action in complete pinned 116th-, 117th-, and 118th-Congress govinfo H.R. and S. BILLSTATUS archives: respectively 14,148/68,345, 15,066/72,047, and 16,213/75,239 bills/actions. A deterministic 117th-Congress bill-ID split supplies 7,564 calibration bills and 7,502 held-out bills. Only the calibration half selects the current-Congress workflow's calendar-priority threshold from a fixed 0.60--0.74 grid and 50-seed panel; floor consideration and enactment enter selection, while committee advancement is an upstream check. The selected 0.68 threshold yields committee-advance, substantive-floor, and enactment rates of 0.106, 0.061, and 0.027, compared with held-out rates of 0.101, 0.068, and 0.025; all 50 leave-one-seed-out panels reselect it. Without refitting, all three rates pass their frozen 116th-Congress backcast tolerances; the 118th forecast passes committee and floor tolerances but overpredicts enactment by 0.010825, missing its 0.010 tolerance by 0.000825. Thus 5 of 6 external cohort-metric cells pass. Classifier v3 adds successful override evidence without changing established funnel counts.
+The campaign crosses 46 procedures with 37 environments. We use 120 worlds per environment, with 60 base proposals per world and as many as 300 under pressure. Within a world, the legislature, preferences, starting policy and original proposal sequence are common. The original simulator derives separate random streams from procedure order. We compare averages over common input worlds, allowing different vote draws and different subsequent histories. The comparison concerns the entire procedural change. It cannot isolate the causal effect of a single edit to a given text.
 
-A separate mechanism test joins the complete 116th--118th-Congress H.R. panels to the official House Rules Committee activity surveys \citep{HouseRulesSurvey116,HouseRulesSurvey117,HouseRulesSurvey118}. The source study retains 29,335 bills, 458 literal Table~1a rule grants, and four mutually exclusive observed floor routes. The plan's asserted pre-fit timing is not independently established in the repository. A post-source-audit plan fixes 1,445 threshold triples, uses the 116th--117th Congresses for development, and reserves fresh simulation seeds for an unchanged 118th-Congress test. The selected calendar, special-rule, and suspension thresholds are 0.680, 0.475, and 0.750; 16 of 20 leave-one-seed-out panels reselect that triple. Committee advancement, floor consideration, and restrictive special-rule share pass their test tolerances, but route total variation is 0.110470 against the locked 0.100 tolerance. The suspension threshold is at the grid boundary, and the simulator underproduces special-only routes and overproduces mixed and other routes. We retain the 3-of-4 gate failure without expanding the grid or retuning on the test cohort. This falsification result indicates an incomplete route mechanism and rules out interpreting the benchmark as a calibrated model of House agenda control.
+We weight each of 18 broad cases and nine adversarial generators equally after computing each case's outcomes. This gives a high-volume case one vote in the average. Four party-system cases and six stylized eras remain separate sensitivity exercises. The campaign, including its outputs, predates the choice of this worked example. The contrast, generator breakdown and denominator check are retrospective. The other procedures test the scope of the implementation, from agenda denial and committee bypass to objection, review and correction. They supply context in the appendix.
 
-Separate source-pinned panels retain 4,021 H.R./S. and 187 H.J.Res./S.J.Res. presentments across the 108th--118th Congresses. Their exact 47-veto and six-override set matches official Senate histories, while president and chamber-control fields follow the official House history \citep{HousePartyGovernment2026,SenatePresidentialVetoes2026}. The combined empirical veto rate is 0.011169 versus 647 vetoes among 2,621 frozen simulator decisions, or 0.246852 and an exact-count ratio of 22.101. A final-vote panel preserves one House and one Senate approval row per measure, including 1,685 official final roll calls and 6,731 explicit nonrecorded approvals. After source construction and descriptive audit but before fitting, a committed plan fixed a low-event L2-penalized logistic model, explicit roll-call-recording indicators, no support imputation, proper probability scores \citep{GelmanEtAl2008,GneitingRaftery2007}, and whole-Congress temporal tests. The primary model trains on 3,921 measures through the 117th Congress and tests 287 118th-Congress measures with 13 vetoes. The structural M1 ablation reaches log loss 0.058347 and Brier score 0.015232. M2 reaches 0.026977 and 0.008143 versus 0.223369 and 0.044586 for training prevalence; calibration-in-the-large is 0.003149, so the frozen two-part gate passes. In the secondary 116th-Congress check, M1 and M2 log losses are 0.062969 and 0.038738 versus 0.145942, with M2 calibration-in-the-large 0.000908. This is narrow predictive transport, not a blinded preregistration or a causal model: a post-fit audit finds 12 of 13 primary test vetoes among only 17 joint resolutions. The stress simulator remains badly mis-scaled for U.S. veto frequency, and transport beyond this concentrated measure mix is untested.
-
-Separate held-out and flow checks use documented empirical comparison samples for sponsors, roll calls, lobbying, campaign finance, district opinion, judicial review, implementation, statutory revision, and comparative institutions. The district-opinion path begins with a bounded Cumulative CES aggregate \citep{CumulativeCES2025}, sponsor-district bill metadata, policy-area context, Census/ACS district context, and a 22-bill review queue. An official bill-text review retains one directionally related historical policy-preference item for H.R. 8404 and preserves 21 negative dispositions against forced policy-area matches. That retained item is joined to pinned 2012 and 2016 CCES Common Content geography and validated-voter weights \citep{CumulativeCESPolicyPreferences2023,CCESCommon2012,CCESCommon2016}, producing two privacy-thresholded NY-10 direct-weighted aggregates with 372 published responses. The item does not use the bill wording, both estimates predate enactment, and the layer supplies neither design-based uncertainty, MRP, affected-group evidence, causal representation, nor model validation. Across all source families, 14 targeted held-out checks pass broad prespecified ranges; the linkage audit reports all fourteen source families as linked, metadata-linked, or partially linked. Passing these screens is minimum plausibility evidence only.
-
-A post-fit House source audit finds one Senate action misattributed as House suspension evidence. A direct-action-only screen increases fixed-model route variation to 0.111950; the original fit and failed gate remain unchanged. Retained House Clerk and resolution records establish a separate indirect suspension path through H. Res. 1061 for that bill \citep{HouseRollCall2024064,HouseResolution1061EH}. The screen is not a complete route correction. History-wide source routes and the model's single-decision score overlap are not equivalent procedural sequences.
-
-The fitted special-rule and suspension thresholds assign diagnostic labels to admitted bills; they do not alter the inner voting threshold or amendment rights. Matching these labels would not establish implementation of actual House procedures.
-
-\input{figures/empirical_bridge_table}
+The main seed is 20260428. An existing stability exercise uses five starting seeds and 24 worlds per case. Its first run reuses the initial segment of the main run. We report the range of five paired differences in case means. These are descriptive checks of simulation variability. They give neither confidence limits across possible institutions nor five independent replications of the 120-world campaign.
 
 \section{Results}
 
-The selected mechanism-family comparison shows three patterns. First, throughput and support/risk diagnostics separate: mechanisms that enact more proposals can also enact more low-public-support proposals. Second, content-selection stages change the collective intelligence process by altering which alternatives enter final aggregation, not merely by changing the final yes/no threshold. Because pairwise alternatives and amendment tournaments produce nearly identical aggregate profiles in this campaign, the main text reports them as a single content-selection family. Third, portfolio safeguards reduce several risk diagnostics but increase procedural load. The stylized U.S.-like benchmark has low productivity but stronger revision moderation, risk, and support diagnostics than its directional profile suggests.
+\input{figures/framework_contrast}
 
-The empirical boundary checks are narrow screens for observable legislative-flow and roll-call proxies. For the richer current-Congress workflow, the full bill census now disciplines committee advancement, floor consideration, and enactment simultaneously; it does not validate generated public benefit, revision moderation, harm, capture, representation, or public-support diagnostics.
+Pairwise selection increased mean passage by 23.1 percentage points. The moderation score rose by \(0.263\), and the share of enacted bills with weak public support fell by \(0.221\). The simple procedure registers positive moderation despite making no amendments. The selection procedure moves proposals by \(0.328\) units on average. Its administrative cost index rises by \(0.219\). The extra activity is built into the procedure, and this index does not price the time of a legislator or staff member.
 
-The main robustness table reports numeric generator-sensitivity, vote-kernel-ablation, and seed-stability checks. Detailed Pareto checks, ablation deltas, manipulation-stress losses, and separate PAIR/AMT rows appear in the appendix. The generator-sensitivity rows and fairness controls show that the framework can expose dependence on generator assumptions, but they do not remove that dependence. These results are mechanism-behavior hypotheses under the implemented generator, not general rankings of legislative institutions.
+\subsection{Less harm per law can mean more harm per submission}
 
-The chamber-structure supplement is reported in the appendix. It asks a separate question about representation architecture and review design, so it is not part of the ACM paper's central evidence chain.
+Harm per enactment fell in all 27 cases. Harm per submission rose in 13. Consider the baseline case, a moderately polarized three-party legislature. The mean burden per law declined from \(0.08975\) to \(0.04709\), while the enacted share rose from \(0.25944\) to \(0.54653\). Their product rose from \(0.02328\) to \(0.02574\). A comparison restricted to enacted texts would reverse the sign of the change in realized exposure per proposal.
 
-\begin{figure}[!htbp]
-  \centering
-  \begin{minipage}[t]{0.49\textwidth}
-    \centering
-    \resizebox{\linewidth}{!}{\input{figures/productivity_low_support}}
-    \vspace{-0.75\baselineskip}
-    \centerline{\small (a) Risk control}
-  \end{minipage}\hfill
-  \begin{minipage}[t]{0.49\textwidth}
-    \centering
-    \resizebox{\linewidth}{!}{\input{figures/compromise_productivity}}
-    \vspace{-0.75\baselineskip}
-    \centerline{\small (b) Revision moderation}
-  \end{minipage}
-  \caption{Productivity tradeoff views for the representative systems. Panel (a) plots risk control across the main broad/adversarial campaign averages, with thin five-seed uncertainty bars where visible; panel (b) plots revision moderation under weighted party-system sensitivity cases. Higher is better on both y-axes. Labels are the mechanism-family labels from Table~\ref{tab:design-space-coverage}. The asterisk and larger square mark the stylized U.S.-like benchmark.}
-  \label{fig:productivity-tradeoffs}
-  \Description{Two side-by-side scatter plots with the same productivity axis: one compares productivity against risk control, and the other compares productivity against revision moderation.}
-\end{figure}
+For majority \(A\) and selection \(B\), write \(h_j=H_{E,j}\). A useful accounting identity is
+\[
+  H_{N,B}-H_{N,A}
+    = \underbrace{(r_B-r_A)h_A}_{\text{volume}}
+      +\underbrace{r_B(h_B-h_A)}_{\text{composition}}.
+\]
+The first term values the change in passage at majority's average harm. The second values the change in conditional harm at selection's passage rate. It combines changes to texts and changes in which proposals pass. Another choice of reference would allocate the interaction differently. The total is unchanged.
 
-The burden-shifting stress cases illustrate the same separation. Open burden-shifting passage has high productivity but weak revision-moderation and support diagnostics, while mediation improves some content metrics at additional procedural cost. These results are best read as failure-mode probes rather than as a central reform comparison.
+\input{figures/framework_groups}
 
-Manipulation-stress cases use bounded adversaries rather than fully co-evolving strategic parties. The adversary can choose clone or decoy proposals, noisier citizen-panel information, loose harm claims, astroturf objection pressure, proposal flooding, or anti-lobbying backlash under fixed information and budget assumptions. Stress objectives are enactment of low-support bills, blockage of high-benefit bills, or administrative overload. Appendix tables report paired losses, while adaptive worst-case search remains future work.
+The equally weighted change of \(-0.01816\) conceals large differences. Across the 18 broad cases, volume and composition almost cancel. In the nine adversarial cases, the drop in conditional harm is much larger on average. For instance, in the rights-harm case, realized harm per proposal falls from \(0.28586\) to \(0.08019\). In the high-benefit extreme-reform case, the same measure rises from \(0.00788\) to \(0.03459\) as enactment rises from \(0.05028\) to \(0.64125\). The median of the 27 changes in harm per submission is only \(-0.00073\). Neither the mean nor the number of positive signs describes a representative population of legislative environments.
 
-The portfolio variants illustrate the tradeoff between combining safeguards and increasing administrative load. They improve several risk diagnostics but do not dominate simpler alternative-selection mechanisms.
+\subsection{Generator and voting assumptions}
 
-\input{figures/directional_scoreboard}
+Mean generated benefit per submission increases by \(0.172\), with positive changes in 25 of 27 cases. The two exceptions are informative. When moderate proposals hide private gains, passage falls from \(0.967\) to \(0.671\) and benefit per submission falls from \(0.291\) to \(0.256\). In the rights-harm case, benefit falls slightly even as realized harm declines sharply. The generator that assigns unusually high benefit to distant reforms changes the value of the introduced proposal. It leaves the subsequent benefit adjustments for constructed alternatives in place. It therefore cannot independently establish that moderating an actual reform preserves its benefits.
 
-\input{figures/robustness_summary_table}
+We also compare the two procedures using a reduced final vote that retains ideology, party and lobbying while removing constituency, moderation and reputation terms. The passage difference contracts from \(0.231\) to \(0.120\), and the benefit difference contracts from \(0.172\) to \(0.089\). The selection step still uses support and harm and the generator still rewards some edits. This check removes one path of influence while preserving others. It does not test a procedure with no access to public signals.
 
-The reported ordering should therefore be read as a hypothesis about mechanism behavior under the implemented generator, not as an institutional ranking.
+The short panels illustrate the difference between stable averages and unstable signs. Across the five seeds, the change in harm per submission is negative for the 27-case average and positive in 11 to 14 individual cases. For the broad cases alone, the mean change ranges from \(-0.0005\) to \(+0.0006\). Its direction is sensitive to the simulation draws. Giving each of the 288,000 submissions per arm equal weight instead of weighting cases equally changes the 27-case estimate to \(-0.01203\). All of these calculations use underlying values before rounding.
 
-\section{Limitations}
+\section{An empirical boundary}
 
-The model is stylized. It uses one primary policy dimension, generated legislators, generated support and benefit, simplified issue domains, and abstract lobbying units. The multidimensional package scenario is a cross-issue bargaining proxy, not a full two-dimensional ideal-point model; claims about alternatives, tournaments, revision moderation, and package bargaining are therefore intentionally narrow. Public-support diagnostics distinguish salience and costly affected-group pressure from cheap amplified volume, but they are still proxies. Because public benefit is internal to the generator, welfare comparisons are conditional on model assumptions. Systems that screen extreme, uncertain, or lobby-heavy bills may look better partly because the generator often encodes those features as lower expected public value. Adversarial cases partially relax this assumption, but welfare remains a synthetic signal.
+A procedural label can fit one aggregate and miss the process it purports to describe. A separate exercise links 29,335 House bills from the 116th through 118th Congresses to official histories and activity surveys \citep{GovinfoBillStatus2020,HouseRulesSurvey116,HouseRulesSurvey117,HouseRulesSurvey118}. The historical measure classifies each floor bill by evidence anywhere in its history of a special rule, suspension, both or neither. The simulator makes a single scheduling decision. Its special-rule and suspension thresholds assign diagnostic labels to admitted bills and do not alter the inner voting threshold or amendment rights.
 
-The empirical layer screens conventional baselines against empirical ranges, and the held-out and flow smoke tests cover documented empirical inputs.
-That is enough to make several agenda-access, legislative-flow, roll-call, campaign-finance, district-opinion, review, implementation-delay, revision-text, and comparative-profile proxies inspectable, but it is not enough for model validation or parameter fitting.
-The linkage report currently documents complete govinfo BILLSTATUS lifecycle rows for all 14,148 116th-, 15,066 117th-, and 16,213 118th-Congress H.R. and S. bills, plus independent Congress.gov-to-govinfo agreement for 180 of 180 bounded 118th-Congress rows; bounded LDA issue context for 144 of 146 lobbying rows and 484 exact activity-text bill mentions across 26 cached public-law bill IDs; an FEC recipient-metadata join for 192 of 194 campaign-finance rows plus bounded issue, member, district, and sponsored-bill context; and sponsor-district public-law metadata for 63 of 1305 district-opinion row keys. The public-opinion review covers 66 policy-context rows across 22 bills, source-reviews official bill text for all 22, retains one historical related-issue item, preserves 21 negative dispositions, and publishes two annual privacy-thresholded aggregates for the retained item. Twenty-one bills remain proxy-only, exact or contemporaneous bill support remains absent, and affected-group support/harm rows remain at zero. Official Census TIGERweb denominators and broad ACS context cover all 22 packets across 21 sponsor districts. The report also records SCDB/Federal Register U.S.C.-section overlaps for 26 of 9341 merits rows, Federal Register document/docket metadata for 495 of 500 implementation rows, authority-text matches for 15 of 40 cached public-law rows, proposed-rule history for 23 of 51 authority-matched final-rule rows, and Congress.gov bill/action metadata for 40 of 120 public-law revision rows.
-The bill-law spine attaches same-policy campaign-finance sponsor context to 17 public-law rows, same-policy LDA issue/bill context to 36 public-law rows, exact official LDA filing-text bill identifiers for 26 public-law rows, exact LDA bill/action metadata context for those 26 rows, and bounded stored LDA activity-text signals; these are context, identifier, text-signal, activity-text disposition, and metadata evidence, not bill-specific influence.
-Separate govinfo, court-law, rulemaking-authority, rulemaking-history, bill-law, district-public-opinion policy-context, bill-item alignment, historical bill-topic support, Census denominator, ACS context, survey-source crosswalk, lobbying, campaign-finance, and bill-finance/lobbying reports expose these bounded joins and the missing evidence that remains.
-Exact or contemporaneous bill-topic district opinion beyond the historical related-issue pilot, bill-text-specific affected-population detail, affected-group representation, lobbying sponsor/member targeting and influence, bill-linked campaign finance, source-specific agenda evidence, presidential-choice transport beyond the concentrated 118th-Congress pattern, direct case-to-public-law review, emergency court review, fuller implementation feedback, full statutory lineage, and observed cross-national institutional productivity or fit remain validation gaps; findings that depend on those components should be read as synthetic design hypotheses.
-The Cumulative CES district aggregate remains a direct survey proxy. The two new annual estimates add historical related-issue district context only; they are not MRP, exact or contemporaneous bill support, affected-group harm evidence, causal representation, or model validation.
-The older committee and sponsor summaries are derived from sampled Congress.gov bill actions and remain rough. The three govinfo censuses replace the sample as the central legislative-flow benchmark, but strict committee reporting remains descriptive because the simulator maps only the broader ordered-reported, reported, or discharged advancement union.
-The OpenFEC sample supports concentration, outside-spending summaries, public recipient metadata, bounded issue-sector context, bounded candidate-member context, bounded House-candidate district context, bounded candidate-to-sponsored-bill context, public target-scope review, and cached committee/floor bill-action flags for queued rows only, not causal influence, committee-action influence, legislative-outcome causality, or bill-level capture.
-The LDA sample supports spending concentration, issue-taxonomy context, policy-area bill/action context, exact filing-text bill identifiers, exact bill/action metadata context, bounded stored activity-text support/position signals, a manual-review queue, a 4-row high-priority manual review slice, 102 medium-priority review packets, source-reviewed directional and position/activity packet dispositions, external current-bill mention-packet review, and cached committee/floor bill-action flags for a public-law subset only, not lobbying-contact confirmation, sponsor targeting beyond activity-text references, committee-action influence, roll-call influence, legislative-outcome causality, public benefit, or capture validation.
-Congress.gov public-law revision rows support only amendment, reauthorization/extension, repeal, sunset/expiration text flags, bounded bill/action metadata, same-policy finance/lobbying context, exact LDA bill identifiers and bill/action context, authority-search metadata, proposed-history/comment-portal metadata, timing metadata, bounded court U.S.C.-section overlap metadata, and the derived spine inventory, not codified lineage, complete comments, implementation outcomes, bill-specific finance/lobbying influence, or direct court invalidation.
-Fixture samples exercise adapter shapes but are not validation data.
-Strategic behavior remains bounded: proposers and lobby groups adapt, and norm erosion can raise delay, but parties, committees, coalitions, courts, agencies, media, and elections do not yet co-evolve.
-Chamber scenarios are sensitivity prototypes.
-Citizen panels, initiatives, objection windows, tournaments, audits, challenge tokens, judicial review, and law-registry review are optimistic prototypes whose costs are represented only indirectly.
-Package bargaining models side payments, delay, jurisdictional trades, and distributive load, not legal text or appropriations.
+The original exercise selected calendar, special-rule and suspension thresholds of \(0.680,0.475,0.750\) from 1,445 combinations using the 116th and 117th Congresses. The suspension threshold is at the grid boundary. The 118th outcomes are already known and the asserted timing of the original plan relative to fitting cannot be independently established. Fresh simulation seeds do not make these observations unseen.
 
-\section{Reproducibility}
+Of four checks on the 118th Congress, three passed. Committee advancement, floor consideration and the restrictive share among special rules were within tolerance. On 676 observed floor bills, the total variation distance, half the sum of absolute differences in the four shares, was \(0.11047\) against \(0.100\). The model produced too few special-only bills and too many mixed and residual cases. A separate audit removing one Senate action from direct House suspension evidence raised the distance to \(0.11195\) without refitting. For that bill, H.R.~4366, the House suspended the rules to agree to a different measure, H.~Res.~1061, which deemed concurrence with a further amendment \citep{HouseRollCall2024064,HouseResolution1061EH}. A direct-action screen cannot capture this indirect route. The original gate remains failed.
 
-The submitted manuscript and supplement are anonymized. The Java 21 artifact uses Makefile entrypoints and tracked or generated CSV summaries. \texttt{make reproduce-paper-offline} is the canonical no-network target: from fixed seeds and committed empirical panels it regenerates the campaign, diagnostics, figures, both PDFs, and all publication checks. \texttt{make supplement-anonymous} builds the supplement, and \texttt{make test} runs the simulator and validation unit suite.
+A different boundary appears after presentment. For 4,208 measures in the 108th through 118th Congresses the combined empirical veto rate is 0.011169. The frozen stress simulator vetoes 647 of 2,621 executive decisions, an exact-count ratio of 22.101 to the historical rate. A separate predictive model improves on training prevalence, with 12 of 13 primary test vetoes among only 17 joint resolutions.\footnote{In the 118th Congress the structural M1 ablation reaches log loss 0.058347 and Brier score 0.015232. Adding recorded support and its availability, M2 reaches 0.026977 and 0.008143 versus 0.223369 and 0.044586 for prevalence. In the 116th Congress M1 and M2 log losses are 0.062969 and 0.038738 versus 0.145942. This is narrow predictive transport, not a blinded preregistration or an estimate of a procedural effect.} The empirical screens concern particular records, units and decisions. They provide no observations of the generated benefits or group harms in Table~\ref{tab:contrast}.
 
-The empirical chain has three narrower gates. \texttt{make govinfo-bill-census-check} verifies pinned lifecycle and presidential-decision panels, action hashes, classifier cases, final-vote arithmetic, and frozen transport results. \texttt{make presidential-choice-study-check} rebuilds the locked temporal model and verifies source, specification, prediction, metric, and report hashes. \texttt{make validation-gap-report} regenerates source-family inventories, linkage boundaries, and the appendix table. The README and Makefile list source-specific refresh and review targets. Network-dependent refreshes remain optional and outside the no-network path; fixture samples never substitute for raw empirical inputs. Reproduced values must match the tracked CSV and PDF manifests.
+\section{Limits and implications}
 
-\section*{Use of Large Language Model Tools}
+The experiment treats the proposals as supplied. Parties cannot respond to the introduction of a tournament by changing which policies they propose, withholding substitutes or bargaining over another issue. A rule that changes participation could change both denominators. The order of alternatives can matter when comparisons cycle or tie. Taking a median and constructing substitutes presumes information and drafting capacity. A law's generated benefit remains a property of its text even when the inherited policy changes. The results consequently say little about the realized effects of displacing an existing law.
 
-The research question and core simulator idea originated with the human author. OpenAI ChatGPT/Codex tools available in the authoring environment during the April--May 2026 revision period were used for grammar and style editing, restructuring suggestions, code debugging assistance, and drafting assistance for portions of the simulator implementation, generated-report scripts, and manuscript prose. LLM tools were not used as authors. Tool outputs were edited and checked by the author; references, code outputs, experiments, tables, figures, and claims were manually reviewed against the repository artifacts before inclusion. No large language model is listed as an author.
+A useful next empirical test would distinguish the moment a motion is made from the vote completing it, and track the text at each attempt. A failure followed by passage of a changed text under a different rule has the same final passage indicator as immediate success. These histories imply different opportunities to amend, different thresholds and different exposure to rejection. Correctly identifying them is a separate measurement problem.
+
+\section{Reproduction}
+
+The anonymous supplement includes Java 21 source, fixed inputs, the ordered campaign, unrounded focal results and executable checks. From its root, \texttt{make test} runs the simulator and source tests. \texttt{make reproduce-paper-offline} rebuilds the campaign, figures, manuscripts and checks without downloading sources. \texttt{make framework-contrast-check} repeats the six full-precision panels and verifies Table~\ref{tab:contrast}. The ODD+D appendix maps model decisions to code. The evidence directory records the comparisons, values by case, sources and uncertainty.
 
 \section{Conclusion}
 
-This paper contributes a reproducible simulation framework for comparing legislative mechanism bundles as collective intelligence architectures. The reusable contribution is an experimental architecture for making legislative collective decision tradeoffs inspectable under shared synthetic worlds. The results support the framework's main methodological claim: legislative productivity, revision moderation, public support, risk control, and administrative feasibility separate under different institutional mechanisms. In the reported synthetic campaigns, content-selection stages often change the productivity/risk surface more than threshold-only baselines, while portfolio variants illustrate the cost of combining safeguards. Future work should replace synthetic proxies with stronger public-opinion, bill-linked lobbying and campaign-finance, source-specific agenda data, presidential-choice replication beyond the current concentrated temporal test, direct court-review and emergency-order, implementation, full statutory-lineage beyond bill/action metadata, observed comparative-productivity, and bargaining data.
+A legislature can enact measures with lower individual burdens and still impose more burden across its agenda. The comparison becomes visible when the same proposals can fail, change text or change the policy faced by later proposals. Reporting the conditional and per-submission outcomes together also reveals how strongly the evaluation depends on the proposal generator. The model offers a way to formulate and check such conditional predictions. Choosing among procedures would additionally require evidence about behavior, consequences and the relative importance of the outcomes.
+
+\section*{Use of large language models}
+
+OpenAI ChatGPT and Codex assisted with code, debugging, research design, literature searches and manuscript drafting. This includes the worked comparison, denominator analysis, interpretation and prose throughout this revision and its supplement. Earlier drafts also used these tools for editing and implementation. Numerical results come from the supplied programs and data. AI assistance does not constitute independent human verification. This review draft awaits author verification and approval.
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{references}
-
 \end{document}

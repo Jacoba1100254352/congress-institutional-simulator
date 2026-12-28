@@ -47,6 +47,13 @@ campaign: paper-campaign
 
 paper-campaign: campaign-v21-paper
 
+.PHONY: framework-contrast-check
+framework-contrast-check: build
+	mkdir -p out/framework
+	javac --release $(JAVA_RELEASE) -cp $(APP_CP) -d out/framework paper/scripts/FrameworkProbe.java
+	java $(JAVA_PROPS) -cp $(APP_CP):out/framework FrameworkProbe out/framework > out/framework/cells.csv
+	python3 paper/scripts/framework_contrast.py --replay out/framework/cells.csv
+
 main-campaign: paper-campaign
 
 campaign-v21-paper: build
@@ -692,6 +699,8 @@ public-provenance:
 
 paper-assets: offline-empirical-snapshot-check paper-campaign family-screen mechanism-diagnostics chamber-structure validation-gap-report
 	python3 paper/scripts/generate_figures.py
+	python3 paper/scripts/framework_contrast.py
+	python3 paper/scripts/reading_copy.py
 
 paper: paper-assets
 	cd paper/acm-ci-framework && TEXINPUTS=..:../figures: BIBINPUTS=..: BSTINPUTS=..: latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=../build/acm-ci-framework acm-ci-framework.tex

@@ -2,26 +2,26 @@
   "generatedBy": "paper/scripts/write_pdf_manifest.py",
   "pdfs": [
     {
-      "normalizedTextBytes": 52278,
-      "normalizedTextSha256": "c7c88a180971dd6ad64ced546b7353b688e1360ded8da39ce26c752dc6c8ae27",
-      "pages": 13,
+      "normalizedTextBytes": 29505,
+      "normalizedTextSha256": "0507c4c508bc6663f8238710725fdf76a6f6fc76afaae03d97a0fd818e125606",
+      "pages": 8,
       "path": "paper/acm-ci-framework/acm-ci-framework.pdf",
-      "sizeBytes": 486042
+      "sizeBytes": 446680
     },
     {
-      "normalizedTextBytes": 60788,
-      "normalizedTextSha256": "6755f9ebf32245b93ead1238219cfdeaafcd41d6db699a80845c29256e7ab74f",
-      "pages": 17,
+      "normalizedTextBytes": 66512,
+      "normalizedTextSha256": "0d64dbe99799b920820761388c82d023f8103ca5effb55c33d8ae9f501f3c9ff",
+      "pages": 18,
       "path": "paper/technical-appendix/odd-d-appendix.pdf",
-      "sizeBytes": 506783
+      "sizeBytes": 520741
     }
   ],
   "schema": 1,
-  "sourceInputSha256": "237da0ddbb80b5f4e23f81534e6aa591415716da6340bb8f9d4b8d5c8efc7bea",
+  "sourceInputSha256": "06beba17df35b8b8fe0fe596e83b81cfae7a47ccdbd0ed72f0f8aa8e8ade0a98",
   "sourceInputs": [
     {
       "path": "Makefile",
-      "sha256": "54b50bc3d6d7fd2771087a09d5552237aa6542e8057ba76e9c2be2ad7f451cb5"
+      "sha256": "68a0a27827f1e602563d67ac0c0facdad8950f87bbd15b89ee0745b06f3bb2a1"
     },
     {
       "path": "data/calibration/empirical-benchmarks.csv",
@@ -341,11 +341,43 @@
     },
     {
       "path": "paper/acm-ci-framework/acm-ci-framework.tex",
-      "sha256": "40cd1581a1c1a2a0af45a7971c07beb0f30a73971a76ff1665928b96452739d9"
+      "sha256": "fb2f878a29702d876039527d76c3d9ed2696064093e7220d6ddfc399fb61243a"
     },
     {
       "path": "paper/acmart.cls",
       "sha256": "62955c736b8f4d0f26571676405764ef0e9c9d5e75b507e715fcfa0c6abf68ff"
+    },
+    {
+      "path": "paper/evidence/claims.md",
+      "sha256": "7b2738798bca574f53d7008558aeab79412ee5bd323b51d4435e1be03012c814"
+    },
+    {
+      "path": "paper/evidence/contrast-design.md",
+      "sha256": "36c7e76b6053ecf2df561bb65c94901615a419d4e0706ea1aea92b2d9675fab0"
+    },
+    {
+      "path": "paper/evidence/framework-cells.csv",
+      "sha256": "ba692df3eb91b4a36d565dcb0b632f7ee7e7b05cfa617f0907d8795582707aa6"
+    },
+    {
+      "path": "paper/evidence/framework-changes.csv",
+      "sha256": "16fc4618ac936235988185c17b5da8870006b9edc8315453ecb7cdaec7e431c4"
+    },
+    {
+      "path": "paper/evidence/framework-components.csv",
+      "sha256": "8182515dde2ec71112eef979945b8a03f514aabb921a737515cb4d681a1db9a7"
+    },
+    {
+      "path": "paper/evidence/framework-summary.csv",
+      "sha256": "8c626b3e7ad41399bf9d120460e37aa97bfaf5cf85df30cc6346b9857371afba"
+    },
+    {
+      "path": "paper/evidence/framework.html",
+      "sha256": "b1bf385ef285edd8e110b09e17d68295b7b374e52131df9fff5781df321efbf4"
+    },
+    {
+      "path": "paper/evidence/literature-and-sources.md",
+      "sha256": "308e214009962274aed777f214fd6ad7b0cdec193e047be705d68c08875ef47f"
     },
     {
       "path": "paper/figures/broad_system_comparison.tex",
@@ -373,7 +405,7 @@
     },
     {
       "path": "paper/figures/directional_scoreboard.tex",
-      "sha256": "d8a37569cbb359d4b9d3b8e86358ccace1af31c97641edea48f7ad0452879f06"
+      "sha256": "43d5c1b1949dba71c4f2e0b3aa38d2a3f3460ed7aacf65336c3cd1c09d525f7c"
     },
     {
       "path": "paper/figures/empirical_bridge_table.tex",
@@ -382,6 +414,14 @@
     {
       "path": "paper/figures/empirical_validation_gap_table.tex",
       "sha256": "798bb7d95db2994aef5ba5466bb8d4593c6edb3998d95b34d2f6f0775c912c98"
+    },
+    {
+      "path": "paper/figures/framework_contrast.tex",
+      "sha256": "59b7ac04f1ab05973fef9dc665563823ca71d397920559a0cea5863a6f839c1c"
+    },
+    {
+      "path": "paper/figures/framework_groups.tex",
+      "sha256": "92dc85152a4fae7dfdf9fd64badb344a2e4d3b2321eb51554c31cd85d0601778"
     },
     {
       "path": "paper/figures/mechanism_diagnostics_table.tex",
@@ -401,7 +441,7 @@
     },
     {
       "path": "paper/figures/robustness_summary_table.tex",
-      "sha256": "993dd0eadf7dea4af8386ef9dd94bbabc7ff77d2b332b1d1fb755fbf28ff7879"
+      "sha256": "96529230d919f9fd23b8d466ceb19c8c0096fd78c08a1b0efc1a20c3f02fce78"
     },
     {
       "path": "paper/figures/scenario_averages_full_table.tex",
@@ -409,11 +449,11 @@
     },
     {
       "path": "paper/figures/scenario_averages_table.tex",
-      "sha256": "e43984004b2147805f9895c2ef939053bb2686d4041bc6778703f434ea8c7d46"
+      "sha256": "8ed5d1122623ba251edd91554576c11e13cdb442ba498e7ee5429c28725016be"
     },
     {
       "path": "paper/figures/sensitivity_controls_table.tex",
-      "sha256": "f8bafb43a276243d7fb92d3db22ab3222256dafbc6a4e066b29df125c4f7596e"
+      "sha256": "445e0d8a071711b6df471ea60e635a604b7e46e8396165c9de2226cab011e5e2"
     },
     {
       "path": "paper/figures/simulation_pipeline.tex",
@@ -425,15 +465,27 @@
     },
     {
       "path": "paper/references.bib",
-      "sha256": "5be4c5c070033ea16f4bef43526825db2251f39c9497d2b0fe3fb8e9ae3ab5af"
+      "sha256": "e68214e6669665c58ac630ba22f23a19172f98cd49929ff145a0676b9e7d7c78"
+    },
+    {
+      "path": "paper/scripts/FrameworkProbe.java",
+      "sha256": "1e6be43c41f9bfdef03065e1d0ab85e8da2b686798fd888d193d9fbd81d7b39b"
     },
     {
       "path": "paper/scripts/check_word_count.py",
       "sha256": "55303aadebcd07a66d6e781940af8fde7a797dd6c9a6e37ce568f73b50a397a4"
     },
     {
+      "path": "paper/scripts/framework_contrast.py",
+      "sha256": "51528c2f908611b998b72d59a984734e6084597d3d5698d89eaf95aa0adde9e9"
+    },
+    {
       "path": "paper/scripts/generate_figures.py",
-      "sha256": "5665bbb7af6fe226f975d1913efba4c7b0206fc1931baefb3dfc7a4a76745912"
+      "sha256": "3509ca0ef4abcec30015c36340fdfe98a04f3f946474ae53e2b7e0e827a960ab"
+    },
+    {
+      "path": "paper/scripts/reading_copy.py",
+      "sha256": "b1fb0fbd8e52412cb5648bba88e66dbd854094badafd3acd33c063665e56557b"
     },
     {
       "path": "paper/scripts/test_pdf_manifest.py",
@@ -441,11 +493,11 @@
     },
     {
       "path": "paper/scripts/write_pdf_manifest.py",
-      "sha256": "0691374ffa1d357a96f850281da90328516eabcd090326750468262d1d8a2cc1"
+      "sha256": "87cee029b7517a19883ecdfef460993acdb72b3b5620b7a9e92a4c3e8359d3f2"
     },
     {
       "path": "paper/technical-appendix/odd-d-appendix.tex",
-      "sha256": "7a2c2416f4057cb6158472e14820c7ec68ab21c85efde6e617523dee89164230"
+      "sha256": "37cc8892d322869815b7168a4df2f51b5e09456acafc8103da79f94924835e7b"
     },
     {
       "path": "reports/ablation-analysis-summary.csv",
@@ -565,7 +617,7 @@
     },
     {
       "path": "scripts/packaging/build_anonymous_supplement.py",
-      "sha256": "c212c8b167136124091bd307e4e6018bae97d34de8dbabff895a55b65425e1f5"
+      "sha256": "2f83fc58d1130f5f1915b75c7ba74506b05fc001f0867c6cfc7894e5658edc5f"
     },
     {
       "path": "scripts/reporting/adversarial_replication_common.py",

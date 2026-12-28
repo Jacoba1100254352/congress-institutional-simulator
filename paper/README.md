@@ -5,25 +5,29 @@ The working ACM CI manuscript is
 `acmart` LaTeX class for double-blind review. The ODD+D technical appendix is
 `paper/technical-appendix/odd-d-appendix.tex`.
 
-## Target Venue
+## Review status
 
-The best current fit is ACM Collective Intelligence, because its call covers
-computational models, democracy, policymaking, incentive mechanisms, voting
-design, and collective decision-making. The review build uses ACM's
-single-column template with anonymous author metadata in the manuscript:
+The manuscript is an anonymous author review revision. The historical
+[CI 2026 instructions](https://ci.acm.org/2026/general-submission-instructions.html)
+specify single-column anonymous review. The additional nonacm option suppresses
+a submission notice during author review. The operative venue, disposition
+of the earlier manuscript, author declarations and permissions remain open.
+The 6,000-word check preserves the earlier convention.
 
-```tex
-\documentclass[manuscript]{acmart}
-\setcopyright{none}
-```
+The worked comparison is documented in [the design](evidence/contrast-design.md).
+Use `make framework-contrast-check` to rerun all six panels and verify the
+unrounded focal cells. The ordinary build checks the retained cells against
+the rounded campaign and seed summaries and verifies the generated tables.
 
-The final camera-ready version should restore author metadata, remove
-the anonymous author block, restore the public repository URL if permitted, and
-add the ACM rights metadata supplied after acceptance.
+The review PDFs have visible line numbers and are untagged. The article also
+has a [reflowable reading copy](evidence/framework.html) with the diagram in
+words, native MathML, table headers and references. The alternative is
+checked with Python. Rebuilding it after a source change uses Pandoc 3.15
+and `python3 paper/scripts/reading_copy.py --write`.
 
 ## Template Source
 
-ACM's author page lists `acmart` version 2.16, dated August 28, 2025. The ACM
+The bundled `acmart` class reports version 2.16, dated August 27, 2025. The ACM
 portal ZIP blocked direct command-line download during setup, so the local class
 files were generated from the maintained CTAN `acmart` package:
 

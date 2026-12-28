@@ -1,4 +1,4 @@
-\documentclass[manuscript]{acmart}
+\documentclass[manuscript,review,anonymous,nonacm]{acmart}
 
 \setcopyright{none}
 \citestyle{acmauthoryear}
@@ -7,20 +7,14 @@
 \usepackage{array}
 \usepackage{longtable}
 
-\acmConference[CI 2026]{ACM Collective Intelligence 2026}{September 27--30, 2026}{Virginia Tech Institute for Advanced Computing, near Washington, DC, USA}
-\acmYear{2026}
-\acmBooktitle{Proceedings of ACM Collective Intelligence 2026 (CI 2026)}
-
 \begin{document}
 
 \title{ODD+D Appendix for Comparing Legislative Mechanism Bundles}
 
 \author{Anonymous Author(s)}
-\renewcommand{\shortauthors}{Anonymous Author(s)}
-\authorsaddresses{}
 
 \begin{abstract}
-This appendix documents the congressional institutional simulator using the ODD and ODD+D model-description conventions \citep{Grimm2010,Muller2013}. It describes entities, state variables, scheduling, adaptation, input data, submodels, outputs, empirical boundary checks, assumptions, and reproducibility commands for the simulator used in \emph{A Reproducible Simulation Framework for Comparing Legislative Mechanism Bundles}.
+This appendix documents the congressional institutional simulator using the ODD and ODD+D model-description conventions \citep{Grimm2010,Muller2013,Grimm2020}. It describes entities, state variables, scheduling, adaptation, input data, submodels, outputs, empirical boundary checks, assumptions, and reproducibility commands for the simulator used in \emph{A Reproducible Simulation Framework for Comparing Legislative Mechanism Bundles}.
 \end{abstract}
 
 \begin{CCSXML}
@@ -56,6 +50,7 @@ This appendix documents the congressional institutional simulator using the ODD 
     \toprule
     Reviewer concern & Where to look \\
     \midrule
+    Where is the worked comparison? & Section~\ref{sec:worked-example} and Table~\ref{tab:implementation} \\
     What assumptions generate the synthetic worlds? & Table~\ref{tab:appendix-formal-generator} and Section~\ref{sec:appendix-initialization} \\
     What is empirically checked? & Table~\ref{tab:empirical-validation-gap} and Section~\ref{sec:appendix-input-data} \\
     What weights enter the vote kernel? & Table~\ref{tab:appendix-vote-features} \\
@@ -103,7 +98,7 @@ Each run follows a fixed schedule:
   \item Aggregate outcomes into scenario metrics.
 \end{enumerate}
 
-Campaigns repeat this over many runs and assumption cases. Scenarios share generated worlds but use independent deterministic random streams, supporting paired comparison among institutions.
+Campaigns repeat this over many runs and assumption cases. Scenarios share generated worlds but use separate deterministic random streams. Inputs are paired. Realized shocks can differ by procedure.
 
 \section{Design Concepts}
 
@@ -133,12 +128,12 @@ Learning is deterministic and bounded rather than a full reinforcement-learning 
 
 \subsection{Stochasticity}
 
-World generation, committee composition, citizen panels, bill signals, party-system profiles, and some routing decisions use seeded randomness. Identical seeds reproduce identical outputs.
+World generation, committee composition, citizen panels, bill signals, party-system profiles, and some routing decisions use seeded randomness. Replication also requires the same scenario order, case order and Java build.
 
 \subsection{Observation}
 
 The simulator reports productivity, floor load, enacted support, generated public benefit, cooperation, revision moderation, gridlock, access denial, committee rejection, challenge rate, chamber low-support passage, low-public-support enactment, policy shift, proposer gain, lobby capture, public alignment, anti-lobbying success, private-gain ratio, lobbying spend by channel, public benefit per lobby dollar, amendment rate, amendment movement, amendment overload, poison-pill rate, support gain after amendment, minority harm, concentrated-harm passage, compensation rate, legitimacy, enacted-policy quality, policy yield per submitted proposal, blockage reliance, public support, active-law welfare, implementation delay/capacity/failure risk, nonenforcement and underfunding risk, renewal pressure, reversal rate, correction delay, low-support active-law share, selected-alternative distance, proposer agenda advantage, alternative diversity, status-quo win rate, citizen-review metrics, citizen agenda petition metrics, open-calendar metrics, attention spending, objection-window use, public-will review, district alignment, cosponsorship, bond forfeiture, strategic decoys, proposer-access Gini, vetoes, overrides, chamber conflict, malapportionment, population-seat distortion, committee capture, eligibility exclusion, renewal staggering, recusal, ex ante review, review delay, and quiet-capture risk.
-The main manuscript uses only the subset of metrics in its metric table; the full observation list is retained here to document implemented outputs for reproduction and future studies.
+The worked example uses the subset defined in Section~\ref{sec:worked-example}. The catalog tables retain the historical indices separately.
 
 \section{Initialization}
 \label{sec:appendix-initialization}
@@ -146,7 +141,7 @@ The main manuscript uses only the subset of metrics in its metric table; the ful
 \texttt{WorldGenerator} creates legislators from party-system and ideology parameters, derives party positions, generates lobby groups by issue domain, chooses a scalar status quo, and generates bills around proposer ideal points. Generated values are bounded by implementation constraints and broad plausibility checks. Party-system profiles include ideological bins, two major parties with minor parties, fragmented multiparty systems, dominant-party systems, and weighted campaign profiles.
 
 \begin{table*}
-  \caption{Detailed generator variables and where they enter the model. This table expands the simplified assumptions table in the main paper.}
+  \caption{Detailed generator variables and where they enter the model. Here \(N(\mu,\sigma)\) uses a standard deviation. The ordinary proposal formulas precede the generator stress cases and differ for anti-lobbying reforms.}
   \label{tab:appendix-formal-generator}
   \Description{A formal model table listing generated variables, distribution summaries, scenario tuning status, and model uses.}
   \scriptsize
@@ -162,7 +157,7 @@ The main manuscript uses only the subset of metrics in its metric table; the ful
     Bill position & \(x_b\) & proposer-centered \(z_p+N(0,0.22)\), with adversarial shock variants & yes & vote kernel, policy shift \\
     Public support/benefit & \(p_b,g_b\) & \(g_b=0.34+0.34(1-|x_b|)-0.08 private+N(0,0.18)\); \(p_b=g_b+0.08\ell_b-0.05 private+N(0,0.22)\) & yes & support, yield, risk \\
     Lobby and private gain & \(\ell_b,private_b\) & \(\ell_b=N(0,L)\), \(private_b=0.72\max(0,\ell_b)+U(0,0.20)\), bounded & yes & access, capture, vote \\
-    Harm and uncertainty & \(h_b,\sigma_b\) & harm rises with distance, salience, private gain, and noise; uncertainty rises with salience, signal mismatch, and lobbying & yes & harm thresholds, risk metrics \\
+    Harm and uncertainty & \(h_b,\sigma_b\) & concentrated harm depends on position, salience, private gain and noise; uncertainty rises with salience, signal mismatch, and lobbying & yes & harm thresholds, risk metrics \\
     \bottomrule
   \end{tabular}%
   }
@@ -187,7 +182,7 @@ The recorded route-calibration protocol follows source audit, but its asserted p
 
 The no-refit 118th test passes committee advancement (0.107528 simulated versus 0.113783 observed), floor consideration (0.062806 versus 0.063991), and restrictive special-rule share (1.000000 versus 0.992593). Four-route total variation is 0.110470, exceeding its locked 0.100 tolerance by 0.010470. The observed special-only, suspension-only, mixed, and other shares are 0.187870, 0.804734, 0.005917, and 0.001479; simulated shares are 0.077399, 0.812915, 0.057054, and 0.052632. Thus the unchanged model misses the later shift toward special-rule-only consideration and allocates excess mass to mixed and other routes. The candidate grid is not expanded and no threshold is retuned. Route indicators are deterministic diagnostics assigned after calendar and status-quo gates; they do not change voting or enactment outcomes. The retained 3-of-4 gate failure therefore falsifies this aggregate route construction without overwriting the separate lifecycle calibration or supporting a causal account of House agenda control.
 
-A denominator-aligned executive-action diagnostic prevents aggregate fit from hiding a mechanism error. One panel parses 126,760 H.R./S. records from 22 pinned 108th--118th-Congress GovInfo archives and retains 4,021 presidential decisions; a separate 22-archive H.J.Res./S.J.Res. panel parses 2,031 records and retains 187 decisions. Each Congress and measure class satisfies presentments equal enactments plus vetoes minus overrides. The bill class contains 21 vetoes and six successful overrides, while the joint-resolution class contains 26 vetoes and no overrides. The combined conditional veto rate is 0.011169 (95\% Wilson interval [0.008410, 0.014820]). The frozen selected simulator panel produces 647 vetoes among 2,621 executive decisions, 0.246852 [0.230724, 0.263722], or 22.101 times the combined empirical rate; the intervals do not overlap. The exact veto sets, dates, kinds, and override outcomes match official Senate histories; president and chamber-control context follows the official House history. A paired final-approval panel contributes 8,416 chamber rows for the 4,208 presentments: 1,685 official final roll calls and 6,731 voice-vote, unanimous-consent, or other nonrecorded final approvals. Earlier recorded votes are never substituted for later nonrecorded approvals.
+A denominator-aligned executive-action diagnostic prevents aggregate fit from hiding a mechanism error. One panel parses 126,760 H.R./S. records from 22 pinned 108th--118th-Congress GovInfo archives and retains 4,021 presidential decisions; a separate 22-archive H.J.Res./S.J.Res. panel parses 2,031 records and retains 187 decisions. Each Congress and measure class satisfies presentments equal enactments plus vetoes minus overrides. The bill class contains 21 vetoes and six successful overrides, while the joint-resolution class contains 26 vetoes and no overrides. The combined conditional veto rate is 0.011169 (95\% Wilson interval [0.008410, 0.014820]). The frozen selected simulator panel produces 647 vetoes among 2,621 executive decisions, 0.246852 [0.230724, 0.263722], or 22.101 times the combined empirical rate; the intervals do not overlap. The exact veto sets, dates, kinds and override outcomes match official Senate histories. President and chamber-control context follows the official House history \citep{SenatePresidentialVetoes2026,HousePartyGovernment2026}. A paired final-approval panel contributes 8,416 chamber rows for the 4,208 presentments: 1,685 official final roll calls and 6,731 voice-vote, unanimous-consent, or other nonrecorded final approvals. Earlier recorded votes are never substituted for later nonrecorded approvals.
 
 The presidential-choice study was fixed after source construction and descriptive source audit but before model implementation or fitting. The primary L2-penalized logistic model includes six structural indicators plus minimum observed overall and opposition-party support; explicit recording indicators identify missing pathways, and support is never imputed. Every nonintercept predictor is training-standardized. The fixed penalty \(\lambda=0.16\) is equivalent to independent Gaussian \(N(0,2.5^2)\) slope regularization; it uses a Gaussian rather than the Cauchy default discussed by \citet{GelmanEtAl2008}. The primary split trains on the 108th--117th Congresses (3,921 measures; 34 vetoes) and tests the 118th (287; 13). A secondary split trains through the 115th (3,203; 24) and tests the 116th (353; 10). Log loss is primary, Brier score is secondary, and calibration-in-the-large is the mean probability minus observed rate \citep{GneitingRaftery2007}. The locked 118th gate requires lower log loss than training prevalence and absolute calibration error no greater than 0.020. The structural M1 ablation records primary log loss 0.058347 and Brier score 0.015232. The support model records 0.026977 and 0.008143 versus 0.223369 and 0.044586 for training prevalence; its calibration-in-the-large is 0.003149, so the gate passes. In the secondary check, M1 and M2 log losses are 0.062969 and 0.038738 versus 0.145942, with M2 calibration-in-the-large 0.000908. A post-fit concentration audit finds 12 of 13 primary test vetoes among only 17 joint resolutions; all 13 vetoes appear within the 16 highest predicted probabilities. Thus the result is one narrow predictive transport success, not a blinded preregistration, a causal estimate, broad out-of-regime evidence, or validation of the simulator's elevated-propensity veto stress mechanism.
 
@@ -203,7 +198,7 @@ The calendar threshold changes admission, but the special-rule and suspension th
 
 \subsection{Voting}
 
-Legislators cast \texttt{YAY} or \texttt{NAY} through weighted influences: ideology, party, constituency/public support, lobbying, revision-moderation preference, reputation, and affected-group sensitivity.
+The six standard influences in Table~\ref{tab:appendix-vote-features} enter the binary vote. Affected-group characteristics enter the selection and screening modules. The standard final vote does not include a separate affected-group term.
 
 \begin{table*}
   \caption{Vote-score feature functions and weights. The anti-capture kernel changes weights; affected-group variables enter procedural thresholds and metrics rather than the base yes/no vote score.}
@@ -269,9 +264,61 @@ Competing-alternative processes generate same-domain alternatives and select by 
 
 \section{Experimental Design}
 
-The main submitted evidence comes from the main comparison campaign. That campaign joins broad assumption cases, adversarial proposal-generator cases, party-system sensitivity cases, and a stylized rising-contention timeline in one artifact. The main manuscript focuses on the stylized U.S.-like benchmark, simple majority, committee regular order, discharge petition, open floor calendar, a combined content-selection family, anti-capture access, harm-weighted majority, a small burden-shifting stress-test family, and a portfolio hybrid. The appendix tables report separate pairwise-alternative and amendment-tournament rows plus the broader implemented catalog, including leadership agenda control, chamber and committee variants, citizen petitions and initiatives, mini-publics, agenda scarcity, package bargaining, review and correction systems, adaptive routing, norm erosion, and influence-system safeguards. Adversarial generator cases test high-benefit extreme reform, popular harmful bills, moderate capture, delayed-benefit reform, concentrated rights-like harm, anti-lobbying backlash, revision dilution, useful lobbying information, and public-opinion error. Follow-up diagnostics include mechanism ablations, manipulation-stress campaigns, chamber-structure family/stress screens, and empirical boundary checks that map optional raw empirical summaries to simulator proxy metrics.
+\subsection{Patterns, rationale and scope of the comparison}
+\label{sec:worked-example}
+
+The updated ODD guidance \citep{Grimm2020} asks for the patterns motivating the model, the rationale for each representation, a trace to implementation and a separate description of experiments. ODD+D \citep{Muller2013} adds the decision maker's information, goals and adaptive capacity. Here the focal actors are members who assess a proposal against the current policy, and the procedure that constructs and chooses versions. Members have heterogeneous preferences and observe the current proposal's signals. They do not solve an intertemporal bargaining game. The policy inherited from earlier proposals changes the payoff to voting yes. The version selector additionally observes every member's position, proposed harm and support. This is a strong informational assumption.
+
+The empirical motivating patterns are incomplete access, multiple procedural routes and a difference between chamber votes and the total population of introductions. They motivate separate stages and denominators. The model does not target a historical value for harm, benefit or revision quality. Checking historical rates, checking the software and interpreting a comparison under stipulated rules are separate activities. A direction built into version construction cannot serve as an independent validation target.
+
+\begin{table}[htbp]
+  \caption{Implementation of the worked comparison. Paths start at the Java package \texttt{congresssim} unless specified.}
+  \label{tab:implementation}
+  \Description{World generation and campaign order determine common inputs. The tournament and vote modules operate on each proposal. The accumulator and analysis script distinguish conditional from realized results.}
+  \small
+  \begin{tabular}{@{}p{.29\linewidth}p{.65\linewidth}@{}}
+  \toprule
+  Question & Executable definition \\
+  \midrule
+  Which cases and arms? & \path{experiment/CampaignRunner.java}, methods \texttt{runV21Paper}, \texttt{v21PaperCases} and \texttt{run}. \\
+  What is common? & \path{simulation/WorldGenerator.java} and \path{simulation/Simulator.java}, methods \texttt{generate} and \texttt{compare}. \\
+  Who may change the text? & \path{institution/bargaining/CompetingAlternativesProcess.java}, methods \texttt{alternativesFor}, \texttt{addAlternative} and \texttt{choosePairwise}. \\
+  How do members vote? & \path{behavior/VotingStrategies.java}, \path{behavior/StandardInfluences.java} and \path{behavior/WeightedVotingStrategy.java}. \\
+  What is accumulated? & \path{simulation/MetricsAccumulator.java}, methods \texttt{add} and \texttt{toReport}. The analysis in \path{paper/scripts/framework_contrast.py} computes case products, signs and differences. \\
+  \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Schedule and random streams.}
+Number cases and scenarios from zero in campaign order. For base seed \(s\), case \(j\) uses \(s+10000j\). For run \(k\), \texttt{Simulator.mix} uses stream 17 for the world and \(101+i\) for the inner process at scenario index \(i\). A procedure starts with a fresh process and policy for each world. Reordering scenarios can change vote draws. The shared unit is the input world. The later status quo, the random draws used in voting and the final texts can differ across arms. The largest stream has 300 proposals. The main run uses 120 worlds per case with seed 20260428. The short runs use 24 with seeds 20260428, 20260429, 20260430, 20260501 and 20260502. Their first world panel overlaps the main run.
+
+\paragraph{Constructing texts.}
+Let \(m\) be the chamber median, \(a\) the proposer ideal, \(x\) the original position and \(q\) current policy. The ordered list starts with \(x\), then \(m\), \(0.45m+0.35q+0.20a\), the bounded reflection \(2m-x\) and \(0.55x+0.45q\). For edit distance \(d\), the four versions add respectively \(0.10,0.08,0.02,0.04\) to benefit before subtracting \(0.05d\). They add \(0.12,0.10,0.08,0.16\) to support plus \(0.10d\). Concentrated harm is multiplied by \(1-\min(0.55,d)\). The affected group's support rises by \(0.62\) times the reduction in concentrated harm. These quantities are clipped to the unit interval. Adversarial generator cases modify the inputs before this step. Even the dilution case retains these editing rules.
+
+\paragraph{Choice and ratification.}
+The focal selector counts a win against self, credits each member's indifference to the candidate being evaluated, and uses a strict majority for each win. A majority preferring the status quo subtracts one point. The first highest score wins, subject to the status quo test. Ratification uses a separate stochastic majority. In the reduced vote variants the removal of constituency, moderation and reputation features applies to ratification alone.
+
+\paragraph{Observations.}
+All comparisons use the final text recorded for each proposal. For an enacted proposal the moderation statistic is
+\[
+ (1-|x|)\,\bar y\,c,\quad
+ c=\min(1,|q_{\rm after}-a|/|q_{\rm before}-a|)
+\]
+where \(\bar y\) is average chamber yes share and \(c=1\) when the denominator is below \(10^{-6}\). This differs from the preference signal used to cast a vote. The movement statistic records cumulative absolute amendment distance over all submitted proposals. Harm is concentrated harm times one minus affected-group support, multiplied by \(0.55\) when compensation is recorded. Weak mandate counts enactments with final public support below one half. The implementation exports zero for conditional metrics in empty cells. The worked analysis checks that every retained cell has positive enactments.
+
+\paragraph{Administrative cost.}
+The index adds \(0.18\) times mean attention spend divided by three and capped at one, \(0.14\) each for amendment and alternative consideration, \(0.12\) each for citizen and law review, \(0.10\) for objections, \(0.08\) for challenges, \(0.07\) for floor consideration and \(0.05\) for committee rejection. Event terms are rates per submission. The final sum is clipped to \([0,1]\). Costs and generated benefit are on different constructed scales. Subtracting one from the other would require an additional valuation assumption.
+
+\paragraph{Replication and interpretation.}
+The comparison uses the individual pairwise scenario, not the two-scenario SEL summary in the wider catalog. \texttt{make framework-contrast-check} replays the original order, including the other 42 scenarios, and checks all 888 retained cells against full-precision values. The ordinary paper build compares the main cells with the rounded CSV, checks the overlap with the seed summary, and regenerates the reported differences in memory. \path{paper/evidence/} contains the design, the two arms for each vote specification, differences for the 27 primary cases, the decomposition and the claim register. The classification into broad and adversarial cases is a generator sensitivity analysis. Differences across the five seed means describe Monte Carlo variation under the fixed specifications.
+\subsection{Wider campaign and diagnostic tables}
+
+The wider campaign also includes party-system sensitivity cases and a stylized rising-contention timeline. SEL combines the pairwise selector and a separate amendment tournament in these legacy family summaries. The main article compares the pairwise arm directly with simple majority. The historical directional score averages productivity, representative quality, risk control and administrative feasibility. Its weights are illustrative.
+
+In the catalog tables, Public averages chamber support, public alignment, legitimacy and the complement of the weak-mandate rate. Risk control averages the complements of low chamber and public support, harm, capture, preference distortion and concentrated-harm passage, plus rescaled complements of proposer gain and policy shift. Admin feasibility is one minus cost. The example profile is an additional weighted summary, separate from the directional score. These historical indices overlap in their inputs.
 
 \input{figures/scenario_averages_table}
+\input{figures/directional_scoreboard}
 
 The dense full scenario-average table is not repeated in the PDF appendix. Full numeric outputs, including separate pairwise-alternative and amendment-tournament rows, are provided in \path{reports/simulation-campaign-v21-paper.csv}; the generated LaTeX full table remains in \path{paper/figures/scenario_averages_full_table.tex} for local inspection.
 
@@ -312,62 +359,14 @@ The policy space is one-dimensional. Public benefit is generated rather than emp
 \section{Reproducibility}
 \label{sec:appendix-reproducibility}
 
-The main reproducibility entrypoints are:
+From the extracted supplement, run \texttt{make test}, then \texttt{make reproduce-paper-offline}. The latter includes the paper checks. The separate \texttt{make framework-contrast-check} replays the additional seed panels. The main campaign output is \path{reports/simulation-campaign-v21-paper.csv}. The review README specifies the tools and companion checks. The source manifest compares extracted PDF text and source digests. The Java campaign CSV and the focal cells provide a check independent of PDF rendering.
 
-\begin{itemize}
-  \item \texttt{make test}: compile and run the simulator test suite.
-  \item \texttt{make campaign} or \texttt{make paper-campaign}: regenerate the comparison campaign.
-  \item \texttt{make calibrate}: run empirical flow benchmark screening.
-  \item \texttt{make seed-robustness-check}: run multi-seed checks for paper scenarios.
-  \item \texttt{make validation-readiness}: check optional raw-input shape.
-  \item \texttt{make empirical-validation}: summarize any present raw inputs.
-  \item \texttt{make empirical-bridge}: map raw summaries to simulator proxies for empirical flow smoke tests.
-  \item \texttt{make empirical-flow-heldout}: run narrow held-out source-family benchmark checks.
-  \item \texttt{make govinfo-bill-census-116}: regenerate the complete 116th-Congress H.R./S. external-cohort summary.
-  \item \texttt{make govinfo-bill-census}: regenerate the full 117th-Congress H.R./S. lifecycle summary from the committed census.
-  \item \texttt{make govinfo-bill-census-118}: regenerate the complete 118th-Congress H.R./S. temporal-cohort summary.
-  \item \texttt{make govinfo-executive-action-panel}: verify the compact 11-Congress decision panel offline.
-  \item \texttt{make legislative-lifecycle-calibration}: rerun the fixed current-Congress workflow threshold sweep.
-  \item \texttt{make legislative-executive-action-diagnostic}: compare empirical presentment, veto, override, and enactment pathways with the frozen simulator panel.
-  \item \texttt{make legislative-lifecycle-temporal-replication}: apply the frozen selected threshold to the 116th- and 118th-Congress rates without refitting.
-  \item \texttt{make govinfo-bill-census-check}: verify all three censuses, 22 executive-panel archive pins, classifier edge cases, official veto references, cross-source agreement, calibration linkage, the 5 / 6 transport outcome, and the executive-action discrepancy.
-  \item \texttt{make house-agenda-control-study}: regenerate the denominator-explicit House route, rule, and timing study from the pinned source panels.
-  \item \texttt{make house-agenda-control-calibration}: rerun the locked 1,445-candidate route study and unchanged 118th-Congress test.
-  \item \texttt{make house-agenda-control-calibration-check}: verify specification, source, model, build, output hashes, selected boundary triple, and the retained 3 / 4 gate failure.
-  \item \texttt{make empirical-linkage-report}: audit explicit raw-data joins across source families.
-  \item \texttt{make empirical-linkage-roadmap}: write join-key requirements and acceptance gates for non-fully-linked source families.
-  \item \texttt{make govinfo-billstatus-linkage}: write the bounded govinfo BILLSTATUS cross-check for the cached bill-progression sample.
-  \item \texttt{make court-law-linkage}: write the bounded SCDB/Federal Register U.S.C.-section authority-overlap report.
-  \item \texttt{make rulemaking-authority-linkage}: write the bounded Federal Register public-law authority-search report.
-  \item \texttt{make rulemaking-history-linkage}: write the bounded Federal Register proposed-rule history report for authority-matched final rules.
-  \item \texttt{make bill-law-evidence-spine}: write the bounded public-law bill/action join inventory for revision-text proxies, sponsor-district public-opinion context, authority-search matches, proposed-history/comment-portal metadata, final-rule/proposed-to-final timing metadata, and court U.S.C.-section overlaps.
-  \item \texttt{make district-public-opinion-policy-context}: write the bounded sponsor-district public-law bill policy-area context inventory for CES district proxy rows.
-  \item \texttt{make campaign-finance-district-context}: write the bounded FEC House-candidate district-context inventory.
-  \item \texttt{make campaign-finance-member-context}: write the bounded FEC candidate-to-Voteview member-context inventory.
-  \item \texttt{make campaign-finance-issue-context}: write the bounded FEC transaction-label issue-context inventory.
-  \item \texttt{make validation-gap-report}: generate the paper-facing empirical-boundary report. Adapter fixtures live separately and do not count as raw empirical data.
-  \item \texttt{make build-bill-progression-raw}: rebuild the documented Congress.gov bill-progression raw sample when a Congress.gov API key is available.
-  \item \texttt{make build-govinfo-bill-census-116-raw}: rebuild the pinned 116th-Congress H.R./S. external cohort from the official bulk archives.
-  \item \texttt{make build-govinfo-bill-census-raw}: rebuild the pinned 117th-Congress H.R./S. lifecycle census from the official bulk archives.
-  \item \texttt{make build-govinfo-bill-census-118-raw}: rebuild the pinned 118th-Congress H.R./S. external cohort from the official bulk archives.
-  \item \texttt{make build-govinfo-billstatus-linkage-raw}: rebuild the bounded govinfo BILLSTATUS cross-check when network access is available.
-  \item \texttt{make build-core-raw-validation}: rebuild the broader Voteview, Congress.gov-derived, and Senate LDA empirical comparison samples when network access and any required API key are available.
-  \item \texttt{make build-district-public-opinion-raw}: rebuild the bounded Cumulative CES district-opinion extract when network access and the optional Feather parser dependency are available.
-  \item \texttt{make ablation-analysis}, \texttt{make manipulation-stress}, and \texttt{make mechanism-diagnostics}: run mechanism ablations, manipulation stress tests, and the generated diagnostics table workflow.
-  \item \texttt{make family-screen}, \texttt{make catalog-breadth}, and \texttt{make chamber-structure}: run breadth-catalog and chamber-structure diagnostics.
-  \item \texttt{make paper}: build the paper and appendix PDFs.
-  \item \texttt{make reproduce-paper-offline}: run the no-network paper reproduction path from fixed seeds and local summaries.
-  \item \texttt{make supplement-anonymous}: build the double-blind supplement package.
-  \item \texttt{make public-provenance}: after review, generate a non-anonymous provenance manifest.
-\end{itemize}
+For the House diagnostic, \texttt{make house-agenda-control-calibration-check} verifies the source, grid, selected triple, simulation outputs and failed gate. For the executive model, \texttt{make presidential-choice-study-check} verifies the prediction and scoring files. Historical checks use pinned panels. Downloading external archives, changing vintages or regenerating source metadata is a separate operation. The historical empirical audits describe those dependencies and the limitations of their measures.
 
-The review package includes generated campaign reports and PDFs. Public repository identifying details are withheld during double-blind review and can be restored after review if permitted.
+\section*{Use of large language models}
 
-\section*{Use of Large Language Model Tools}
-
-The research question and core simulator idea originated with the human author. OpenAI ChatGPT/Codex tools available in the authoring environment during the April--May 2026 revision period were used for grammar and style editing, restructuring suggestions, code debugging assistance, and drafting assistance for portions of the simulator implementation, generated-report scripts, and manuscript prose. LLM tools were not used as authors. Tool outputs were edited and checked by the author; references, code outputs, experiments, tables, figures, and claims were manually reviewed against the repository artifacts before inclusion. No large language model is listed as an author.
+OpenAI ChatGPT and Codex assisted with the design, code, debugging, documentation, source review and drafting of this appendix and its companion article, including the worked comparison. The evidence files distinguish recorded values from interpretation. The revision awaits author verification. Automated and AI-assisted checks do not constitute independent human review.
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{references}
-
 \end{document}
