@@ -15,7 +15,8 @@ from sources import DATA, digest, dump_csv, load, order, require, rows
 
 # Civil timestamps after midnight on the previous House legislative day.
 LATE = {"2020-03-14": "2020-03-13", "2021-02-27": "2021-02-26"}
-EDITION = {"2019-01-03": "-v165", "2022-05-11": "-i80", "2024-04-15": "-i64"}
+EDITION = {"2019-01-03": "-v165", "2022-05-11": "-i80", "2022-05-19": "-i86",
+           "2023-05-31": "-i93", "2024-04-15": "-i64"}
 # Recorded motion identifiers, read independently of the bill histories.
 BATCHES = {
     "2021-04-20": [125], "2021-05-12": [137], "2021-05-18": [148],
